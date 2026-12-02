@@ -1,3 +1,32 @@
+# Image referee
+
+We are building a multimodal referee that evaluates image edits, identifies specific
+failures, and provides feedback to improve image editing. We will first test whether
+the referee can select better candidate edits, then investigate using its scores
+for editor training.
+
+Start with the [project plan and TODOs](human-docs/image-referee.md). It covers the
+Blender toy dataset, baseline models, training, evaluation, and submission tasks.
+The project is in setup; the referee and dataset generator are not implemented yet.
+
+## Team setup
+
+Work in the [private repository](https://github.com/qinweizhang/whitecircle-image-referee).
+The [public Halo fork](https://github.com/qinweizhang/halo) is for submission.
+The working branch is `work`, which descends from Halo's `competition` branch.
+
+Teammates can clone the working branch with:
+
+```bash
+git clone -b work https://github.com/qinweizhang/whitecircle-image-referee.git
+cd whitecircle-image-referee
+git remote add halo https://github.com/whitecircle/halo.git
+```
+
+The directories below belong to the inherited Halo training framework. Its
+competition instructions follow, and the [Halo user guide](human-docs/README.md)
+explains training and compute setup.
+
 <p align="center">
     <img src="/logo.png" height="100" alt="Halo logo: a white ring on black">
     <h3 align="center">Halo Competition</h3>
