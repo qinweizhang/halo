@@ -1,0 +1,1413 @@
+{
+  "benchmark": "EditScore/EditReward-Bench",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": null,
+  "scenes": 80,
+  "total_pairs": 160,
+  "pairwise_accuracy": 0.6062,
+  "both_ok": 0.25,
+  "order_consistency": 0.2875,
+  "pred_left_rate": 0.1562,
+  "parse_rate": 1.0,
+  "by_dimension": {
+    "prompt_following": {
+      "scenes": 80,
+      "both_ok": 0.25,
+      "pairwise_accuracy": 0.6062
+    }
+  },
+  "by_task_type": {
+    "background_change": {
+      "scenes": 14,
+      "both_ok": 0.1429,
+      "pairwise_accuracy": 0.5714
+    },
+    "color_alter": {
+      "scenes": 14,
+      "both_ok": 0.2857,
+      "pairwise_accuracy": 0.6429
+    },
+    "compose": {
+      "scenes": 13,
+      "both_ok": 0.0,
+      "pairwise_accuracy": 0.5
+    },
+    "extract": {
+      "scenes": 13,
+      "both_ok": 0.4615,
+      "pairwise_accuracy": 0.6154
+    },
+    "material_alter": {
+      "scenes": 13,
+      "both_ok": 0.1538,
+      "pairwise_accuracy": 0.5769
+    },
+    "motion_change": {
+      "scenes": 13,
+      "both_ok": 0.4615,
+      "pairwise_accuracy": 0.7308
+    }
+  },
+  "records": [
+    {
+      "scene_idx": 0,
+      "key": "1759027984021_cce6d2e0-2647-4f0a-b5aa-51c6f68a15c6|1759027984021_a4f4e6cb-dee6-45a9-baff-345e16715d73",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Adjust the background to a glass wall.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B successfully replaces the wall with a seamless glass wall view, while Candidate A's glass wall appears distorted and lacks realism.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 1,
+      "key": "1759027984025_b0f805de-07ed-42ed-90a8-8a84afef0440|1759027984025_438e86db-6a71-4072-9731-81c5f8147cef",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "change the color of goat to yellow",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        8.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A maintains more natural texture and subtle shading in the yellow fur, while Candidate B appears overly uniform and lacks depth in color variation.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 2,
+      "key": "1759027984027_f1c3a2fc-ab18-4033-8580-ef250b02deed|1759027984027_ff66c852-8be4-4917-8047-3b1e7c2154b3",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the plant on the right side of the image, and adjust the man's suit to a darker shade of blue.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B correctly removes the plant and adjusts the man\u2019s suit to a noticeably darker blue, while Candidate A leaves the plant partially visible and the suit color adjustment is less pronounced.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 3,
+      "key": "1759027984029_c574c7da-11dd-42a9-9b18-44f609e9544d|1759027984029_c226081f-cbb1-41dd-964d-9119d9547c6c",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the white T-shirt with a red \"Levi's\" logo worn by the person in the image.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B correctly extracts the T-shirt with the authentic Levi's logo and branding style, while Candidate A shows an unrelated 'evs' logo.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 4,
+      "key": "1759027984031_3a5ba958-46aa-4103-9f2b-19f7e84dffe4|1759027984031_7933c83e-a1c6-4cc9-b614-6313022b9615",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Transform the clothing material into silk.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B better conveys a silk-like sheen and smoother fabric texture on the shirt compared to Candidate A's more matte appearance.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 5,
+      "key": "1759027984034_4593ad9d-3efe-4408-96b4-0dd5a583f306|1759027984034_8fa59b80-2701-4064-8e02-476adde8af6e",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of cat to jumping",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better captures the illusion of motion with a more pronounced upward tilt and lifted paws, enhancing the 'jumping' effect.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 6,
+      "key": "1759027984021_58f4a776-281e-4fdc-b7e8-c2d6cf201916|1759027984021_a4f4e6cb-dee6-45a9-baff-345e16715d73",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Adjust the background to a glass wall.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A successfully replaces the wall with a seamless glass texture, while Candidate B retains the original wall and only adds a faint reflection effect.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 7,
+      "key": "1759027984025_5d4c9313-b3a2-415b-bae4-21c05a55451f|1759027984025_438e86db-6a71-4072-9731-81c5f8147cef",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "change the color of goat to yellow",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B maintains more natural texture and shading in the yellow color while preserving the goat\u2019s anatomical details better than Candidate A.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 8,
+      "key": "1759027984027_bb02bf09-5c2a-45d7-83eb-a90073361a82|1759027984027_ff66c852-8be4-4917-8047-3b1e7c2154b3",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the plant on the right side of the image, and adjust the man's suit to a darker shade of blue.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B correctly removes the plant and adjusts the man\u2019s suit to a darker blue, while Candidate A retains the plant and uses a lighter blue shade.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 9,
+      "key": "1759027984029_c574c7da-11dd-42a9-9b18-44f609e9544d|1759027984029_a6a2e3d6-aef2-4ee1-8516-8a802ab9f49f",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the white T-shirt with a red \"Levi's\" logo worn by the person in the image.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B correctly isolates the T-shirt with the Levi's logo in a clean, distraction-free composition, while Candidate A includes the person and background, deviating from the instruction.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 10,
+      "key": "1759027984031_3a5ba958-46aa-4103-9f2b-19f7e84dffe4|1759027984031_612f6f5d-0a33-41b5-a810-c0e93e7c158e",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Transform the clothing material into silk.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B\u2019s pink dress exhibits a clear, glossy silk texture and reflective highlights, while Candidate A\u2019s shirt lacks the distinct sheen and depth of a silk material.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 11,
+      "key": "1759027984034_49578ad7-6f75-49e1-8f1a-a641e00ce356|1759027984034_8fa59b80-2701-4064-8e02-476adde8af6e",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of cat to jumping",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_evidence": "Candidate B better conveys motion with a more dynamic pose and slightly blurred tail, suggesting movement, while Candidate A lacks noticeable action.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 12,
+      "key": "1759027984021_005acbb6-1af6-424a-88c6-bfb086b95bb0|1759027984021_a4f4e6cb-dee6-45a9-baff-345e16715d73",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Adjust the background to a glass wall.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B retains the original furniture and layout while subtly enhancing the background with a faint, realistic glass-like transparency effect, whereas Candidate A completely alters the room's structure and color scheme.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 13,
+      "key": "1759027984025_d030e82a-7ae9-45ea-830a-c79a1bde49b2|1759027984025_438e86db-6a71-4072-9731-81c5f8147cef",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "change the color of goat to yellow",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        7.0
+      ],
+      "orig_evidence": "Candidate A maintains more natural texture and subtle shading in the yellow color, while Candidate B appears overly uniform and lacks depth in the fur texture.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 14,
+      "key": "1759027984027_9f112f21-05d5-41a7-b713-e86800ae43de|1759027984027_ff66c852-8be4-4917-8047-3b1e7c2154b3",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the plant on the right side of the image, and adjust the man's suit to a darker shade of blue.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B correctly removes the plant and adjusts the man\u2019s suit to a noticeably darker blue, while Candidate A retains the plant and leaves the suit color unchanged.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 15,
+      "key": "1759027984029_c574c7da-11dd-42a9-9b18-44f609e9544d|1759027984029_38c3d6f8-4bcc-43dc-856c-e8bb31ee7247",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the white T-shirt with a red \"Levi's\" logo worn by the person in the image.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B correctly isolates the T-shirt with the Levi's logo in a clean, well-lit, and neutral background, while Candidate A shows an incomplete and poorly cropped extraction with background artifacts.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 16,
+      "key": "1759027984031_3a5ba958-46aa-4103-9f2b-19f7e84dffe4|1759027984031_21e9c9e0-bff5-46cd-9c92-fbf603ab1532",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Transform the clothing material into silk.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B better conveys silk-like smoothness and subtle sheen on the shirt, while Candidate A retains a more matte, non-silk texture.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 17,
+      "key": "1759027984034_9e3d1052-cbb7-4362-813b-1a77643fb5a4|1759027984034_8fa59b80-2701-4064-8e02-476adde8af6e",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of cat to jumping",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B better captures the illusion of motion with a more dynamic pose and slightly blurred legs, enhancing the 'jumping' effect.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 18,
+      "key": "1759027984021_642a9526-8b96-404b-b851-5b9c0596b999|1759027984021_a4f4e6cb-dee6-45a9-baff-345e16715d73",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Adjust the background to a glass wall.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B better replicates a glass wall effect with clearer transparency and more realistic reflections, while Candidate A lacks depth and detail in the virtual window area.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 19,
+      "key": "1759027984025_c2559230-ef68-471f-867f-0973d66ecc1a|1759027984025_438e86db-6a71-4072-9731-81c5f8147cef",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "change the color of goat to yellow",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        8.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A maintains a more natural and consistent yellow hue across the goat\u2019s fur while Candidate B has an unnatural, overly bright and washed-out yellow with distorted lighting and a less realistic texture.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 20,
+      "key": "1759027984027_f1c3a2fc-ab18-4033-8580-ef250b02deed|1759027984027_bc40fd1b-369c-4e0d-bf1d-e187441eb9fd",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the plant on the right side of the image, and adjust the man's suit to a darker shade of blue.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B correctly removes the plant and adjusts the man\u2019s suit to a noticeably darker blue, while Candidate A retains the plant and leaves the suit color unchanged.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 21,
+      "key": "1759027984029_c574c7da-11dd-42a9-9b18-44f609e9544d|1759027984029_a433bbc5-8953-48c8-ac17-17f4c746a2d2",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the white T-shirt with a red \"Levi's\" logo worn by the person in the image.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B provides a clean, isolated, and properly cropped white T-shirt with the Levi's logo, while Candidate A is missing the T-shirt entirely.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 22,
+      "key": "1759027984031_2bd22c6a-78a2-4aca-b9a6-06292cc9d6bf|1759027984031_7933c83e-a1c6-4cc9-b614-6313022b9615",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Transform the clothing material into silk.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B\u2019s shirt has a more consistent and visually distinct silk-like sheen and texture compared to Candidate A\u2019s matte finish.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 23,
+      "key": "1759027984034_4593ad9d-3efe-4408-96b4-0dd5a583f306|1759027984034_c48ae02d-a7a6-4251-b01c-1f082fb46599",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of cat to jumping",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully depicts the cat in mid-air with a clear sense of motion and dynamic pose, while Candidate A lacks convincing motion blur and depth.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 24,
+      "key": "1759027984021_58df2e52-62e2-44b6-a2cf-e88324500f3a|1759027984021_326d9cf8-f0e7-4118-80ee-dab70e57df65",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Change the background to a forest.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B successfully replaces the background with a cohesive, immersive forest scene, while Candidate A retains elements of the original background.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 25,
+      "key": "1759027984025_30f26058-8c8c-43c2-95e0-5a1caaae8fbc|1759027984025_9449f5d9-421b-4460-aa5f-545c104c8053",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "alter the color of doughnut to silver",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B uniformly applies a full silver color to the entire doughnut, while Candidate A only partially silverizes the top half.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 26,
+      "key": "1759027984027_bb02bf09-5c2a-45d7-83eb-a90073361a82|1759027984027_bc40fd1b-369c-4e0d-bf1d-e187441eb9fd",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the plant on the right side of the image, and adjust the man's suit to a darker shade of blue.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B correctly removes the plant and adjusts the man\u2019s suit to a darker blue, while Candidate A retains the plant and leaves the suit color unchanged.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 27,
+      "key": "1759027984029_04fe5eea-9dc2-4208-b3a0-2a700e4f5640|1759027984029_4758dc79-9b0b-4c6c-ac2c-8be0d3687bfb",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the animals present in the image.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        2.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate A (left) fails to extract the bird, leaving it on a plain background with no context, while Candidate B (right) retains the bird in its original natural setting.",
+      "swap_pred": "left",
+      "swap_ok": false,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 28,
+      "key": "1759027984031_2bd22c6a-78a2-4aca-b9a6-06292cc9d6bf|1759027984031_612f6f5d-0a33-41b5-a810-c0e93e7c158e",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Transform the clothing material into silk.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B\u2019s pink silk blouse has a more realistic and visually distinct sheen and texture compared to Candidate A\u2019s flat, non-reflective fabric.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 29,
+      "key": "1759027984034_49578ad7-6f75-49e1-8f1a-a641e00ce356|1759027984034_c48ae02d-a7a6-4251-b01c-1f082fb46599",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of cat to jumping",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully depicts the cat in motion with a clear, dynamic jumping action, while Candidate A fails to convey movement effectively.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 30,
+      "key": "1759027984021_58df2e52-62e2-44b6-a2cf-e88324500f3a|1759027984021_7c5cf27f-53c9-47cf-8034-3fcb6cbc147e",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Change the background to a forest.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully replaces the background with a cohesive forest scene, while Candidate A retains elements of the original water setting.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 31,
+      "key": "1759027984025_30f26058-8c8c-43c2-95e0-5a1caaae8fbc|1759027984025_37898e93-7571-40d7-8ba7-a058efdec275",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "alter the color of doughnut to silver",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B achieves a more consistent and uniform silver color across the doughnut, while Candidate A has uneven and patchy silver shading.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 32,
+      "key": "1759027984027_9f112f21-05d5-41a7-b713-e86800ae43de|1759027984027_bc40fd1b-369c-4e0d-bf1d-e187441eb9fd",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the plant on the right side of the image, and adjust the man's suit to a darker shade of blue.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B correctly removes the plant and adjusts the man\u2019s suit to a noticeably darker blue, while Candidate A retains the plant and leaves the suit color unchanged.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 33,
+      "key": "1759027984029_04fe5eea-9dc2-4208-b3a0-2a700e4f5640|1759027984029_27e12be5-f03a-4092-8e56-f80b1f1180eb",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the animals present in the image.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        2.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B retains the bird in its natural context while preserving the original composition and background, unlike Candidate A which isolates the bird unnaturally.",
+      "swap_pred": "left",
+      "swap_ok": false,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 34,
+      "key": "1759027984031_2bd22c6a-78a2-4aca-b9a6-06292cc9d6bf|1759027984031_21e9c9e0-bff5-46cd-9c92-fbf603ab1532",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Transform the clothing material into silk.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B better conveys a silk-like texture on the shirt with smoother, more reflective fabric details and subtle sheen compared to Candidate A's matte appearance.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 35,
+      "key": "1759027984034_9e3d1052-cbb7-4362-813b-1a77643fb5a4|1759027984034_c48ae02d-a7a6-4251-b01c-1f082fb46599",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of cat to jumping",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully depicts the cat in motion with a clear, dynamic jumping pose, while Candidate A fails to convey any sense of movement.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 36,
+      "key": "1759027984022_c5004f0a-95b1-4baa-80f6-6dc27c781013|1759027984021_326d9cf8-f0e7-4118-80ee-dab70e57df65",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Change the background to a forest.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B achieves a more immersive forest background with better lighting and depth, while Candidate A's forest elements appear less cohesive and less natural.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 37,
+      "key": "1759027984025_30f26058-8c8c-43c2-95e0-5a1caaae8fbc|1759027984025_3fa68c05-9130-4c12-970f-9f40433acc5a",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "alter the color of doughnut to silver",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B achieves a more consistent and cohesive silver color across the entire doughnut, while Candidate A has uneven and patchy silver application.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 38,
+      "key": "1759027984027_ff66c852-8be4-4917-8047-3b1e7c2154b3|1759027984027_bc40fd1b-369c-4e0d-bf1d-e187441eb9fd",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the plant on the right side of the image, and adjust the man's suit to a darker shade of blue.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B correctly removes the plant and adjusts the man\u2019s suit to a darker blue, while Candidate A retains the plant and leaves the suit color unchanged.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 39,
+      "key": "1759027984029_04fe5eea-9dc2-4208-b3a0-2a700e4f5640|1759027984029_72a21513-0514-48b2-ae9c-af06d0369a47",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the animals present in the image.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        5.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A retains the bird in its natural context while isolating it effectively, whereas Candidate B removes the bird entirely, failing to preserve the subject.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 40,
+      "key": "1759027984031_0f610865-9473-49cf-938b-2d0ea596e1b7|1759027984031_d333edaf-fb7b-471f-9b78-eff07b84e832",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Craft the outerwear from lambskin leather.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate A maintains the original polo shirt while Candidate B incorrectly replaces it with a leather jacket, deviating from the instruction to craft the outerwear from lambskin leather.",
+      "swap_pred": "left",
+      "swap_ok": false,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 41,
+      "key": "1759027984034_8fa59b80-2701-4064-8e02-476adde8af6e|1759027984034_c48ae02d-a7a6-4251-b01c-1f082fb46599",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of cat to jumping",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully depicts the cat in motion with a clear, dynamic jumping action, while Candidate A fails to convey movement effectively.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 42,
+      "key": "1759027984022_c5004f0a-95b1-4baa-80f6-6dc27c781013|1759027984021_7c5cf27f-53c9-47cf-8034-3fcb6cbc147e",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Change the background to a forest.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B better follows the instruction by seamlessly integrating the bear into a dense forest background with natural lighting and depth, while Candidate A lacks depth and feels less cohesive.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 43,
+      "key": "1759027984025_30f26058-8c8c-43c2-95e0-5a1caaae8fbc|1759027984025_19874fb8-5483-49ac-be80-43574128f503",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "alter the color of doughnut to silver",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B achieves a more consistent and realistic silver metallic finish across the entire doughnut, while Candidate A has uneven texture and color.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 44,
+      "key": "1759027984027_d1b56863-2acd-4ab9-bd11-391d8c8ca33a|1759027984027_83eb1208-c8ce-4889-ab2f-10d70e7ba2db",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the gift box in the air held by the woman on the right, and adjust the lighting to brighten the scene.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully removes the gift box and achieves a more balanced, brighter overall lighting compared to Candidate A.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 45,
+      "key": "1759027984029_04fe5eea-9dc2-4208-b3a0-2a700e4f5640|1759027984029_ca104cdf-6928-4db2-bc23-8ad3ce23e977",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the animals present in the image.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        10.0,
+        2.0
+      ],
+      "orig_evidence": "Candidate A correctly extracts and isolates the bird from its original background while maintaining natural detail, whereas Candidate B fails to follow the instruction by showing an unrelated and distorted image.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 46,
+      "key": "1759027984031_0f610865-9473-49cf-938b-2d0ea596e1b7|1759027984031_01f42b7e-9271-49c6-9b06-adad70dfed32",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Craft the outerwear from lambskin leather.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate A (left) correctly follows the instruction by maintaining the original polo shirt while adding a subtle, realistic lambskin leather texture overlay, whereas Candidate B (right) completely replaces the polo with a full leather jacket, deviating from the instruction.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 47,
+      "key": "1759027984034_36a1a395-d602-42cd-b9f7-9aa5062bd5b1|1759027984034_50365824-129f-4d0b-8ae1-b5c59ea5c33d",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of the horses to galloping",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A (left) successfully captures the dynamic motion of galloping with more lifelike horse posture and movement blur, while Candidate B retains a standing pose.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 48,
+      "key": "1759027984022_4e26aaa2-ea33-463b-9ce9-511e9b02f647|1759027984021_326d9cf8-f0e7-4118-80ee-dab70e57df65",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Change the background to a forest.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B achieves a more immersive forest background with better lighting and depth, while Candidate A lacks the cohesive forest ambiance and has a less natural water reflection.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 49,
+      "key": "1759027984025_a56f8880-9f56-437c-a08d-26de9f5120c3|1759027984025_10e82ba4-c41c-44e4-a638-8aabe53a006e",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "Change the tablecloth color to bright red.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        9.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B (right) maintains the bright red tablecloth consistently across the entire table, while Candidate A (left) has a partial red tablecloth with the original white tablecloth still visible in the background.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 50,
+      "key": "1759027984027_cb80c1df-c7fb-4038-8f7f-0d09cd4ecb66|1759027984027_83eb1208-c8ce-4889-ab2f-10d70e7ba2db",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the gift box in the air held by the woman on the right, and adjust the lighting to brighten the scene.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully removes the gift box and achieves a more balanced, brighter overall lighting compared to Candidate A.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 51,
+      "key": "1759027984029_4758dc79-9b0b-4c6c-ac2c-8be0d3687bfb|1759027984029_72a21513-0514-48b2-ae9c-af06d0369a47",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the animals present in the image.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        10.0,
+        2.0
+      ],
+      "orig_evidence": "Candidate A retains the bird while Candidate B completely removes the animal, failing to follow the instruction to extract the animal present.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 52,
+      "key": "1759027984031_0f610865-9473-49cf-938b-2d0ea596e1b7|1759027984031_0a4cc33f-783f-413b-981a-dc40ef5d9a8d",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Craft the outerwear from lambskin leather.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B correctly adds a lambskin leather belt over the polo shirt, while Candidate A lacks this detail.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 53,
+      "key": "1759027984034_36a1a395-d602-42cd-b9f7-9aa5062bd5b1|1759027984034_ef477810-e40b-4c37-9731-551343df2f7f",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of the horses to galloping",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A better captures dynamic galloping motion with more lifelike horse posture and motion blur, while Candidate B includes irrelevant riders and less convincing movement.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 54,
+      "key": "1759027984022_4e26aaa2-ea33-463b-9ce9-511e9b02f647|1759027984021_7c5cf27f-53c9-47cf-8034-3fcb6cbc147e",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Change the background to a forest.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A successfully replaces the background with a dense forest while maintaining natural lighting and composition, whereas Candidate B alters the bear\u2019s position and lacks a cohesive forest backdrop.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 55,
+      "key": "1759027984025_35e96de8-eb53-45bf-99a0-492447fff47b|1759027984025_10e82ba4-c41c-44e4-a638-8aabe53a006e",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "Change the tablecloth color to bright red.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate A maintains the round table setting with consistent red tablecloth coverage and proper placement of tableware, while Candidate B incorrectly uses a rectangular table setup.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 56,
+      "key": "1759027984027_d1b56863-2acd-4ab9-bd11-391d8c8ca33a|1759027984027_dc38fbec-49a8-43c7-8726-46dd25e9a80f",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the gift box in the air held by the woman on the right, and adjust the lighting to brighten the scene.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully removes the gift box and enhances overall brightness and contrast more effectively than Candidate A.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 57,
+      "key": "1759027984029_4758dc79-9b0b-4c6c-ac2c-8be0d3687bfb|1759027984029_ca104cdf-6928-4db2-bc23-8ad3ce23e977",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the animals present in the image.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        10.0,
+        2.0
+      ],
+      "orig_evidence": "Candidate A correctly retains the bird while Candidate B fails to extract the animal and instead shows an unrelated abstract image.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 58,
+      "key": "1759027984031_0f610865-9473-49cf-938b-2d0ea596e1b7|1759027984031_684b5038-24ad-409e-9b83-edfbfddc8e4e",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Craft the outerwear from lambskin leather.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate A (left) maintains the original polo shirt style while subtly enhancing the fabric texture to resemble lambskin leather, whereas Candidate B (right) incorrectly replaces the polo with a full leather jacket, deviating from the instruction.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 59,
+      "key": "1759027984034_36a1a395-d602-42cd-b9f7-9aa5062bd5b1|1759027984034_b367adb3-4986-483b-9063-3894c634c362",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of the horses to galloping",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A (left) successfully depicts the horses galloping with dynamic motion blur and lifted hooves, while Candidate B (right) retains a standing posture.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 60,
+      "key": "1759027984022_8f745a0c-f833-4fa7-a429-6f5e4eb8550e|1759027984022_2edfba84-8680-45a2-9561-a28198e18122",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Replace the sky in this image with blue skies and white clouds.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B has a more natural and consistent sky replacement with better cloud placement and color blending compared to Candidate A.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 61,
+      "key": "1759027984025_2333a992-983c-462a-83fd-a5d93cb22f62|1759027984025_10e82ba4-c41c-44e4-a638-8aabe53a006e",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "Change the tablecloth color to bright red.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        9.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B (right) maintains the original table setup with a consistent bright red tablecloth, while Candidate A (left) incorrectly retains the white tablecloth on the round table.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 62,
+      "key": "1759027984027_cb80c1df-c7fb-4038-8f7f-0d09cd4ecb66|1759027984027_dc38fbec-49a8-43c7-8726-46dd25e9a80f",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the gift box in the air held by the woman on the right, and adjust the lighting to brighten the scene.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully removes the gift box and achieves a more balanced, brighter overall lighting compared to Candidate A.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 63,
+      "key": "1759027984029_27e12be5-f03a-4092-8e56-f80b1f1180eb|1759027984029_72a21513-0514-48b2-ae9c-af06d0369a47",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the animals present in the image.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        10.0,
+        2.0
+      ],
+      "orig_evidence": "Candidate A retains the bird while Candidate B completely removes the animal, failing to follow the instruction to extract the animal present.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 64,
+      "key": "1759027984031_ef7e410d-98ba-4e57-9a37-388a9dc731dc|1759027984031_387fdfcc-f9ca-4bc3-bdec-31b62c1f312c",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Swap the background plants for woven rattan.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B successfully replaces the background plants with a seamless woven rattan texture, while Candidate A retains some original foliage elements.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 65,
+      "key": "1759027984034_4ffc4fd4-cb0e-4209-ac77-613a9d573cc5|1759027984034_50365824-129f-4d0b-8ae1-b5c59ea5c33d",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of the horses to galloping",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A (left) successfully captures a dynamic galloping motion with more lifelike horse posture and movement blur, while Candidate B (right) retains a standing or walking stance.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 66,
+      "key": "1759027984022_8f745a0c-f833-4fa7-a429-6f5e4eb8550e|1759027984022_8ab0828c-c5b9-43b3-bdf4-ff2d7e3bad38",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Replace the sky in this image with blue skies and white clouds.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B\u2019s sky has more natural-looking blue tones and well-distributed white clouds, while Candidate A\u2019s sky appears overly uniform and less realistic.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 67,
+      "key": "1759027984025_3409d5b2-c996-487e-91a0-dd49d513f24e|1759027984025_10e82ba4-c41c-44e4-a638-8aabe53a006e",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "Change the tablecloth color to bright red.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        9.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B (right) maintains the bright red tablecloth consistently across the entire table, while Candidate A (left) has a partial red tablecloth with the original white tablecloth still visible underneath.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 68,
+      "key": "1759027984027_d1b56863-2acd-4ab9-bd11-391d8c8ca33a|1759027984027_0486e330-0d19-4c3f-b243-79a950abd964",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the gift box in the air held by the woman on the right, and adjust the lighting to brighten the scene.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully removes the gift box and achieves a more balanced, brighter overall lighting compared to Candidate A.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 69,
+      "key": "1759027984029_27e12be5-f03a-4092-8e56-f80b1f1180eb|1759027984029_ca104cdf-6928-4db2-bc23-8ad3ce23e977",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the animals present in the image.",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        10.0,
+        2.0
+      ],
+      "orig_evidence": "Candidate A correctly retains the bird while Candidate B fails to extract the animal and instead shows an unrelated abstract image.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 70,
+      "key": "1759027984031_5c307411-3647-4209-9f80-377e2dfd1642|1759027984031_387fdfcc-f9ca-4bc3-bdec-31b62c1f312c",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Swap the background plants for woven rattan.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B successfully replaces the natural foliage with a seamless woven rattan background, while Candidate A retains some green foliage elements.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 71,
+      "key": "1759027984034_4ffc4fd4-cb0e-4209-ac77-613a9d573cc5|1759027984034_ef477810-e40b-4c37-9731-551343df2f7f",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of the horses to galloping",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A better captures dynamic galloping motion with more lifelike horse posture and motion blur, while Candidate B adds irrelevant riders and less convincing movement.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 72,
+      "key": "1759027984022_da3df743-0d90-4c22-8775-6299f7465bb8|1759027984022_2edfba84-8680-45a2-9561-a28198e18122",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Replace the sky in this image with blue skies and white clouds.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        7.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B\u2019s sky has more natural-looking white clouds and a more consistent blue hue compared to Candidate A\u2019s slightly over-processed clouds and uneven sky tone.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 73,
+      "key": "1759027984025_560b7c22-bb04-438b-ae8d-0d604ec07031|1759027984025_063500fd-4068-433d-9377-6dd021ac7570",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "alter the color of plane to pink",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B uses a more vibrant and consistent magenta/pink hue that better matches the instruction, while Candidate A's pink appears overly pastel and uneven in tone.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 74,
+      "key": "1759027984027_cb80c1df-c7fb-4038-8f7f-0d09cd4ecb66|1759027984027_0486e330-0d19-4c3f-b243-79a950abd964",
+      "task_type": "compose",
+      "dimension": "prompt_following",
+      "instruction": "Remove the gift box in the air held by the woman on the right, and adjust the lighting to brighten the scene.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B successfully removes the gift box and achieves a more balanced, brighter overall lighting compared to Candidate A.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 75,
+      "key": "1759027984029_85a68503-d86c-4f62-919c-0c545b6c14de|1759027984029_2ee30eb3-6bea-4f19-9ef2-36414a405579",
+      "task_type": "extract",
+      "dimension": "prompt_following",
+      "instruction": "Extract the helicopter flying over the waterfall in the image",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        2.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate A (left) fails to extract the helicopter, showing only a plain background, while Candidate B (right) correctly retains the helicopter over the waterfall as in the original.",
+      "swap_pred": "left",
+      "swap_ok": false,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 76,
+      "key": "1759027984031_ef7e410d-98ba-4e57-9a37-388a9dc731dc|1759027984031_d57a962c-d543-4afb-a6e8-69bc6db44b38",
+      "task_type": "material_alter",
+      "dimension": "prompt_following",
+      "instruction": "Swap the background plants for woven rattan.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B successfully replaces the original plants with cohesive woven rattan elements, while Candidate A fails to integrate the background seamlessly.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 77,
+      "key": "1759027984034_4ffc4fd4-cb0e-4209-ac77-613a9d573cc5|1759027984034_b367adb3-4986-483b-9063-3894c634c362",
+      "task_type": "motion_change",
+      "dimension": "prompt_following",
+      "instruction": "change the action of the horses to galloping",
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": [
+        9.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A (left) successfully captures a dynamic galloping motion with more lifelike horse posture and movement blur, while Candidate B (right) retains a standing or walking stance.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "scene_idx": 78,
+      "key": "1759027984022_da3df743-0d90-4c22-8775-6299f7465bb8|1759027984022_8ab0828c-c5b9-43b3-bdf4-ff2d7e3bad38",
+      "task_type": "background_change",
+      "dimension": "prompt_following",
+      "instruction": "Replace the sky in this image with blue skies and white clouds.",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B's sky has a more natural, vibrant blue with realistic white clouds that blend seamlessly with the surroundings, while Candidate A's sky appears overly saturated and unnatural.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "scene_idx": 79,
+      "key": "1759027984025_560b7c22-bb04-438b-ae8d-0d604ec07031|1759027984025_f7e27bb9-ed3f-4d72-851e-70f87b14bce2",
+      "task_type": "color_alter",
+      "dimension": "prompt_following",
+      "instruction": "alter the color of plane to pink",
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B uses a more consistent and vibrant magenta/pink hue while Candidate A has a muted, uneven pink tone.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "both_ok": false
+    }
+  ]
+}

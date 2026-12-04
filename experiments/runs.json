@@ -139,12 +139,12 @@
       "id": "6b12985caacec456061611ab",
       "name": "referee-ministral3-erbench-ood",
       "flavor": "h200",
-      "status": "RUNNING",
-      "gpu_hours": 0.0,
-      "notes": "OOD external eval on public EditScore/EditReward-Bench (80 task-stratified scenes x 2 orders = 160 pairs): comparing Base Ministral-3-8B vs SFT v4-vision vs SFT v6-targeted.",
-      "base_acc": null,
-      "trained_acc": null,
-      "parse_rate": null
+      "status": "COMPLETED",
+      "gpu_hours": 0.76,
+      "notes": "OOD external eval on public EditScore/EditReward-Bench (80 task-stratified scenes x 2 orders = 160 pairs): BASE 60.6% acc / 25.0% both_ok / 28.8% consist (pred_left 15.6%) -> SFT v4 80.0% acc / 73.8% both_ok / 87.5% consist (pred_left 47.5%, 100% parse) | SFT v6 77.5% acc / 70.0% both_ok / 85.0% consist (pred_left 43.8%, 99.4% parse).",
+      "base_acc": 0.6062,
+      "trained_acc": 0.8,
+      "parse_rate": 1.0
     }
   ]
 }
