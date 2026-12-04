@@ -1,0 +1,69 @@
+{
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": "/outputs/checkpoints/ministral3-8b-editreward-sft-v6-targeted/checkpoint-590",
+  "passed": 9,
+  "total": 10,
+  "score": 0.9,
+  "details": [
+    {
+      "id": "math_1",
+      "expected": "408",
+      "answer": "408",
+      "passed": true
+    },
+    {
+      "id": "math_2",
+      "expected": "10",
+      "answer": "8.33",
+      "passed": false
+    },
+    {
+      "id": "math_3",
+      "expected": "12",
+      "answer": "12",
+      "passed": true
+    },
+    {
+      "id": "math_4",
+      "expected": "7",
+      "answer": "7",
+      "passed": true
+    },
+    {
+      "id": "fact_1",
+      "expected": "paris",
+      "answer": "Paris",
+      "passed": true
+    },
+    {
+      "id": "fact_2",
+      "expected": "au",
+      "answer": "Au",
+      "passed": true
+    },
+    {
+      "id": "fact_3",
+      "expected": "7",
+      "answer": "7",
+      "passed": true
+    },
+    {
+      "id": "logic_1",
+      "expected": "yes",
+      "answer": "Yes.",
+      "passed": true
+    },
+    {
+      "id": "logic_2",
+      "expected": "equal",
+      "answer": "equal",
+      "passed": true
+    },
+    {
+      "id": "instr_1",
+      "expected": "banana",
+      "answer": "BANANA",
+      "passed": true
+    }
+  ]
+}

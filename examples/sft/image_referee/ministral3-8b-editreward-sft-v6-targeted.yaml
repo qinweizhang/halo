@@ -1,0 +1,58 @@
+# SFT-VLM v6 — Ministral-3-8B all-linear LoRA (r=32) on 5,000 mixed rows:
+#   4,000 high-margin EditReward-Data (margin>=2.0) + 1,000 controlled MagicBrush-train defect rows
+#   (50% proportion distortion, 25% color spill, 25% background drift).
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+
+# --- Dataset (built by scripts/image_referee/build_v6_dataset.py) ---
+dataset:
+  - /outputs/datasets/editreward_v6_mixed
+conversation_field: messages
+images_field: images
+test_size: 0.05
+
+# --- LoRA: all-linear adapts Pixtral vision tower + multimodal projector + Ministral-3 LM ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: all-linear
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 4        # effective batch = 8 on 1x H200
+max_steps: 590                        # ~1 epoch over 4,750 train rows
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 30
+seed: 42
+
+# --- Sequence Length & Packing ---
+max_length: 4096
+packing: false
+
+# --- Output ---
+output_dir: /outputs/checkpoints/ministral3-8b-editreward-sft-v6-targeted
+eval_strategy: steps
+eval_steps: 150
+save_strategy: steps
+save_steps: 590
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataset_num_proc: 1
+dataloader_num_workers: 0
+remove_unused_columns: false
+
+# --- Chat template completion marker ---
+assistant_message_template: "[/INST]"

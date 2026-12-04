@@ -57,8 +57,8 @@ the final datasets and models on Hugging Face as required by the competition.
 - [x] Install the competition GitHub App, as confirmed by the team lead.
 - [x] Send `jschoormans` write-access invitations to both repositories.
 - [x] Install Python 3.12 in the `whitecircle-py312` Conda environment for local documentation checks.
-- [ ] Confirm the teammate accepted the invitations.
-- [ ] Record participant acknowledgment in `competition/SUBMISSION.md` after confirmation.
+- [x] Confirm the teammate accepted the invitations.
+- [x] Record participant acknowledgment in `competition/SUBMISSION.md` after confirmation.
 - [ ] Select an exact vision-capable model checkpoint and its post-training track.
 - [ ] Check multi-image inputs, Halo training support, license, and GPU memory needs.
 - [ ] Claim partner credits and choose a GPU provider.

@@ -1,0 +1,58 @@
+# SFT-VLM v2 — Ministral-3-8B LoRA on diverse, high-margin, score-first EditReward-Data (1x H200).
+# 2,000 train rows (>= 500 unique scenes, margin >= 1.5, symmetric L/R swap augmentation).
+# Launch: halo launch sft /outputs/code/configs/ministral3-8b-editreward-sft-v2.yaml -n 1 -- --report_to=none
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false               # Liger has no applier for mistral3
+
+# --- Dataset (built by scripts/image_referee/dataset.py) ---
+dataset:
+  - /outputs/datasets/editreward_v2/train
+conversation_field: messages
+images_field: images
+test_size: 0.05
+
+# --- LoRA (language model projections only, preserving Pixtral vision tower) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 4        # effective batch = 8 on 1x H200
+max_steps: 240                        # ~1 epoch over 1,900 train rows
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 4.0e-05                # conservative LR to protect general capabilities
+lr_scheduler_type: cosine
+warmup_steps: 15
+seed: 42
+
+# --- Sequence Length & Packing ---
+max_length: 4096
+packing: false                        # VLM rows cannot be packed
+
+# --- Output ---
+output_dir: /outputs/checkpoints/ministral3-8b-editreward-sft-v2
+eval_strategy: steps
+eval_steps: 60
+save_strategy: steps
+save_steps: 240
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataset_num_proc: 1                   # in-process map/filter avoids HF Jobs multiprocessing SIGKILL
+dataloader_num_workers: 0             # avoids SIGBUS on HF Jobs shared memory
+remove_unused_columns: false
+
+# --- Chat template completion marker ---
+assistant_message_template: "[/INST]"

@@ -1,0 +1,150 @@
+{
+  "budget_gpu_hours": 10.0,
+  "track": "ft-mistral",
+  "base_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "runs": [
+    {
+      "id": "6b118fa39a452457e185dee2",
+      "name": "referee-ministral3-smoke",
+      "flavor": "h200",
+      "status": "ERROR",
+      "gpu_hours": 0.05,
+      "notes": "Pixtral stack shape mismatch at eval [18/30]. Fixed via 512x512 letterbox.",
+      "base_acc": null,
+      "trained_acc": null,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b11919eeac0109646ac5739",
+      "name": "referee-ministral3-smoke-v2",
+      "flavor": "h200",
+      "status": "ERROR",
+      "gpu_hours": 0.08,
+      "notes": "Base eval (30 pairs): acc=66.7%, pred_left=3.3%. Halo SFT rejected test_size=0.0.",
+      "base_acc": 0.667,
+      "trained_acc": null,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b1195179a452457e185e535",
+      "name": "referee-ministral3-sft-v1",
+      "flavor": "h200",
+      "status": "ERROR",
+      "gpu_hours": 0.27,
+      "notes": "Built editreward_v1 & ran BASE eval (acc=53.0%, pred_left=9.0%). Halo SFT hit multiprocessing SIGKILL; fixed via dataset_num_proc=1.",
+      "base_acc": 0.53,
+      "trained_acc": null,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b11a34e9a452457e185f8ae",
+      "name": "referee-ministral3-sft-v1b",
+      "flavor": "h200",
+      "status": "ERROR",
+      "gpu_hours": 0.0,
+      "notes": "5s quote-escape typo in cached-eval echo line. Fixed with heredoc.",
+      "base_acc": 0.53,
+      "trained_acc": null,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b11b434eac0109646ac8433",
+      "name": "referee-ministral3-sft-v1c",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.25,
+      "notes": "First end-to-end Halo SFT. Order consistency 18% -> 92%, both_ok 12% -> 44%. Diagnosed 3-scene eval flaw.",
+      "base_acc": 0.53,
+      "trained_acc": 0.48,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b11cbf79a452457e186238e",
+      "name": "referee-ministral3-sft-v2",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 1.06,
+      "notes": "50 distinct unseen eval scenes x 2 orders. BASE -> SFT v2: acc 55.0% -> 65.0% (+10.0%), both_ok 10.0% (5/50) -> 46.0% (23/50) [4.6x!], order_consistency 10.0% -> 62.0%, pred_left 9.0% -> 45.0%, parse 100%.",
+      "base_acc": 0.55,
+      "trained_acc": 0.65,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b11dd29eac0109646acaf8f",
+      "name": "referee-ministral3-sft-v3",
+      "flavor": "h200",
+      "status": "ERROR",
+      "gpu_hours": 0.58,
+      "notes": "Hit PyArrow 2GB BinaryArray offset overflow saving 4,000 PNG-encoded rows via Dataset.from_list. Fixed by JPEG encoding (quality=90, ~10x smaller) + Dataset.from_generator.",
+      "base_acc": 0.55,
+      "trained_acc": null,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b11e9069a452457e1863c5a",
+      "name": "referee-ministral3-sft-v3b",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.91,
+      "notes": "4,000 rows (1,005 scenes), LoRA r=64, 475 steps. Frozen 50-scene eval: acc=64.0%, both_ok=48.0% (24/50, 4.8x base!), order_consistency=68.0% (+6% over v2), pred_left=42.0%, parse=100%.",
+      "base_acc": 0.55,
+      "trained_acc": 0.64,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b11f743eac0109646accd1f",
+      "name": "referee-ministral3-smpo-v1",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.80,
+      "notes": "Stage 2 Halo VLM SMPO on merged SFT v3b: acc=64.0%, both_ok=44.0% (22/50), order_consistency=60.0%, pred_left=44.0%, parse=100%. Flat vs SFT v3b because length-normalized logps diluted the 1-token winner margin over ~55 boilerplate tokens.",
+      "base_acc": 0.55,
+      "trained_acc": 0.64,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b12055beac0109646acdd62",
+      "name": "referee-ministral3-sft-v4-vision",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.72,
+      "notes": "BREAKTHROUGH! all-linear LoRA (Pixtral vision + projector + LM, r=32, 4k rows): acc=69.0% (+14% vs base!), both_ok=58.0% (29/50, 5.8x base!), order_consistency=78.0% (7.8x base!), pred_left=47.0%, parse=100%. General check: 8/10 vs Base 9/10.",
+      "base_acc": 0.55,
+      "trained_acc": 0.69,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b12135feac0109646acf864",
+      "name": "referee-ministral3-sft-v5-vision-8k",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 2.21,
+      "notes": "8k rows (margin>=1.5), all-linear LoRA r=64, 950 steps. Frozen 50-scene: acc=68.0%, both_ok=52.0% (26/50), order_consistency=68.0%, pred_left=48.0%. HUGE zero-shot transfer on MagicBrush dev synthetic defects: acc 52.5% -> 86.3%, both_ok 5.0% -> 72.5% (14.5x! color 10%->90%, proportion 0%->55%). General check: 9/10 (ZERO regression vs Base 9/10).",
+      "base_acc": 0.55,
+      "trained_acc": 0.68,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b1280eeeac0109646adcc48",
+      "name": "referee-ministral3-sft-v6-targeted",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 1.24,
+      "notes": "HOME RUN! 4k high-margin EditReward + 1k MagicBrush-train controlled defects, all-linear LoRA r=32, 590 steps. EditReward 50-scene: acc=69.0% (ties best), both_ok=56.0% (28/50), order_consist=74.0%, pred_left=45.0%. Unseen MagicBrush dev synthetic defects: acc=97.5%, both_ok=95.0% (19x base! color 100.0%, proportion 0%->55%->90.0%!). General check: 9/10 (ZERO regression).",
+      "base_acc": 0.55,
+      "trained_acc": 0.69,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b12985caacec456061611ab",
+      "name": "referee-ministral3-erbench-ood",
+      "flavor": "h200",
+      "status": "RUNNING",
+      "gpu_hours": 0.0,
+      "notes": "OOD external eval on public EditScore/EditReward-Bench (80 task-stratified scenes x 2 orders = 160 pairs): comparing Base Ministral-3-8B vs SFT v4-vision vs SFT v6-targeted.",
+      "base_acc": null,
+      "trained_acc": null,
+      "parse_rate": null
+    }
+  ]
+}

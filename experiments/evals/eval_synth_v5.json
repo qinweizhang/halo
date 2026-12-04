@@ -1,0 +1,293 @@
+{
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": "/outputs/checkpoints/ministral3-8b-editreward-sft-v5-vision-8k/checkpoint-950",
+  "scenes": 40,
+  "pairwise_accuracy": 0.8625,
+  "parse_rate": 1.0,
+  "both_ok": 0.725,
+  "order_consistency": 0.725,
+  "proportion_both_ok": 0.55,
+  "color_both_ok": 0.9,
+  "records": [
+    {
+      "img_id": "140513",
+      "defect_type": "horizontal_stretch_1.23x",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "319096",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "393224",
+      "defect_type": "horizontal_stretch_1.34x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "122896",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "415314",
+      "defect_type": "horizontal_stretch_1.33x",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "75065",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "483587",
+      "defect_type": "horizontal_stretch_1.25x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "393375",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "341070",
+      "defect_type": "horizontal_stretch_1.30x",
+      "orig_pred": "left",
+      "swap_pred": "left",
+      "both_ok": false
+    },
+    {
+      "img_id": "237569",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "253975",
+      "defect_type": "horizontal_stretch_1.34x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "557105",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "77596",
+      "defect_type": "vertical_stretch_1.22x",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "7730",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "369969",
+      "defect_type": "vertical_stretch_1.33x",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "399759",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "57357",
+      "defect_type": "vertical_stretch_1.25x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "553827",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "193680",
+      "defect_type": "horizontal_stretch_1.26x",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "358868",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "535902",
+      "defect_type": "vertical_stretch_1.31x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "302107",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "158548",
+      "defect_type": "vertical_stretch_1.28x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "458821",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "17320",
+      "defect_type": "horizontal_stretch_1.32x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "491430",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "163114",
+      "defect_type": "horizontal_stretch_1.31x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "493074",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "417830",
+      "defect_type": "horizontal_stretch_1.23x",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "299200",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "134290",
+      "defect_type": "horizontal_stretch_1.24x",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "234956",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "357220",
+      "defect_type": "horizontal_stretch_1.27x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "102724",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "150812",
+      "defect_type": "vertical_stretch_1.34x",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    },
+    {
+      "img_id": "308507",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "91839",
+      "defect_type": "horizontal_stretch_1.30x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "142510",
+      "defect_type": "oversaturated_color_spill",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "187866",
+      "defect_type": "horizontal_stretch_1.35x",
+      "orig_pred": "left",
+      "swap_pred": "right",
+      "both_ok": true
+    },
+    {
+      "img_id": "96497",
+      "defect_type": "desaturated_color_loss",
+      "orig_pred": "right",
+      "swap_pred": "right",
+      "both_ok": false
+    }
+  ]
+}

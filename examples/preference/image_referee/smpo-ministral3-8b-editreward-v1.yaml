@@ -1,0 +1,57 @@
+# Stage 2 SMPO-VLM — Ministral-3-8B (merged SFT v3) + LoRA preference optimization on 4,000 EditReward pairs.
+# Directly maximizes the log-prob margin of the ground-truth verdict over the inverted-winner verdict.
+
+# --- Model (merged SFT v3b checkpoint) ---
+model_name_or_path: /outputs/merged/ministral3-8b-sft-v3
+use_liger_kernel: false               # Liger has no applier for mistral3
+
+# --- Dataset (built by scripts/image_referee/build_smpo_dataset.py) ---
+dataset: /outputs/datasets/editreward_v3_smpo
+test_size: 0.05
+
+# --- SMPO Hyperparameters ---
+beta: 1.0
+target_margin: 0.5
+initial_margin: 0.2
+chosen_sft_ratio: 0.5
+loss_type: smooth_lower_bound
+
+# --- LoRA (language model projections) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8        # effective batch = 8 preference pairs
+max_steps: 250
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 15
+seed: 42
+
+# --- Sequence Lengths ---
+max_length: 4096
+max_prompt_length: 3584               # 3x 512x512 Pixtral images + system/user text fits under 3584
+
+# --- Output ---
+output_dir: /outputs/checkpoints/ministral3-8b-editreward-smpo-v1
+eval_strategy: steps
+eval_steps: 50
+save_strategy: steps
+save_steps: 250
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataset_num_proc: 1
+dataloader_num_workers: 0

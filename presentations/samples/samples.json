@@ -1,0 +1,432 @@
+[
+  {
+    "scene": 7,
+    "category": "win",
+    "tag": "Logo / Texture Edit",
+    "instruction": "Change Pepsi logo in a way that each letter is made of fizzing soda bubbles.",
+    "gold_orig": "right",
+    "gold_swap": "left",
+    "images": {
+      "orig": "samples/scene_07_orig.jpg",
+      "left": "samples/scene_07_left.jpg",
+      "right": "samples/scene_07_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 5.0 vs R 9.0",
+      "orig_evidence": "Candidate B creatively transforms each letter of 'pepsi' into fizzing bubbles while maintaining clarity, whereas Candidate A replaces the logo with a bubble-filled circle around it.",
+      "swap_pred": "right",
+      "swap_ok": false,
+      "swap_scores": "L 6.0 vs R 9.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 4.0 vs R 6.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 3.0 vs 3.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 4.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 4.0 vs R 7.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 1.0, QA 3.0 vs 3.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 4.0",
+      "both_ok": true
+    }
+  },
+  {
+    "scene": 24,
+    "category": "win",
+    "tag": "Portrait / Local Edit",
+    "instruction": "Add a rose tattoo to the neck of the person in the image. The tatto should blend witht the painting style and the neck of the person.",
+    "gold_orig": "left",
+    "gold_swap": "right",
+    "images": {
+      "orig": "samples/scene_24_orig.jpg",
+      "left": "samples/scene_24_left.jpg",
+      "right": "samples/scene_24_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": "L 6.0 vs R 10.0",
+      "orig_evidence": "Candidate B\u2019s rose tattoo better blends with the sketch style and neck contours, while Candidate A\u2019s rose appears less integrated and slightly disjointed.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 10.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 4.0",
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 4.0 vs R 6.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": "L 8.0 vs R 6.0",
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 5.0 vs R 7.0",
+      "both_ok": true
+    }
+  },
+  {
+    "scene": 27,
+    "category": "win",
+    "tag": "Real Photo Replacement",
+    "instruction": "Replace the current blue car parked in the driveway with a sleek, modern black electric vehicle like a Tesla or similar style.",
+    "gold_orig": "right",
+    "gold_swap": "left",
+    "images": {
+      "orig": "samples/scene_27_orig.jpg",
+      "left": "samples/scene_27_left.jpg",
+      "right": "samples/scene_27_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 10.0",
+      "orig_evidence": "Candidate B features two sleek black electric vehicles matching the modern aesthetic, while Candidate A only replaces the car with a single black vehicle and lacks the cohesive modern styling.",
+      "swap_pred": "right",
+      "swap_ok": false,
+      "swap_scores": "L 7.0 vs R 10.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 8.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 8.0 vs R 4.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 4.0 vs R 7.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 8.0 vs R 5.0",
+      "both_ok": true
+    }
+  },
+  {
+    "scene": 36,
+    "category": "win",
+    "tag": "Color & Material Preservation",
+    "instruction": "Change the upholstery color of all the dining chairs from brown to a vibrant, deep navy blue.",
+    "gold_orig": "right",
+    "gold_swap": "left",
+    "images": {
+      "orig": "samples/scene_36_orig.jpg",
+      "left": "samples/scene_36_left.jpg",
+      "right": "samples/scene_36_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 10.0",
+      "orig_evidence": "Candidate B's navy blue upholstery is more vibrant and consistently applied across all chairs, while Candidate A's blue appears slightly muted and uneven in tone.",
+      "swap_pred": "right",
+      "swap_ok": false,
+      "swap_scores": "L 7.0 vs R 10.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 8.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 8.0 vs R 6.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 8.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 8.0 vs R 6.0",
+      "both_ok": true
+    }
+  },
+  {
+    "scene": 45,
+    "category": "win",
+    "tag": "Multi-Object Replacement",
+    "instruction": "replace all five hot air baloons with alien ship",
+    "gold_orig": "left",
+    "gold_swap": "right",
+    "images": {
+      "orig": "samples/scene_45_orig.jpg",
+      "left": "samples/scene_45_left.jpg",
+      "right": "samples/scene_45_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": "L 6.0 vs R 9.0",
+      "orig_evidence": "Candidate B replaces all hot air balloons with cohesive, thematically fitting alien ships and includes an alien creature, while Candidate A only partially replaces them with mismatched UFOs.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 5.0 vs R 7.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 4.0",
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 4.0 vs R 6.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 4.0",
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 4.0 vs R 6.0",
+      "both_ok": true
+    }
+  },
+  {
+    "scene": 15,
+    "category": "win",
+    "tag": "Exact Number / Text Edit",
+    "instruction": "Create a same version of this image but the 99 number change to 86 and 75 to 60",
+    "gold_orig": "right",
+    "gold_swap": "left",
+    "images": {
+      "orig": "samples/scene_15_orig.jpg",
+      "left": "samples/scene_15_left.jpg",
+      "right": "samples/scene_15_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 9.0 vs R 10.0",
+      "orig_evidence": "Candidate B correctly displays both the oxygen saturation (86) and pulse rate (60) as requested, while Candidate A only updates the oxygen saturation.",
+      "swap_pred": "right",
+      "swap_ok": false,
+      "swap_scores": "L 8.0 vs R 10.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 4.0 vs R 6.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 8.0 vs R 4.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 4.0 vs R 7.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 8.0 vs R 5.0",
+      "both_ok": true
+    }
+  },
+  {
+    "scene": 21,
+    "category": "win",
+    "tag": "Typography + Atmosphere",
+    "instruction": "Change the title to \u2018Miami by Night\u2019 in the same font, and swap the sky to a deep black night sky with firework.",
+    "gold_orig": "left",
+    "gold_swap": "right",
+    "images": {
+      "orig": "samples/scene_21_orig.jpg",
+      "left": "samples/scene_21_left.jpg",
+      "right": "samples/scene_21_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": "L 8.0 vs R 10.0",
+      "orig_evidence": "Candidate B has the title correctly changed to 'MIAMI by Night' and a more cohesive, vibrant firework display against a fully deep black night sky.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 10.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": "L 8.0 vs R 6.0",
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 8.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": "L 7.0 vs R 5.0",
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 5.0 vs R 8.0",
+      "both_ok": true
+    }
+  },
+  {
+    "scene": 0,
+    "category": "v4_only",
+    "tag": "Style Matching (v4 > v5)",
+    "instruction": "Convert the hill at the left side into a snow covered mountain, matching the style and texture of the original painting.",
+    "gold_orig": "right",
+    "gold_swap": "left",
+    "images": {
+      "orig": "samples/scene_00_orig.jpg",
+      "left": "samples/scene_00_left.jpg",
+      "right": "samples/scene_00_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 5.0 vs R 9.0",
+      "orig_evidence": "Candidate B better matches the original painting\u2019s style and texture with a more cohesive snow-covered mountain and improved sky integration.",
+      "swap_pred": "right",
+      "swap_ok": false,
+      "swap_scores": "L 6.0 vs R 10.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 8.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "left",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 4.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "right",
+      "orig_ok": true,
+      "orig_scores": "L 6.0 vs R 8.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_ok": false,
+      "swap_scores": "L 6.0 vs R 8.0",
+      "both_ok": false
+    }
+  },
+  {
+    "scene": 46,
+    "category": "v4_only",
+    "tag": "Interior Material (v4 > v5)",
+    "instruction": "Modify the floor material in the kitchen area, changing it to a high-quality realistic light grey ceramic tile texture with a noticeable but subtle glossy finish.",
+    "gold_orig": "left",
+    "gold_swap": "right",
+    "images": {
+      "orig": "samples/scene_46_orig.jpg",
+      "left": "samples/scene_46_left.jpg",
+      "right": "samples/scene_46_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": "L 6.0 vs R 8.0",
+      "orig_evidence": "Candidate B\u2019s kitchen floor features a more consistent, realistic light grey ceramic tile texture with a subtle glossy finish, while Candidate A\u2019s tiles appear less uniform and less refined.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 10.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "left",
+      "orig_ok": true,
+      "orig_scores": "L 5.0 vs R 3.0",
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 5.0 vs R 8.0",
+      "both_ok": true
+    },
+    "v5": {
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": "L 5.0 vs R 7.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 3.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 8.0",
+      "both_ok": false
+    }
+  },
+  {
+    "scene": 20,
+    "category": "hard",
+    "tag": "Hard Case (Error Analysis)",
+    "instruction": "Change the season to winter. The atmosphere should remain calm and peaceful.",
+    "gold_orig": "left",
+    "gold_swap": "right",
+    "images": {
+      "orig": "samples/scene_20_orig.jpg",
+      "left": "samples/scene_20_left.jpg",
+      "right": "samples/scene_20_right.jpg"
+    },
+    "base": {
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": "L 5.0 vs R 7.0",
+      "orig_evidence": "Candidate B better preserves the original structure while adding a more cohesive and natural winter texture, whereas Candidate A appears overly uniform and lacks subtle tonal variation.",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 5.0 vs R 7.0",
+      "both_ok": false
+    },
+    "v4": {
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": "L 6.0 vs R 8.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 4.0 vs R 6.0",
+      "both_ok": false
+    },
+    "v5": {
+      "orig_pred": "right",
+      "orig_ok": false,
+      "orig_scores": "L 6.0 vs R 8.0",
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_ok": true,
+      "swap_scores": "L 6.0 vs R 8.0",
+      "both_ok": false
+    }
+  }
+]
