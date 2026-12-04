@@ -1,5 +1,8 @@
 # Image referee
 
+Continuing on another machine? Read the [agent handoff](handoff.md) for project
+context, repository setup, and the next steps.
+
 We are building a multimodal referee that evaluates image edits, identifies specific
 failures, and provides feedback to improve image editing. We will first test whether
 the referee can select better candidate edits, then investigate using its scores
