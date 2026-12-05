@@ -77,8 +77,9 @@ def build_editreward_splits(
     max_pairs_per_key_eval: int = 1,
     min_score_margin_train: float = 1.5,
     min_score_margin_eval: float = 1.0,
+    revision: str | None = None,
 ) -> DatasetDict:
-    stream = load_dataset("TIGER-Lab/EditReward-Data", split="train", streaming=True)
+    stream = load_dataset("TIGER-Lab/EditReward-Data", split="train", streaming=True, revision=revision)
     train_rows: list[dict] = []
     eval_rows: list[dict] = []
     train_key_counts: Counter[str] = Counter()
@@ -199,6 +200,7 @@ def main() -> None:
     parser.add_argument("--min_margin_train", type=float, default=1.5)
     parser.add_argument("--min_margin_eval", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--revision", type=str, default=None, help="Pin the source dataset revision.")
     args = parser.parse_args()
 
     ds = build_editreward_splits(
@@ -208,9 +210,20 @@ def main() -> None:
         min_score_margin_train=args.min_margin_train,
         min_score_margin_eval=args.min_margin_eval,
         seed=args.seed,
+        revision=args.revision,
     )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     ds.save_to_disk(str(args.output_dir))
+    manifest = [
+        {
+            "source_key": row["source_key"],
+            "order": row["order"],
+            "instruction": row["instruction"],
+            "gold_winner": row["winner"],
+        }
+        for row in ds["eval"].remove_columns("images")
+    ]
+    (args.output_dir / "eval_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Saved dataset to {args.output_dir}: train={len(ds['train'])}, eval={len(ds['eval'])}")
 
     if args.push_to_hub:

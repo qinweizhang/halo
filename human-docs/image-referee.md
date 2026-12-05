@@ -1,5 +1,9 @@
 # Image referee project
 
+For fresh runs using the user's own credits, see the
+[Hugging Face reproduction guide](image-referee-hf.md) or
+[Modal reproduction guide](image-referee-modal.md).
+
 Build a referee that compares an original image, an editing instruction, and an
 edited image. It should judge instruction following, preservation of unrelated
 content, and visual correctness. Use its feedback to improve candidate selection
