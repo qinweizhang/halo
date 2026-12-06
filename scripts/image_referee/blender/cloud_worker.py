@@ -22,7 +22,7 @@ def main() -> None:
     output.mkdir()
     metadata = json.loads(Path("/inputs/metadata.json").read_text())
     model_path = "/model"
-    adapter_path = "/inputs/adapter"
+    adapter_path = "/adapter"
     if not args.preflight:
         # Safetensors mmap on a FUSE model mount can deadlock. Materialize files
         # on local disk before Transformers or PEFT opens tensor storages.
@@ -37,7 +37,7 @@ def main() -> None:
             exclude=[".cache/**"],
         )
         api.sync_bucket(
-            f"hf://buckets/qzhang/halo-referee-runs/benchmark-inputs/{args.run_name}/adapter",
+            f"hf://buckets/qzhang/halo-referee-runs/{metadata['adapter_bucket_path']}",
             adapter_path,
             quiet=True,
         )

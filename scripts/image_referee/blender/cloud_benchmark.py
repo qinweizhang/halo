@@ -50,12 +50,20 @@ def main() -> None:
     parser.add_argument("--dataset-repo", required=True)
     parser.add_argument("--dataset-revision", required=True)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--adapter-inputs", help="Reuse an owned benchmark-inputs/.../adapter bucket prefix")
+    parser.add_argument("--expected-adapter-sha256", help="Pinned weight hash required when reusing an adapter")
     parser.add_argument(
         "--gpu-seconds", type=int, default=2400, help="Remaining GPU allowance; never exceeds 40 minutes"
     )
     args = parser.parse_args()
     if not 120 <= args.gpu_seconds <= 2400:
         parser.error("GPU allowance must be between 120 and 2400 seconds")
+    if args.adapter_inputs and (
+        not args.adapter_inputs.startswith("benchmark-inputs/")
+        or not args.adapter_inputs.endswith("/adapter")
+        or not args.expected_adapter_sha256
+    ):
+        parser.error("Adapter reuse requires an owned benchmark prefix and pinned weight hash")
     records, config = validate_benchmark(args.source.resolve())
     if len(records) != 100 or any(r["split"] != "test" for r in records):
         raise ValueError("Expected exactly 100 evaluation-only scenes")
@@ -83,13 +91,15 @@ def main() -> None:
                 shutil.copyfile(args.source / relative, destination)
         adapter = staged / "adapter"
         adapter.mkdir()
-        api.download_bucket_files(
-            BUCKET,
-            files=[
+        files = [(f"{TRAIN_RUN}/metadata.json", staged / "metadata.json")]
+        if not args.adapter_inputs:
+            files.extend(
                 (f"{TRAIN_RUN}/checkpoints/checkpoint-10/{name}", adapter / name)
                 for name in ("adapter_config.json", "adapter_model.safetensors")
-            ]
-            + [(f"{TRAIN_RUN}/metadata.json", staged / "metadata.json")],
+            )
+        api.download_bucket_files(
+            BUCKET,
+            files=files,
             raise_on_missing_files=True,
         )
         metadata = json.loads((staged / "metadata.json").read_text())
@@ -111,6 +121,8 @@ def main() -> None:
                 "dataset_revision": args.dataset_revision,
                 "manifest_sha256": file_hash(data / "manifest.jsonl"),
                 "stage": config["stage"],
+                "adapter_bucket_path": args.adapter_inputs or f"benchmark-inputs/{run_name}/adapter",
+                "expected_adapter_sha256": args.expected_adapter_sha256,
             }
         )
         (staged / "metadata.json").write_text(json.dumps(metadata, indent=2))
@@ -165,6 +177,13 @@ def main() -> None:
                     read_only=True,
                 ),
                 Volume(type="bucket", source=BUCKET, path=f"{TRAIN_RUN}/model", mount_path="/model", read_only=True),
+                Volume(
+                    type="bucket",
+                    source=BUCKET,
+                    path=metadata["adapter_bucket_path"],
+                    mount_path="/adapter",
+                    read_only=True,
+                ),
             ],
         )
         kind = "preflight" if preflight else "evaluation"
@@ -178,6 +197,10 @@ def main() -> None:
         )
         if getattr(finished.status.stage, "value", finished.status.stage) != "COMPLETED":
             raise RuntimeError(f"{kind} failed; no automatic paid retry")
+        if preflight and args.expected_adapter_sha256:
+            preflight_result = json.loads((args.output / name).read_text())
+            if preflight_result["adapter_preflight"]["adapter_weights_sha256"] != args.expected_adapter_sha256:
+                raise ValueError("Reused adapter hash differs; refusing GPU submission")
         if not preflight:
             results = json.loads((args.output / name).read_text())
             results["dataset"] = receipt["dataset"]
