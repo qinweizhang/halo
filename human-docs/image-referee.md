@@ -10,12 +10,13 @@ content, and visual correctness. Use its feedback to improve candidate selection
 and, if experiments support it, train better image editors.
 
 Product identity is one application. The intended scope includes general image
-editing. No referee training or evaluation results are available yet.
+editing. Referee training and evaluation pipelines are implemented; the linked
+reproduction guides describe their measured runs.
 
 ## First experiment
 
-Start with hundreds of Blender-generated examples, with every image at most
-512 by 512 pixels. The proposed toy task is to recolor an object while preserving
+Start with 30 Blender-generated scenes, with every image at most
+512 by 512 pixels. The toy task is to recolor an object while preserving
 its proportions and the surrounding scene.
 
 For each original scene, render a correct recoloring and an incorrect recoloring
@@ -25,8 +26,9 @@ and background. Review renders to confirm the defect is visible.
 
 Split by scene and object configuration before producing variants. Keep all
 variants of one scene in the same split, and reserve unseen shapes and viewpoints
-for evaluation. A proposed starting size is 300 scenes with two edited candidates
-each; confirm that budget before generation.
+for evaluation. The confirmed starting size is 30 scenes with two edited candidates
+and one original each. See the [Blender guide](image-referee-blender.md) for
+rendering, labels, and the 24/3/3 scene split. Unseen-shape evaluation remains future work.
 
 You should evaluate verdict accuracy, false acceptance of faulty edits, and
 accuracy by deformation severity. Compare an unmodified referee, a prompted
@@ -36,8 +38,8 @@ alone does not demonstrate better editing.
 
 ## Code locations
 
-The scaffold contains empty files and recipe directories; project behavior is not
-implemented yet.
+The project code and training recipes live in these locations. Blender generation
+emits a raw scene manifest; exporting it for Halo remains a separate step.
 
 | Location | Responsibility |
 |---|---|
@@ -70,13 +72,14 @@ the final datasets and models on Hugging Face as required by the competition.
 
 ### Toy data
 
-- [ ] Confirm proportion distortion as the first failure mode and fix the dataset budget.
+- [x] Confirm proportion distortion as the first failure mode: 30 scenes, 90 images total.
 - [x] Create the project scaffold listed in Code locations.
-- [ ] Implement seeded Blender generation with fixed camera and scene parameters per pair.
-- [ ] Save original, instruction, candidate images, defect labels, and scene metadata.
-- [ ] Separate training, validation, and test scenes before rendering variants.
-- [ ] Check image dimensions, label balance, duplicate scenes, and visible defect severity.
-- [ ] Review a sample of correct and incorrect edits manually.
+- [x] Implement seeded Blender generation with fixed camera and scene parameters per pair.
+- [x] Save original, instruction, candidate images, defect labels, and scene metadata.
+- [x] Separate training, validation, and test scenes before rendering variants.
+- [ ] Export the Blender scene manifest through `dataset.py` for Halo training and evaluation.
+- [x] Check image dimensions, label balance, duplicate scenes, and visible defect severity.
+- [x] Review a sample of correct and incorrect edits manually.
 
 ### Referee and training
 
