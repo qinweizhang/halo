@@ -8,9 +8,23 @@ failures, and provides feedback to improve image editing. We will first test whe
 the referee can select better candidate edits, then investigate using its scores
 for editor training.
 
-Start with the [project plan and TODOs](human-docs/image-referee.md). It covers the
-Blender toy dataset, baseline models, training, evaluation, and submission tasks.
-The project is in setup; the referee and dataset generator are not implemented yet.
+Start with the [project plan and TODOs](human-docs/image-referee.md) and the
+[Blender benchmark notes](human-docs/image-referee-benchmarks.md).
+
+## Published referee adapters (`ft-mistral`)
+
+Both adapters are PEFT LoRAs (`all-linear` across Pixtral vision tower + projector +
+LM, `r=32`) trained with Halo 1.3.0 on `mistralai/Ministral-3-8B-Instruct-2512-BF16`:
+
+- **`sft-v6-targeted` (recommended all-rounder / proportion distortion):**
+  [`jschoormans/ministral3-8b-image-referee-v6-lora`](https://huggingface.co/jschoormans/ministral3-8b-image-referee-v6-lora)
+  (rev `8a5fedf1c198d39a91ccc9f0ab14a26410d62bd7`) — 95.0% `both_ok` on unseen
+  `MagicBrush dev` defects (100% color spill, 90% proportion distortion), 77.5% /
+  70.0% `both_ok` on OOD `EditScore/EditReward-Bench`, 9/10 general check.
+- **`sft-v4-vision` (pure human-preference best):**
+  [`jschoormans/ministral3-8b-image-referee-v4-lora`](https://huggingface.co/jschoormans/ministral3-8b-image-referee-v4-lora)
+  (rev `09615c0431361a11bccc03cb9cca372ef9f28ff6`) — 80.0% / 73.8% `both_ok` on OOD
+  `EditScore/EditReward-Bench`, 69.0% / 58.0% `both_ok` on `EditReward-v2`.
 
 ## Team setup
 
