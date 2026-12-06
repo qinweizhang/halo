@@ -52,6 +52,24 @@ def fraction(numerator: int, denominator: int) -> str:
     return f"{100 * numerator / denominator:.1f}%" if denominator else "—"
 
 
+def rejection_counts(records: list[dict]) -> dict:
+    counts = {"ties": 0, "other_nonbinary": 0, "malformed": 0}
+    decoder = json.JSONDecoder()
+    for record in records:
+        if record["parsed"]:
+            continue
+        raw = record.get("raw_text", "")
+        try:
+            value, _ = decoder.raw_decode(raw[raw.index("{") :])
+            if not isinstance(value, dict):
+                raise ValueError("Not an object")
+            kind = "ties" if str(value.get("winner", "")).lower() == "tie" else "other_nonbinary"
+        except ValueError:
+            kind = "malformed"
+        counts[kind] += 1
+    return counts
+
+
 def validated_models(results: dict, manifest: dict[str, dict]) -> list[dict]:
     labels = set()
     models = []
@@ -145,7 +163,7 @@ def generate_report(results: dict, scene_records: list[dict], image_root: Path, 
             ("Judgment accuracy", s["correct"], s["judgments"]),
             ("Both orders correct", s["both_correct"], s["complete_scenes"]),
             ("Order consistency", s["consistent"], s["complete_scenes"]),
-            ("Parsed verdicts", s["parsed"], s["judgments"]),
+            ("Valid binary verdicts", s["parsed"], s["judgments"]),
             ("Left predictions", s["left"], s["parsed"]),
         ]
         tiles = "".join(
@@ -155,10 +173,14 @@ def generate_report(results: dict, scene_records: list[dict], image_root: Path, 
         provenance = model.get("adapter_provenance") or "Unmodified base model"
         if not isinstance(provenance, str):
             provenance = json.dumps(provenance, ensure_ascii=False)
+        rejected = rejection_counts(model["records"])
         model_cards.append(
             f'<article class="model"><h3>{escape(model["label"])}</h3><p class="muted provenance">{escape(provenance)}</p>'
             f'<div class="metrics">{tiles}</div><p class="coverage">{s["scenes"]}/{len(manifest)} scenes represented · '
-            f"{s['complete_scenes']}/{len(manifest)} scenes have both orders</p></article>"
+            f"{s['complete_scenes']}/{len(manifest)} scenes have both orders</p>"
+            f'<p class="muted">Unsupported ties: {rejected["ties"]} · Other non-binary verdicts: '
+            f"{rejected['other_nonbinary']} · Malformed JSON: {rejected['malformed']}. "
+            "All rejected verdicts count as incorrect in overall accuracy.</p></article>"
         )
     lookup = [{(r["scene_id"], r["order"]): r for r in m["records"]} for m in models]
     gallery = []
@@ -185,7 +207,7 @@ def generate_report(results: dict, scene_records: list[dict], image_root: Path, 
                     rows.append(f'<p class="muted">{order}: measurement missing</p>')
                     continue
                 model_records.append(r)
-                verdict = "Correct" if r["correct"] else "Unparsed" if not r["parsed"] else "Incorrect"
+                verdict = "Correct" if r["correct"] else "Non-binary / unparsed" if not r["parsed"] else "Incorrect"
                 css = "good" if r["correct"] else "bad"
                 elapsed = r.get("elapsed_seconds")
                 timing = f" · {float(elapsed):.2f}s" if elapsed is not None else ""
@@ -261,11 +283,11 @@ def generate_report(results: dict, scene_records: list[dict], image_root: Path, 
 +<nav><a href="#results">Results</a><a href="#breakdowns">Breakdowns</a><a href="#scenes">Scene review</a><a href="#provenance">Provenance</a></nav></header>
 +<section class="notice"><strong>Diagnostic synthetic benchmark</strong><p>These measurements test controlled recoloring and proportion preservation. They do not establish real-world transfer or a training gain. The two presentation orders share one scene; they are not independent samples.</p></section>
 +<section id="results"><h2>Measured results</h2>{"".join(model_cards)}
-+<details class="definitions"><summary>Metric definitions</summary><ul><li>Judgment accuracy counts every presentation, with unparsed responses counted as incorrect.</li><li>Both orders correct counts scenes whose original and swapped presentations are both correct. It does not mean both candidates are acceptable.</li><li>Order consistency requires two parsed judgments that select the same physical candidate after swapping its position.</li><li>Left predictions is the fraction of parsed responses choosing the left candidate.</li><li>Coverage shows missing judgments explicitly. No confidence interval treats repeated orders as independent samples.</li></ul></details>{f'<ul class="notes">{notes}</ul>' if notes else ""}</section>
++<details class="definitions"><summary>Metric definitions</summary><ul><li>Judgment accuracy counts every presentation. Unsupported ties and malformed responses count as incorrect. A valid binary verdict requires a left/right winner; this is stricter than JSON syntax validity.</li><li>Both orders correct counts scenes whose original and swapped presentations are both correct. It does not mean both candidates are acceptable.</li><li>Order consistency requires two parsed judgments that select the same physical candidate after swapping its position.</li><li>Left predictions is the fraction of parsed responses choosing the left candidate.</li><li>Coverage shows missing judgments explicitly. No confidence interval treats repeated orders as independent samples.</li></ul></details>{f'<ul class="notes">{notes}</ul>' if notes else ""}</section>
 +<section id="breakdowns"><h2>Where judgments succeed or fail</h2><p class="muted">Rates below count judgments; paired-scene counts show the underlying sample size. Categories are descriptive and can be correlated.</p>
 +<h3>Object family</h3>{breakdown(models, manifest, "shape")}<h3>Deformation axis</h3>{breakdown(models, manifest, "axis")}<h3>Scale factor</h3>{breakdown(models, manifest, "severity")}</section>
 +<section id="scenes"><h2>Inspect the scenes</h2><p class="muted">Images show the original candidate order. A swapped judgment presents candidate B on the left and candidate A on the right.</p>
-+<div class="filters"><label>Model<select id="model-filter">{model_options}</select></label><label>Outcome<select id="status-filter"><option value="all">All scenes</option><option value="problem">Any error or missing verdict</option><option value="correct">Both orders correct</option><option value="unparsed">Unparsed response</option><option value="missing">Missing measurement</option></select></label><label>Shape<select id="shape-filter"><option value="all">All shapes</option>{shape_options}</select></label><label class="search">Search<input id="search-filter" type="search" placeholder="Scene, instruction, or evidence"></label></div>
++<div class="filters"><label>Model<select id="model-filter">{model_options}</select></label><label>Outcome<select id="status-filter"><option value="all">All scenes</option><option value="problem">Any error or missing verdict</option><option value="correct">Both orders correct</option><option value="unparsed">Non-binary / unparsed</option><option value="missing">Missing measurement</option></select></label><label>Shape<select id="shape-filter"><option value="all">All shapes</option>{shape_options}</select></label><label class="search">Search<input id="search-filter" type="search" placeholder="Scene, instruction, or evidence"></label></div>
 +<p id="visible-count" aria-live="polite"></p><div class="gallery">{"".join(gallery)}</div></section>
 +<section id="provenance"><h2>Reproduce and interpret</h2><dl>{provenance_html}</dl><p class="muted">This report is self-contained. Images are display thumbnails; use the pinned dataset for original PNG bytes. Ground-truth labels and diagnostic metadata must stay outside model-visible prompts. Raw responses are preserved under each judgment.</p></section>
 +<footer>White Circle Halo Competition · image-editing referee · measured evaluation report</footer></div>""".replace(

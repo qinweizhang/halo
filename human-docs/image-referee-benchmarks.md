@@ -1,0 +1,113 @@
+# Blender referee diagnostic benchmarks
+
+Run the existing referee on two frozen, evaluation-only datasets before training
+on Blender data. Step one uses simple geometric objects. Step two uses procedural
+mugs, chairs, tables, and lamps in furnished, textured scenes. Each stage contains
+100 scenes and 300 RGB images at 512 by 512 pixels.
+
+Every scene has one correct recoloring and one recoloring with object-only
+proportion distortion. Camera, lighting, and surroundings stay fixed within each
+triplet. The evaluator presents both candidate orders to expose position bias:
+200 judgments per model, or 400 for the base and one adapter.
+
+## Model comparison
+
+Both conditions use `mistralai/Ministral-3-8B-Instruct-2512-BF16` at revision
+`fb3313d27dd71163eb24636a1845883489b542f2`. The adapter is the user's saved
+ten-step Halo smoke adapter. It is a pipeline control, not Jasper's full SFT
+checkpoint, which this account cannot access. Neither condition was trained on
+these Blender scenes. No training occurs in either benchmark stage.
+
+The processor requests `fix_mistral_regex=True` identically for both conditions.
+A CPU preflight loads the processor, checks image hashes and labels, and verifies
+the adapter's base-model provenance before an H200 job starts.
+
+## Generate, store, and evaluate
+
+Use the [Blender setup](image-referee-blender.md) to locate the executable, then
+generate a separate evaluation dataset:
+
+```bash
+blender --background --factory-startup --python-exit-code 1 \
+  --python scripts/image_referee/blender/benchmark.py -- \
+  --stage simple --scenes 100 --seed 20261206 --save-blend \
+  --output-dir /tmp/blender-simple-100
+```
+
+The benchmark generator assigns every scene to `test`. It freezes source hashes,
+scene parameters, labels, and image hashes. Keep these scenes out of future
+training and prompt tuning. Resume uses the same arguments with `--resume` and
+rejects changed code or artifacts.
+
+The [private dataset publisher](image-referee-blender.md#hugging-face-dataset)
+also packages evaluation-only benchmarks. Use a fresh private dataset repository
+for each stage and pin its uploaded revision.
+
+Preview the evaluation job plan without submission:
+
+```bash
+python -m scripts.image_referee.blender.cloud_benchmark \
+  --source /tmp/blender-simple-100 --output /tmp/blender-simple-results \
+  --dataset-repo qzhang/blender-proportion-benchmark-simple-v1 \
+  --dataset-revision 8ac55bb603123a5dd7894fc047ae8d1ec9cfd69b
+```
+
+Add `--execute` to upload private inputs, run CPU preflight, and then launch one
+H200 evaluation with a 40-minute timeout and one attempt. At the checked rate of
+$5/hour, that caps GPU execution at about $3.33 per stage. CPU execution, storage,
+and billing adjustments are separate. A failed stage receives no automatic paid
+retry. Results are saved in the private artifact bucket and downloaded locally.
+
+Generate a self-contained HTML summary from measured results:
+
+```bash
+python -m scripts.image_referee.blender.report \
+  --results /tmp/blender-simple-results/evaluation.json \
+  --manifest /tmp/blender-simple-100/manifest.jsonl \
+  --image-root /tmp/blender-simple-100 \
+  --output /tmp/blender-simple-summary.html --title 'Step one: simple scenes'
+```
+
+The report includes accuracy, valid binary-verdict rate, candidate-position bias, both-orders
+correct, order consistency, category breakdowns, and an embedded scene gallery
+with raw verdicts. Both-orders correct means both presentations select the right
+candidate; it does not mean both candidates are acceptable. The two orders share
+one scene and must not be treated as independent samples.
+
+## Execution order
+
+Finish step one's evaluation, HTML summary, and private code push before rendering
+step two. Repeat the same model conditions for step two using `--stage harder`
+and seed `20261207`. Inspect one example per procedural object family before the
+full render. Differences between stages reflect several scene changes together;
+they do not isolate the effect of texture, clutter, or object family individually.
+
+After step two's summary and private push, stop. Blender SFT, real-edit transfer
+experiments, rotation defects, and lighting defects require further instruction.
+
+## Step one results
+
+The [HTML summary](../presentations/blender-step1-summary.html) contains all 100
+scene triplets and raw responses. The [measured JSON](../experiments/evals/blender_step1_simple_100.json)
+preserves all 400 judgments. The private
+[simple-scene dataset](https://huggingface.co/datasets/qzhang/blender-proportion-benchmark-simple-v1)
+is pinned in the reproduction command above.
+
+| Condition | Correct judgments | Both orders correct | Valid binary verdicts | Unsupported ties |
+|---|---:|---:|---:|---:|
+| Base | 90/200 (45.0%) | 4/100 | 176/200 | 24 |
+| Ten-step smoke control | 67/200 (33.5%) | 8/100 | 111/200 | 89 |
+
+Every rejected response was valid JSON with `winner: tie`; none was malformed
+JSON. The binary benchmark counts these unsupported abstentions as incorrect.
+The base selected left in only 9 of 176 valid binary judgments, showing strong
+right-position bias. These measurements do not evaluate Jasper's full SFT model
+or demonstrate a Blender training gain.
+
+Rendering took about 203 seconds on the local Mac. The
+[H200 job](https://huggingface.co/jobs/qzhang/6b14ce5d5f905d98005e4809)
+ran for 1,658 seconds, corresponding to approximately $2.30 of GPU compute at the
+checked rate. CPU preflight ran for 51 seconds. No GPU retry was launched.
+Both conditions used the same mounted base checkpoint; model loading was slow
+before the first judgment. The worker supports local model copies for subsequent
+stages to avoid memory-mapped weight access through a network mount.

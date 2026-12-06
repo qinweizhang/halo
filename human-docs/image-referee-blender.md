@@ -67,6 +67,8 @@ dataset exporter still needs to map these records to pairwise messages and retai
 the existing scene splits, including when producing swapped candidate orders.
 
 See the [project plan](image-referee.md) for the next steps.
+The [diagnostic benchmark guide](image-referee-benchmarks.md) covers the separate
+100-scene simple and harder evaluation stages and their HTML summaries.
 
 ## Hugging Face dataset
 

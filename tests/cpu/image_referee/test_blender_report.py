@@ -11,10 +11,26 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO))
 
-from scripts.image_referee.blender.report import generate_report, safe_url, summarize, validated_models
+from scripts.image_referee.blender.report import (
+    generate_report,
+    rejection_counts,
+    safe_url,
+    summarize,
+    validated_models,
+)
 
 
 class BlenderReportTests(unittest.TestCase):
+    def test_ties_are_not_malformed_json(self):
+        counts = rejection_counts(
+            [
+                {"parsed": False, "raw_text": '```json\n{"winner":"tie"}\n```'},
+                {"parsed": False, "raw_text": '{"winner":'},
+                {"parsed": True, "raw_text": '{"winner":"left"}'},
+            ]
+        )
+        self.assertEqual(counts, {"ties": 1, "other_nonbinary": 0, "malformed": 1})
+
     def setUp(self):
         self.scene = {
             "scene_id": "scene_00000",

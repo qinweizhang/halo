@@ -50,7 +50,12 @@ def main() -> None:
     parser.add_argument("--dataset-repo", required=True)
     parser.add_argument("--dataset-revision", required=True)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument(
+        "--gpu-seconds", type=int, default=2400, help="Remaining GPU allowance; never exceeds 40 minutes"
+    )
     args = parser.parse_args()
+    if not 120 <= args.gpu_seconds <= 2400:
+        parser.error("GPU allowance must be between 120 and 2400 seconds")
     records, config = validate_benchmark(args.source.resolve())
     if len(records) != 100 or any(r["split"] != "test" for r in records):
         raise ValueError("Expected exactly 100 evaluation-only scenes")
@@ -119,10 +124,10 @@ def main() -> None:
         "run_name": run_name,
         "dataset": {"repo_id": args.dataset_repo, "revision": args.dataset_revision, "scenes": 100},
         "jobs": {},
-        "gpu_timeout_seconds": 2400,
+        "gpu_timeout_seconds": args.gpu_seconds,
     }
     for preflight in (True, False):
-        seconds = 300 if preflight else 2400
+        seconds = 300 if preflight else args.gpu_seconds
         bootstrap = (
             "set -euo pipefail; mkdir -p /workspace/scripts/image_referee; "
             "cp -r /inputs/code/. /workspace/scripts/image_referee/; cd /workspace; "
@@ -184,7 +189,7 @@ def main() -> None:
             results["comparison_notes"].extend(
                 [
                     "Jasper's full SFT adapter is unavailable to this account; the saved 10-step adapter is only a pipeline control.",
-                    "No Blender images were used to train either evaluated condition.",
+                    "These newly generated benchmark scenes were not used for project fine-tuning; the base model's pretraining data is not audited here.",
                 ]
             )
             (args.output / name).write_text(json.dumps(results, indent=2))
