@@ -16,6 +16,7 @@ from datasets import Dataset, Features, Image, Value
 from huggingface_hub import HfApi
 from PIL import Image as PILImage
 
+from scripts.image_referee.blender.benchmark import validate_benchmark
 from scripts.image_referee.blender.generate import file_hash, make_plan
 
 REPO = Path(__file__).resolve().parents[3]
@@ -53,7 +54,8 @@ def validate_source(source: Path) -> tuple[list[dict], dict]:
 
 
 def package_dataset(source: Path, output: Path, repo_id: str) -> dict:
-    records, config = validate_source(source)
+    settings = json.loads((source / "config.json").read_text())
+    records, config = validate_benchmark(source) if settings.get("evaluation_only") else validate_source(source)
     if output.exists():
         raise FileExistsError("Use a fresh export directory")
     if output == REPO or REPO in output.parents:
@@ -103,8 +105,9 @@ def package_dataset(source: Path, output: Path, repo_id: str) -> dict:
                     "scene_seed": str(r["seed"]),
                 }
             )
-        Dataset.from_list(rows, features=features).to_parquet(str(output / "data" / f"{target_split}.parquet"))
         counts[target_split] = len(rows)
+        if rows:
+            Dataset.from_list(rows, features=features).to_parquet(str(output / "data" / f"{target_split}.parquet"))
     assets = output / "assets"
     assets.mkdir()
     with zipfile.ZipFile(assets / "blender-sources.zip", "w", zipfile.ZIP_DEFLATED) as archive:
@@ -125,12 +128,18 @@ def package_dataset(source: Path, output: Path, repo_id: str) -> dict:
         "images": len(records) * 3,
         "splits": counts,
         "correct_candidate_counts": dict(Counter(r["correct_candidate"] for r in records)),
-        "generator_sha256": config["generator_sha256"],
+        "generator_sha256": config.get("generator_sha256"),
+        "generator_hashes": config.get("generator_hashes"),
+        "evaluation_only": config.get("evaluation_only", False),
         "manifest_sha256": file_hash(source / "manifest.jsonl"),
         "source_code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
         "exporter_sha256": file_hash(Path(__file__)),
         "library_versions": {"datasets": datasets.__version__, "pillow": PIL.__version__},
     }
+    split_files = "\n".join(
+        f"  - split: {name}\n    path: data/{name}.parquet" for name, count in counts.items() if count
+    )
+    sample_split = next(name for name, count in counts.items() if count)
     (output / "README.md").write_text(f"""---
 language:
 - en
@@ -145,15 +154,10 @@ size_categories:
 configs:
 - config_name: default
   data_files:
-  - split: train
-    path: data/train.parquet
-  - split: validation
-    path: data/validation.parquet
-  - split: test
-    path: data/test.parquet
+{split_files}
 ---
 
-# Blender proportion referee v1
+# {repo_id.split("/")[-1]}
 
 Created for the White Circle Halo Competition. This private working dataset
 contains {len(records)} synthetic Blender scenes and {len(records) * 3} original PNG images
@@ -171,15 +175,15 @@ were checked against the frozen manifest and hashes before packaging.
 from datasets import load_dataset
 
 ds = load_dataset("{repo_id}", revision="<commit-sha>", token=True)
-row = ds["train"][0]
+row = ds["{sample_split}"][0]
 original = row["source_image"]
 candidate_a, candidate_b = row["candidate_a"], row["candidate_b"]
 ```
 
 Feed only the instruction and three images to the referee. Ground-truth fields
 (`correct_candidate`, deformation, shape, colors, and seed) are supervision or
-analysis metadata; exclude them from model-visible prompts. The three-scene
-holdouts are pipeline checks and cannot establish generalization or training gains.
+analysis metadata; exclude them from model-visible prompts. These controlled
+synthetic scenes cannot establish real-world generalization or training gains.
 This package preserves raw triplets; Halo message formatting is a separate step.
 
 `assets/blender-sources.zip` contains editable `.blend` files and per-scene
@@ -188,7 +192,9 @@ contains the frozen manifest, generator settings, hashes, validation report, and
 export provenance. Generator and exporter code live in the private project repo:
 https://github.com/qinweizhang/whitecircle-image-referee
 
-No external image assets or human images were used. Public release and licensing
+Evaluation-only: {config.get("evaluation_only", False)}. Evaluation-only scenes
+must not be used for training or prompt tuning. Original and swapped presentations
+are correlated observations of one scene. No external image assets or human images were used. Public release and licensing
 remain undecided. This dataset has not been used to claim a measured training gain.
 """)
     report["files"] = {str(p.relative_to(output)): file_hash(p) for p in output.rglob("*") if p.is_file()}
@@ -216,7 +222,7 @@ def main() -> None:
             repo_id=args.repo_id,
             repo_type="dataset",
             folder_path=str(args.output),
-            commit_message="Add 30 verified Blender proportion-distortion scenes",
+            commit_message=f"Add {report['rows']} verified Blender proportion-distortion scenes",
         )
         report["revision"] = commit.oid
         report["url"] = f"https://huggingface.co/datasets/{args.repo_id}"
