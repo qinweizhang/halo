@@ -67,3 +67,46 @@ dataset exporter still needs to map these records to pairwise messages and retai
 the existing scene splits, including when producing swapped candidate orders.
 
 See the [project plan](image-referee.md) for the next steps.
+
+## Hugging Face dataset
+
+The private dataset is
+[qzhang/blender-proportion-referee-v1](https://huggingface.co/datasets/qzhang/blender-proportion-referee-v1).
+Its frozen revision is `e846e0795dceb685ff5a360f4abc0bed6c26710a`.
+It preserves the 24/3/3 scene split, with `val` named `validation` on Hugging Face.
+Each row contains the original and both candidates as native image columns, the
+instruction, correct candidate, and scene attributes. PNG bytes are embedded in
+Parquet, so the dataset does not depend on the original Mac's file paths.
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset(
+    "qzhang/blender-proportion-referee-v1",
+    revision="e846e0795dceb685ff5a360f4abc0bed6c26710a",
+    token=True,
+)
+row = ds["train"][0]
+images = [row["source_image"], row["candidate_a"], row["candidate_b"]]
+```
+
+Use the saved Hugging Face login with permission to read the private dataset.
+The repository includes editable Blender sources in an archive, the dataset card,
+and provenance with the manifest, hashes, library versions, and source-code commit.
+The card leaves public-release licensing undecided. Model weights and training
+checkpoints remain separate assets.
+
+To package another generated batch, use
+`scripts/image_referee/blender/publish_dataset.py` in an environment with
+`datasets`, `huggingface_hub`, and Pillow:
+
+```bash
+python -m scripts.image_referee.blender.publish_dataset \
+  --source /tmp/blender-proportions-30 --output /tmp/blender-hf-package
+```
+
+This verifies the frozen source and exports the package locally. Add `--push`
+and `--repo-id <owner>/<new-dataset>` to create a private repository and upload.
+The publisher requires the authenticated owner and refuses an existing repository,
+so it cannot overwrite an older dataset by accident. Use fresh output directories.
+It launches no GPU job. Halo message formatting remains a separate exporter step.
