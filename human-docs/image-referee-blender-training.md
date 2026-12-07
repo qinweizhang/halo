@@ -39,14 +39,28 @@ could not access a Metal device. The two frozen 100-scene evaluation sets were
 left untouched and use their original renderer. This gives a useful renderer
 shift, but the scenes still share Blender geometry and the same defect family.
 
-The raw Blender PNGs are kept locally at
-`../data/blender-referee-training-v1/`, outside Git. The validated SFT and SMPO
-DatasetDicts and their hashes are stored in the
-private bucket under `qzhang/halo-referee-runs/code/blender-20261207-084252/`.
-Run outputs, logs, and both adapters are in
-`qzhang/halo-referee-runs/runs/blender-20261207-084252/`. Generated images and
-raw model weights are not committed to Git; the HTML reports include only
-reduced display thumbnails. The local run copy is under
+The public [dataset repository](https://huggingface.co/datasets/qzhang/blender-referee-training-v1)
+contains the raw 512px PNG triplets, SFT rows, SMPO pairs, and provenance. Its
+revision is `c1a02a52dd97449c30b7b0b8d80ad834e80a4fa7`; it is released under
+CC BY 4.0. The earlier 30-scene dataset and both 100-scene evaluation datasets
+were already public.
+
+The public model repositories contain the two trained adapters:
+[SFT](https://huggingface.co/qzhang/ministral3-8b-image-referee-blender-sft-v1)
+(revision `543a58b129f583e7b8e1e26b1dd07569629fbb56`) and
+[SMPO](https://huggingface.co/qzhang/ministral3-8b-image-referee-blender-smpo-v1)
+(revision `ec3760b75774b13b6facd7308ed97f0558c699ba`). Both include the pinned
+base revision, loader files, provenance, and run notes. The base checkpoint is
+public separately. The SMPO adapter requires first merging the SFT adapter into
+that base; its model card gives the loading sequence. Adapter repos use Apache
+2.0, matching the base model's license.
+
+Run outputs, logs, and backup adapters remain in the private
+`qzhang/halo-referee-runs` bucket under
+`runs/blender-20261207-084252/`. The public exports include only the data and
+model files needed to use and reproduce the run, not the whole bucket. Generated
+images and raw model weights are not committed to Git; the HTML reports embed
+only reduced display thumbnails. The local run copy is under
 `/tmp/referee-blender-results/blender-20261207-084252/`.
 
 ## Frozen evaluation

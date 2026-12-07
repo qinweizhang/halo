@@ -38,6 +38,10 @@ They do not measure image-editor improvement or real-photo transfer. See the
 [simple-scene HTML](experiments/evals/blender-referee-sft-smpo-simple.html) and
 [furnished-scene HTML](experiments/evals/blender-referee-sft-smpo-harder.html).
 
+Public artifacts: [raw and Halo-ready dataset](https://huggingface.co/datasets/qzhang/blender-referee-training-v1),
+[SFT adapter](https://huggingface.co/qzhang/ministral3-8b-image-referee-blender-sft-v1),
+and [SMPO adapter](https://huggingface.co/qzhang/ministral3-8b-image-referee-blender-smpo-v1).
+
 ## Team setup
 
 Work in the [private repository](https://github.com/qinweizhang/whitecircle-image-referee).
