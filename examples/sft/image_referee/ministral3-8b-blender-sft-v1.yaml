@@ -1,0 +1,38 @@
+# Blender referee SFT pilot: 270 furnished training scenes, both candidate orders.
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+dataset:
+  - qzhang/blender-referee-training-v1:sft
+conversation_field: messages
+images_field: images
+test_size: null                 # preserve the scene-level train/test split from the Hub dataset
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: all-linear
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 4
+max_steps: 120
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 12
+seed: 42
+max_length: 4096
+packing: false
+output_dir: /outputs/checkpoints/ministral3-8b-blender-sft-v1
+eval_strategy: steps
+eval_steps: 40
+save_strategy: steps
+save_steps: 120
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataset_num_proc: 1
+dataloader_num_workers: 0
+remove_unused_columns: false
+assistant_message_template: "[/INST]"

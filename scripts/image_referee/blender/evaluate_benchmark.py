@@ -212,11 +212,18 @@ def main() -> None:
     parser.add_argument("--model-revision", required=True)
     parser.add_argument("--adapter-path", type=Path)
     parser.add_argument("--adapter-label", default="Saved adapter")
+    parser.add_argument(
+        "--adapter-only",
+        action="store_true",
+        help="Evaluate only the adapter; use when a pinned base result already exists",
+    )
     parser.add_argument("--output-json", type=Path, required=True)
     parser.add_argument("--stage", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=160)
     parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
+    if args.adapter_only and not args.adapter_path:
+        parser.error("--adapter-only requires --adapter-path")
     if args.output_json.exists():
         parser.error("Use a fresh output JSON path")
     manifest = validate_manifest(args.manifest, args.image_root)
@@ -251,10 +258,11 @@ def main() -> None:
             result.update({"status": "preflight_complete", "adapter_preflight": adapter})
         else:
             referee = build_referee(args.model, processor, args.max_new_tokens)
-            base = {"label": "Base", "adapter_provenance": None, "records": []}
-            result["models"].append(base)
             result["status"] = "running"
-            evaluate_condition(referee, manifest, args.image_root, base, result, args.output_json)
+            if not args.adapter_only:
+                base = {"label": "Base", "adapter_provenance": None, "records": []}
+                result["models"].append(base)
+                evaluate_condition(referee, manifest, args.image_root, base, result, args.output_json)
             if args.adapter_path:
                 from peft import PeftModel  # noqa: PLC0415
 

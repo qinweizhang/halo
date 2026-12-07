@@ -316,10 +316,25 @@ def generate_report(results: dict, scene_records: list[dict], image_root: Path, 
     )
     model_options = "".join(f'<option value="{i}">{escape(m["label"])}</option>' for i, m in enumerate(models))
     stages = escape(str(results.get("stage", "Blender benchmark")))
+    trained = bool(results.get("training_run"))
+    lead = (
+        f"{len(manifest)} held-out Blender scenes, two candidate orders each. Base, SFT, and SMPO are compared."
+        if trained
+        else f"{len(manifest)} controlled scenes. Two candidate orders per model. No training was performed in this stage."
+    )
+    notice = (
+        "These held-out synthetic measurements test controlled recoloring and proportion preservation. "
+        "They do not establish transfer to real photographs or general image-editing tasks. The two orders "
+        "share one scene and are not independent samples."
+        if trained
+        else "These measurements test controlled recoloring and proportion preservation. They do not establish "
+        "real-world transfer or a training gain. The two presentation orders share one scene; they are not "
+        "independent samples."
+    )
     body = f"""<div class="container"><header class="hero"><div class="eyebrow">IMAGE REFEREE / {stages}</div>
-+<h1>{escape(title)}</h1><p class="lead">{len(manifest)} controlled scenes. Two candidate orders per model. No training was performed in this stage.</p>
++<h1>{escape(title)}</h1><p class="lead">{lead}</p>
 +<nav><a href="#results">Results</a><a href="#breakdowns">Breakdowns</a><a href="#scenes">Scene review</a><a href="#provenance">Provenance</a></nav></header>
-+<section class="notice"><strong>Diagnostic synthetic benchmark</strong><p>These measurements test controlled recoloring and proportion preservation. They do not establish real-world transfer or a training gain. The two presentation orders share one scene; they are not independent samples.</p></section>
++<section class="notice"><strong>Diagnostic synthetic benchmark</strong><p>{notice}</p></section>
 +<section id="results"><h2>Measured results</h2>{"".join(model_cards)}
 +<details class="definitions"><summary>Metric definitions</summary><ul><li>Judgment accuracy counts every presentation. Unsupported ties and malformed responses count as incorrect. A valid binary verdict requires a left/right winner; this is stricter than JSON syntax validity.</li><li>Both orders correct counts scenes whose original and swapped presentations are both correct. It does not mean both candidates are acceptable.</li><li>Order consistency requires two parsed judgments that select the same physical candidate after swapping its position.</li><li>Left predictions is the fraction of parsed responses choosing the left candidate.</li><li>Coverage shows missing judgments explicitly. No confidence interval treats repeated orders as independent samples.</li></ul></details>{f'<ul class="notes">{notes}</ul>' if notes else ""}</section>
 +{comparison}<section id="breakdowns"><h2>Where judgments succeed or fail</h2><p class="muted">Rates below count judgments; paired-scene counts show the underlying sample size. Categories are descriptive and can be correlated.</p>

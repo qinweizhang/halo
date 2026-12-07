@@ -1,0 +1,59 @@
+{
+  "run_dir": "/tmp/referee-blender-results/blender-20261207-084252",
+  "reports": {
+    "simple": {
+      "html": "/Users/Kerry/Documents/ChatGPT/whitecircle-project/halo/experiments/evals/blender-referee-sft-smpo-simple.html",
+      "json": "/Users/Kerry/Documents/ChatGPT/whitecircle-project/halo/experiments/evals/blender-referee-sft-smpo-simple-results.json",
+      "metrics": {
+        "Base": {
+          "correct": 89,
+          "judgments": 200,
+          "both_orders_correct": 3,
+          "scenes": 100,
+          "parsed": 176
+        },
+        "SFT": {
+          "correct": 188,
+          "judgments": 200,
+          "both_orders_correct": 90,
+          "scenes": 100,
+          "parsed": 200
+        },
+        "SMPO": {
+          "correct": 186,
+          "judgments": 200,
+          "both_orders_correct": 88,
+          "scenes": 100,
+          "parsed": 200
+        }
+      }
+    },
+    "harder": {
+      "html": "/Users/Kerry/Documents/ChatGPT/whitecircle-project/halo/experiments/evals/blender-referee-sft-smpo-harder.html",
+      "json": "/Users/Kerry/Documents/ChatGPT/whitecircle-project/halo/experiments/evals/blender-referee-sft-smpo-harder-results.json",
+      "metrics": {
+        "Base": {
+          "correct": 93,
+          "judgments": 200,
+          "both_orders_correct": 3,
+          "scenes": 100,
+          "parsed": 185
+        },
+        "SFT": {
+          "correct": 198,
+          "judgments": 200,
+          "both_orders_correct": 98,
+          "scenes": 100,
+          "parsed": 200
+        },
+        "SMPO": {
+          "correct": 197,
+          "judgments": 200,
+          "both_orders_correct": 97,
+          "scenes": 100,
+          "parsed": 200
+        }
+      }
+    }
+  }
+}
