@@ -26,6 +26,18 @@ LM, `r=32`) trained with Halo 1.3.0 on `mistralai/Ministral-3-8B-Instruct-2512-B
   (rev `09615c0431361a11bccc03cb9cca372ef9f28ff6`) — 80.0% / 73.8% `both_ok` on OOD
   `EditScore/EditReward-Bench`, 69.0% / 58.0% `both_ok` on `EditReward-v2`.
 
+## Blender referee pilot (qzhang)
+
+We trained the referee on 300 synthetic proportion-distortion scenes with 120
+Halo SFT steps, then 100 SMPO preference steps. On two held-out 100-scene
+Blender benchmarks, SFT reached 94.0% and 99.0% judgment accuracy (90% and 98%
+both-order accuracy); SMPO reached 93.0% and 98.5%. These results show transfer
+between held-out Blender scenes and render styles for this single failure mode.
+They do not measure image-editor improvement or real-photo transfer. See the
+[run report](human-docs/image-referee-blender-training.md) and its
+[simple-scene HTML](experiments/evals/blender-referee-sft-smpo-simple.html) and
+[furnished-scene HTML](experiments/evals/blender-referee-sft-smpo-harder.html).
+
 ## Team setup
 
 Work in the [private repository](https://github.com/qinweizhang/whitecircle-image-referee).

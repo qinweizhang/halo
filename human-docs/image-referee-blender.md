@@ -112,3 +112,6 @@ and `--repo-id <owner>/<new-dataset>` to create a private repository and upload.
 The publisher requires the authenticated owner and refuses an existing repository,
 so it cannot overwrite an older dataset by accident. Use fresh output directories.
 It launches no GPU job. Halo message formatting remains a separate exporter step.
+
+For the separate 300-scene training set, the balanced multimodal SFT/SMPO export,
+and the measured H200 run, see the [training guide](image-referee-blender-training.md).
