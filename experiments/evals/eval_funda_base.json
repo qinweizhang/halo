@@ -1,0 +1,879 @@
+{
+  "benchmark": "funda_huisvijverlaan_15_virtual_staging",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": null,
+  "rooms": 12,
+  "total_scene_tasks": 36,
+  "objective_scene_tasks": 24,
+  "objective_accuracy": 0.5833,
+  "objective_both_ok": 0.1667,
+  "all_order_consistency": 0.1389,
+  "pred_left_rate": 0.0694,
+  "valid_binary_rate": 1.0,
+  "records": [
+    {
+      "room": 1,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better aligns with Japandi style by incorporating light wood tones, neutral palette, and warm minimalist furnishings, while Candidate A lacks cohesive warmth and texture.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with cleaner lines, lighter wood tones, and a more cohesive neutral palette, while Candidate A introduces darker, heavier furniture and a less cohesive color scheme.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 1,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better adheres to the industrial style with dark metal accents (fireplace, furniture legs, and shelving) and raw textures (exposed wood, neutral tones, and cozy yet rugged furnishings), while Candidate A lacks cohesive industrial elements and appears overly minimalist.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better aligns with the industrial style by incorporating dark metal accents, raw textures, and a minimalist loft aesthetic with exposed elements like shelving and a sleek TV stand, while Candidate A retains too much soft, cozy furnishings.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 1,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B better preserves the original window and wall proportions while incorporating cohesive modern elements like warm lighting and a balanced color palette, whereas Candidate A alters the room\u2019s scale and proportions significantly.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with better-proportioned furniture and neutral, harmonious color choices, while Candidate A introduces overly warm tones and mismatched decor elements.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 2,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better adheres to Japandi style with warm wood tones, soft lighting, and a cohesive neutral palette, while Candidate A lacks warmth and cohesion.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with warm light wood tones, neutral palette, and minimalist furnishings while preserving the room\u2019s architectural integrity.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 2,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better incorporates industrial elements like raw textures (exposed wood coffee table, dark metal accents on furniture legs) and urban loft aesthetics (exposed ceiling vents, minimalist decor) while maintaining the original layout.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better incorporates industrial elements like raw metal accents (e.g., the floor lamp and coffee table base) and urban loft textures, while Candidate A retains too much of the original soft, modern aesthetic.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 2,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B maintains a more cohesive modern aesthetic with better color harmony, consistent flooring, and a refined furniture arrangement, while Candidate A lacks uniformity in flooring and introduces mismatched textures.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with better lighting and furniture placement, while Candidate A introduces an inconsistent color scheme and cluttered feel.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 3,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better adheres to Japandi style with warm light wood flooring, neutral tones, and minimalist furniture arrangement, while Candidate A lacks cohesive warmth and includes mismatched elements like the dark sofa.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B better aligns with Japandi style by using warm light wood tones for flooring and furniture, softer neutral textures, and a cohesive minimalist arrangement, while Candidate A lacks consistent warmth and cohesion.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 3,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B better integrates industrial elements (dark metal console table, raw textures, and urban loft aesthetic) while preserving the original layout, whereas Candidate A lacks cohesive industrial cohesion and feels more generic.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better integrates industrial style with dark metal accents (console table, floor mat, and lighting fixtures) and raw textures (exposed wood grain, minimalist plant pot), while Candidate A lacks cohesive industrial cohesion and feels overly polished.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 3,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B maintains a cohesive modern aesthetic with warm, earthy tones and stylish furniture, while Candidate A lacks cohesive styling and feels less intentional in its modern approach.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with better lighting and minimalistic decor while preserving the original structure, unlike Candidate A's warm-toned, cluttered approach.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 4,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better adheres to Japandi style with warm wood flooring, neutral tones, and minimalist furniture arrangement, while Candidate A lacks cohesive warmth and minimalism.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with warm light wood flooring, neutral tones, and minimalist furniture arrangement, while Candidate A lacks cohesive warmth and minimalism.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 4,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        7.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A better incorporates industrial elements like dark metal furniture and raw textures, while Candidate B retains a neutral, non-industrial aesthetic with no visible industrial accents.",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B effectively incorporates dark metal accents, raw textures, and urban loft elements (e.g., industrial shelving, black metal table legs, and exposed plant stems) while preserving the original layout.",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 4,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B maintains better visual harmony with cohesive modern styling, warm neutral tones, and intentional furniture placement, while Candidate A lacks cohesive design flow and feels disjointed.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with consistent flooring, neutral tones, and minimalistic furnishings, while Candidate A introduces conflicting textures and colors.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 5,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better adheres to Japandi style with warm light wood tones, neutral palette, and minimalist furnishings while preserving architectural elements.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with lighter wood tones, neutral palette, and minimalist furnishings while preserving the room\u2019s proportions and architectural elements.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 5,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B incorporates dark metal accents, raw textures, and urban loft elements (e.g., exposed wooden beams, industrial coffee table, and textured cushions) while Candidate A lacks these key industrial features.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better adheres to the industrial style with dark metal accents (armchair) and raw textures (exposed wood coffee table), while Candidate A introduces soft, non-industrial elements like plush blankets and light-colored furniture.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 5,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        7.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better follows the modern restyling instruction with cohesive color schemes, added decorative lighting, and stylish throw pillows, while Candidate A lacks cohesive styling and warmth.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with better lighting and furniture placement, while Candidate A introduces inconsistent textures and overly warm lighting.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 6,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B better adheres to Japandi style with warm wood tones, clean lines, and a cohesive neutral palette, while Candidate A lacks depth in wood warmth and contrast.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with cleaner lines, lighter wood tones, and a more cohesive neutral palette, while Candidate A introduces darker wood and a less harmonious mix of textures.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 6,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A better preserves raw textures and dark metal accents (e.g., hood, countertop edges) while Candidate B introduces overly polished, light-colored cabinetry and soft textures.",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B better incorporates industrial elements like raw metal textures, exposed pipes, and darker cabinetry while maintaining the original layout, whereas Candidate A retains a more traditional, light-toned aesthetic.",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 6,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B maintains a more cohesive modern aesthetic with a unified color scheme and better integration of lighting and decor, while Candidate A lacks consistent styling and feels disjointed.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with better color harmony and minimalistic decor while preserving the original room structure.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 7,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B better adheres to Japandi style with warm light wood tones, neutral palette, and minimalist decor (e.g., sleek stools, subtle lighting, and clean lines), while Candidate A lacks cohesive warmth and minimalism.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with warm light wood tones, neutral palette, and minimalist decor (e.g., sleek stools, subtle lighting, and clean lines), while Candidate A introduces conflicting elements like dark metallic accents and busy patterns.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 7,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        7.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A better adheres to the industrial style with dark metal accents, raw textures, and a cohesive urban loft aesthetic, while Candidate B retains too much of the original warm tones and lacks the bold, rugged contrast.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B effectively incorporates dark metal accents, raw textures, and an urban loft aesthetic while preserving the original layout, unlike Candidate A which retains muted, neutral tones and lacks industrial elements.",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 7,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        8.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate A maintains the original green wall while adding cohesive modern decor and lighting, whereas Candidate B alters the wall color and disrupts the room's original aesthetic.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B maintains the original wall color (mint green) and preserves the room's modern aesthetic more cohesively while adding subtle, tasteful decor like plants and minimalist shelves.",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 8,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B successfully incorporates Japandi style with warm light wood accents, neutral tones, and minimalist design while preserving layout, unlike Candidate A which lacks cohesive warmth and wood integration.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better aligns with Japandi style by incorporating light wood accents, neutral tones, and a cohesive minimalist warmth, while Candidate A lacks cohesive material harmony and warmth.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 8,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better aligns with the Industrial style by incorporating dark metal fixtures, raw wood textures, and a cohesive urban loft aesthetic, while Candidate A leans more toward a minimalist, neutral palette.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better aligns with the industrial style by incorporating dark metal fixtures, raw textures (e.g., exposed pipes, black accents), and a cohesive urban loft aesthetic, while Candidate A lacks these elements.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 8,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B achieves a more cohesive modern aesthetic with warm, neutral tones and seamless integration of fixtures, while Candidate A lacks consistent styling and feels disjointed.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with better lighting, minimalistic fixtures, and a harmonious color palette while preserving room proportions.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 9,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better aligns with Japandi style by incorporating warm light wood flooring, subtle wooden accents, and a cohesive neutral palette with soft textures, while Candidate A lacks cohesive warmth and depth.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with warm light wood flooring, subtle textures, and a cohesive neutral palette, while Candidate A introduces dark tones and bold wood contrasts that disrupt the minimalist harmony.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 9,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        7.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A better adheres to the industrial style with dark metal accents, raw textures, and urban loft elements (e.g., exposed pipes, metal furniture, and a minimalist yet rugged aesthetic), while Candidate B retains a traditional, overly polished look.",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B effectively incorporates dark metal accents, raw textures, and urban loft elements (e.g., metal table, industrial lighting, and exposed structural details) while preserving the original layout, whereas Candidate A lacks cohesive industrial styling and feels overly traditional.",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 9,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B maintains a more consistent modern aesthetic with cohesive flooring, lighting, and subtle accent colors, while Candidate A lacks uniformity in flooring and lighting.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with consistent flooring, lighting, and subtle accent colors, while Candidate A introduces inconsistent flooring and overly warm tones.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 10,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B better adheres to Japandi style with cohesive light wood tones, warm neutral palette, and minimalist decor (e.g., sleek bedding, pendant light, and subtle textures), while Candidate A lacks warmth and cohesion.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with cohesive light wood tones, neutral palette, and minimalist decor (e.g., clean bedding, warm lighting, and subtle textures), while Candidate A lacks warmth and coherence in styling.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 10,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better aligns with the industrial style by incorporating dark metal accents (e.g., bed frame, side table) and raw textures (e.g., exposed wood grain on furniture), while Candidate A lacks cohesive industrial elements.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better aligns with the industrial style by incorporating raw textures (exposed wood headboard, metal accents on furniture), an orange armchair, and a potted plant for urban loft contrast, while Candidate A lacks these defining elements.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 10,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B achieves a more cohesive modern aesthetic with better-proportioned furniture, harmonious color palette, and refined decor elements like the woven headboard, armchair, and wall art.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B maintains a cleaner, more cohesive modern aesthetic with better-proportioned furniture and balanced decor, while Candidate A's warm peach walls and mismatched textures disrupt the modern cohesion.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 11,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B better adheres to Japandi style with cohesive warm wood tones, neutral palette, and thoughtful minimalist decor like the pendant light and textured throw.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better adheres to Japandi style with cleaner lines, neutral tones, and minimalist decor (e.g., sleek bedside table, neutral bedding, and subtle lighting), while Candidate A introduces unnecessary furniture and a busy color palette.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 11,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better incorporates industrial elements like raw wood textures, dark metal accents (e.g., bedside lamp), and a cohesive urban loft aesthetic, while Candidate A lacks these key industrial touches.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better aligns with the industrial style by incorporating raw textures (exposed wooden chair legs, dark metal accents on furniture) and urban loft elements (minimalist decor, neutral tones with subtle contrast), while Candidate A lacks cohesive industrial cohesion.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 11,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B maintains a more cohesive modern aesthetic with neutral, warm tones and refined textures, while Candidate A introduces inconsistent elements like the dark wood paneling and mismatched color palette.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        10.0
+      ],
+      "swap_evidence": "Candidate B achieves a more cohesive modern aesthetic with better lighting, neutral color harmony, and refined furniture placement, while Candidate A lacks refined texture and contrast.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 12,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B better aligns with Japandi style by using warm light wood tones for the towel rack and vanity base, while maintaining a cohesive neutral palette and subtle, clean lines.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better aligns with Japandi style by using warm, light wood tones for the towel rack and vanity base, while maintaining a cohesive neutral palette and subtle textures.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 12,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_evidence": "Candidate B better aligns with the Industrial style by incorporating dark metal fixtures, raw wood textures, and a cohesive urban loft aesthetic while preserving the original layout.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B better aligns with the industrial style by incorporating dark metal fixtures, raw textures (e.g., exposed pipes, dark wood accents), and urban loft elements (e.g., potted plants, minimalist shelving), while Candidate A retains too much of the original neutral aesthetic.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 12,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_evidence": "Candidate B achieves a more cohesive modern aesthetic with a warm, consistent terracotta-toned tile scheme and better integration of lighting and textures, while Candidate A lacks uniformity in color and material cohesion.",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_evidence": "Candidate B maintains a more cohesive modern aesthetic with warm, neutral tones and subtle textures, while Candidate A's color scheme feels disjointed and overly warm.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    }
+  ]
+}

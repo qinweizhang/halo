@@ -1,0 +1,807 @@
+{
+  "benchmark": "funda_original_vs_ai_staged",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": "jschoormans/ministral3-8b-image-referee-v6-lora",
+  "rooms": 12,
+  "total_pairs": 36,
+  "order_consistency": 0.5278,
+  "consistent_ai_staged": 9,
+  "consistent_original": 10,
+  "inconsistent": 17,
+  "pred_left_rate": 0.3472,
+  "valid_binary_rate": 1.0,
+  "records": [
+    {
+      "room": 1,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 1,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 1,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 2,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 2,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 2,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 3,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 3,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 3,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        6.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 3.0 vs 4.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 4,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        6.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 3.0 vs 4.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 4,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 4,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 5,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 5,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        4.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 5,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 6,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 6,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 6,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 7,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 7,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 7,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 8,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 8,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 8,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 9,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 3.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 9,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 9,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 10,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 10,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 10,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 11,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        4.0,
+        2.0
+      ],
+      "swap_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 2.0 vs 1.0).",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 11,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 11,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 1.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 12,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 4.0 vs 4.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 12,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    },
+    {
+      "room": 12,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "left",
+      "orig_order_choice": "original",
+      "orig_order_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_order_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 1.0 vs 1.0, QA 4.0 vs 2.0).",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        4.0,
+        8.0
+      ],
+      "swap_order_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 2.0).",
+      "order_consistent": true,
+      "consistent_choice": "original"
+    }
+  ]
+}

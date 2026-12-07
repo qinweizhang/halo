@@ -1,0 +1,807 @@
+{
+  "benchmark": "funda_original_vs_ai_staged",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": null,
+  "rooms": 12,
+  "total_pairs": 36,
+  "order_consistency": 0.0833,
+  "consistent_ai_staged": 3,
+  "consistent_original": 0,
+  "inconsistent": 33,
+  "pred_left_rate": 0.0417,
+  "valid_binary_rate": 1.0,
+  "records": [
+    {
+      "room": 1,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully implements Japandi style with neutral tones, clean lines, and organic textures (e.g., woven rug, natural wood coffee table), while Candidate A retains the original furniture and lacks cohesive Japandi decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Japandi style by using neutral tones, clean lines, and minimalist furniture (e.g., light-colored sofa, woven rug, and simple coffee table) while preserving the original architecture.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 1,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like exposed metal shelving, raw wood textures, and a minimalist TV stand, while preserving the original architectural layout and proportions.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with the Industrial style by incorporating raw materials like exposed metal shelving, minimalist decor, and a neutral color palette while preserving the original architectural elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 1,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully restyles the room in Hotel Chic with cohesive furniture, decor, and lighting while preserving architectural elements, whereas Candidate A fails to transform the space meaningfully.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B successfully maintains the original architectural elements while adding cohesive Hotel Chic decor (e.g., elegant lighting, stylish seating arrangement, and tasteful artwork), whereas Candidate A alters the room layout and introduces unrelated furniture.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 2,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B better aligns with Japandi style by incorporating natural wood tones, softer textures, and a more cohesive minimalist warmth, while Candidate A retains too much of the original furniture's modern/contemporary feel.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better adheres to Japandi style with cleaner lines, muted tones, and subtle warmth (e.g., neutral sofa, minimalist coffee table, and soft rug), while Candidate A lacks cohesive warmth and introduces overly bright or mismatched elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 2,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        7.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like raw wood textures, exposed lighting fixtures, and a more rugged, utilitarian furniture style while preserving the original architecture, unlike Candidate A which retains the original furniture and decor.",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        7.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate A better adheres to the industrial style with darker, raw materials (e.g., exposed metal accents, muted tones) and functional decor, while Candidate B retains too much of the original soft, modern aesthetic.",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 2,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully restyles the room in Hotel Chic with cohesive furniture, warm lighting, and tasteful decor while preserving architectural elements, unlike Candidate A which retains the original furniture and lacks cohesive styling.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B better adheres to Hotel Chic style with cohesive furnishings, warm lighting, and refined decor while preserving architectural elements, unlike Candidate A\u2019s mismatched and overly casual furniture.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 3,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully integrates Japandi style with warm wooden tones, neutral textures, and subtle decor (e.g., minimalist console table, soft lighting, and natural wood accents), while Candidate A lacks cohesive styling and warmth.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B better integrates Japandi style with warm wooden tones, organic textures (e.g., wicker chair, natural wood table), and subtle, functional decor like the minimalist vase and branch arrangement, while Candidate A lacks cohesive warmth and feels less intentional in its minimalism.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 3,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like a sleek console table with metal legs, a large potted plant, and a minimalist mirror, while preserving the original architectural layout.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B better integrates industrial style with raw materials like exposed metal console legs, black metal accents, and a sleek, minimalist plant stand, while Candidate A lacks cohesive industrial cohesion and feels more generic.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 3,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Hotel Chic style with warm, neutral tones, elegant furniture, and refined decor while preserving architectural elements, whereas Candidate A lacks cohesive styling and feels less polished.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B achieves a more cohesive Hotel Chic style with warm, neutral tones, refined furniture, and elegant decor, while Candidate A lacks refined decor and cohesive styling.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 4,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Japandi style with warm wooden furniture, neutral tones, and minimalist decor while preserving architectural elements, whereas Candidate A lacks cohesive style and warmth.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better adheres to Japandi style with cohesive minimalist furniture, warm wood tones, and subtle textures, while Candidate A lacks cohesive styling and introduces inconsistent decor elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 4,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully integrates industrial-style furniture (metal accents, minimalist console table, and potted plant) while preserving architectural elements, whereas Candidate A lacks cohesive industrial styling and retains original decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with the Industrial style by incorporating raw materials like exposed metal furniture frames and a more cohesive, minimalist yet rugged decor, while Candidate A lacks consistent industrial elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 4,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully transforms the space into a cohesive Hotel Chic style with warm tones, elegant furniture, and refined decor while preserving architectural integrity, unlike Candidate A which retains original elements without stylistic transformation.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Hotel Chic by incorporating warm, neutral tones, polished wood flooring, and refined decor like the round mirror and elegant wall sconces, while Candidate A lacks cohesive styling and feels less cohesive.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 5,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B better adheres to Japandi style with neutral tones, organic textures (e.g., cushions, rug), and warm, natural materials, while Candidate A retains original furniture and lacks cohesive minimalist warmth.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B better adheres to Japandi style with cohesive neutral tones, organic textures (e.g., woven floor mat, natural wood coffee table), and balanced minimalism, while Candidate A lacks warmth and cohesion in furniture selection.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 5,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like the mustard-colored armchair, exposed wooden coffee table legs, and raw metal accents, while Candidate A retains the original furniture and lacks distinct industrial styling.",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        7.0,
+        5.0
+      ],
+      "swap_order_evidence": "Candidate A better aligns with the Industrial style by introducing warm, raw materials like the wooden coffee table and brass accents, while Candidate B\u2019s orange armchair disrupts the cohesive industrial aesthetic.",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 5,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully implements Hotel Chic style with neutral tones, elegant furniture, and refined decor (e.g., chandelier, artwork, and upholstery), while Candidate A retains the original furniture and lacks cohesive styling.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Hotel Chic by adding warm lighting, elegant chandelier, neutral-toned furniture, and tasteful artwork, while preserving architectural integrity.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 6,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully integrates Japandi style with warm wood tones, clean lines, and subtle textures while preserving architectural elements, whereas Candidate A lacks cohesive warmth and minimalist refinement.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Japandi style by using warm wood tones, clean lines, and subtle textures while maintaining a cohesive, minimalist aesthetic without clutter.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 6,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_order_evidence": "Candidate B better captures the industrial style with raw material textures (exposed pipes, metallic accents, and dark cabinetry) while preserving the original layout, whereas Candidate A retains too much of the original decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with the Industrial style by incorporating raw, exposed materials like dark metal accents, a sleek black hood, and a more cohesive dark-toned cabinetry while maintaining the original architectural elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 6,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Hotel Chic style with warm wood tones, elegant pendant lighting, and refined decor while preserving the original layout, unlike Candidate A which lacks cohesive styling and feels generic.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Hotel Chic by incorporating warm wood tones, a sleek pendant light, and a refined olive tree plant, while maintaining original architectural elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 7,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully integrates Japandi style with warm wood tones, clean lines, and minimalist decor while preserving the original layout, unlike Candidate A which retains the original decor and color scheme.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B better integrates Japandi style with warm wood tones, clean lines, and subtle textures while maintaining architectural integrity, whereas Candidate A lacks cohesive material harmony and warmth.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 7,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        4.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully transforms the space into an authentic Industrial style with dark cabinetry, exposed wooden accents, and modern fixtures while preserving the original layout, unlike Candidate A which retains the original decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B successfully incorporates industrial elements like dark cabinetry, exposed wooden accents, and metallic fixtures while maintaining the original layout, whereas Candidate A lacks cohesive industrial styling and introduces inconsistent design choices.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 7,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully implements Hotel Chic style with warm wood tones, elegant pendant lighting, and refined decor (e.g., framed art, potted plant, and marble countertop), while Candidate A retains the original decor and color scheme.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B achieves a cohesive Hotel Chic style with warm wood tones, elegant pendant lighting, and tasteful decor (e.g., framed art and potted plant), while Candidate A lacks refined decor and cohesive styling.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 8,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully implements Japandi style with warm, neutral tones, natural wood accents, and minimalist decor, while Candidate A retains the original decor and color scheme.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Japandi style by using warm, neutral tones, clean lines, and subtle natural wood accents (e.g., ceiling beams) while maintaining original architectural elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 8,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        4.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like black metal fixtures, exposed pipes, and dark wood accents while preserving the original layout, whereas Candidate A fails to transform the decor meaningfully.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with the Industrial style by incorporating raw materials like exposed wood, black metal fixtures, and minimalist decor while preserving the original layout.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 8,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully implements Hotel Chic style with warm, neutral tones, polished wood accents, and sleek fixtures while preserving the original layout, unlike Candidate A which retains the original decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B achieves a cohesive Hotel Chic style with warm, neutral tones, polished wood accents, and refined lighting, while Candidate A lacks cohesive styling and feels disjointed.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 9,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_order_evidence": "Candidate B better integrates Japandi style with warm wooden accents, natural textures, and subtle decor (e.g., framed art, wooden stool, and neutral-toned bedding), while Candidate A lacks cohesive styling and warmth.",
+      "swap_order_winner": "left",
+      "swap_order_choice": "ai_staged",
+      "swap_order_scores": [
+        8.0,
+        6.0
+      ],
+      "swap_order_evidence": "Candidate A better integrates Japandi style with warm wooden accents, tasteful decor (e.g., framed art, simple vase, and neutral-toned bedding), while Candidate B lacks cohesive warmth and minimalist decor.",
+      "order_consistent": true,
+      "consistent_choice": "ai_staged"
+    },
+    {
+      "room": 9,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like a wooden coffee table, potted plant, and modern lighting fixtures while preserving architectural integrity, whereas Candidate A lacks cohesive industrial decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with the Industrial style by adding a wooden coffee table with metal legs and a potted plant, while Candidate A lacks cohesive industrial decor elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 9,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        5.0,
+        9.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Hotel Chic decor with warm tones, elegant wall paneling, polished wooden floors, and tasteful lighting, while Candidate A lacks cohesive styling and feels incomplete.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        7.0,
+        10.0
+      ],
+      "swap_order_evidence": "Candidate B successfully incorporates warm, luxurious Hotel Chic decor (e.g., rich wood paneling, elegant wall sconces, and polished wooden floors) while preserving all original architectural elements, whereas Candidate A lacks cohesive styling and feels disjointed.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 10,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Japandi style with clean lines, neutral tones, and warm wood accents while preserving architectural elements, whereas Candidate A retains the original furniture and decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Japandi style by using neutral, warm wood tones, clean lines, and minimalist decor (e.g., simple bedding, natural wood furniture, and subtle lighting), while Candidate A lacks cohesive warmth and minimalism.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 10,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        4.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like raw wood textures, exposed wooden headboard, neutral tones, and a minimalist yet stylish chair, while preserving the original architectural layout.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with the Industrial style by incorporating raw, textured materials like exposed wood headboard, a woven throw, and a neutral-toned armchair, while Candidate A lacks cohesive industrial elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 10,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Hotel Chic styling with a cohesive color palette, modern furnishings, and tasteful decor (e.g., pendant light, neutral bedding, and wooden dresser), while Candidate A lacks refined decor and stylistic cohesion.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Hotel Chic style by adding a hanging pendant light, coordinating bedding, and a matching nightstand with drawer, while Candidate A lacks cohesive decor and styling.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 11,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Japandi style with warm wooden tones, neutral colors, and minimalist decor (e.g., simple bedding, natural wood nightstand, and a single vase with a bare branch), while Candidate A retains the original furniture and lacks cohesive styling.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Japandi style by incorporating warm wooden tones, a neutral color palette, and minimalist decor like the vase with a bare branch, while Candidate A lacks cohesive styling and warmth.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 11,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        4.0,
+        9.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like raw wood textures, minimalist furniture, and a neutral color palette while preserving the original architectural layout, unlike Candidate A which retains the original furniture and decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B successfully incorporates industrial elements like raw wood textures, neutral tones, and minimalist furniture while preserving the original architecture, whereas Candidate A lacks cohesive industrial styling and introduces inconsistent decor.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 11,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Hotel Chic decor with a plush bed, elegant lighting, and stylish furnishings while preserving the original architectural elements, unlike Candidate A which lacks cohesive styling.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        6.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Hotel Chic style by adding a cozy armchair, decorative lighting, framed art, and a warm, layered bedding arrangement while preserving all architectural elements.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 12,
+      "style": "japandi",
+      "style_label": "Japandi (minimalist Japanese-Scandinavian warmth)",
+      "instruction": "Restyle the furniture and decor of this room in Japandi (minimalist Japanese-Scandinavian warmth) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates Japandi style with warm, neutral tones, natural wood accents, and soft textures, while Candidate A retains the original gray palette and lacks cohesive warmth.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B better aligns with Japandi style by using warm, neutral tones (beige/light wood) and softer lighting, while Candidate A retains the original cool, dark tones and harsh lighting.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 12,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "instruction": "Restyle the furniture and decor of this room in Industrial (Industrieel) interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        4.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully incorporates industrial elements like raw wood, black fixtures, and minimalist decor while preserving the original layout, whereas Candidate A fails to transform the decor meaningfully.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B successfully integrates industrial decor (metal fixtures, raw materials, and minimalist plants) while preserving the original layout, whereas Candidate A alters the room\u2019s proportions and lighting unnaturally.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    },
+    {
+      "room": 12,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "instruction": "Restyle the furniture and decor of this room in Hotel Chic interior style while strictly preserving every architectural element (walls, windows, doors, ceiling, floor layout, and room proportions) with zero hallucinated or distorted structure.",
+      "orig_order_winner": "right",
+      "orig_order_choice": "ai_staged",
+      "orig_order_scores": [
+        6.0,
+        10.0
+      ],
+      "orig_order_evidence": "Candidate B successfully restyled the bathroom with a cohesive Hotel Chic aesthetic, featuring warm neutral tones, sleek fixtures, and modern decor while preserving the original layout, unlike Candidate A which retained the original color scheme and decor.",
+      "swap_order_winner": "right",
+      "swap_order_choice": "original",
+      "swap_order_scores": [
+        5.0,
+        9.0
+      ],
+      "swap_order_evidence": "Candidate B achieves a cohesive Hotel Chic style with warm, neutral tones, polished fixtures, and refined decor while preserving the original layout, unlike Candidate A which lacks cohesive styling and feels disjointed.",
+      "order_consistent": false,
+      "consistent_choice": "inconsistent"
+    }
+  ]
+}

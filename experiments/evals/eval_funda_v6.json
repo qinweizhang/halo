@@ -1,0 +1,879 @@
+{
+  "benchmark": "funda_huisvijverlaan_15_virtual_staging",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": "jschoormans/ministral3-8b-image-referee-v6-lora",
+  "rooms": 12,
+  "total_scene_tasks": 36,
+  "objective_scene_tasks": 24,
+  "objective_accuracy": 0.6667,
+  "objective_both_ok": 0.4583,
+  "all_order_consistency": 0.6111,
+  "pred_left_rate": 0.3056,
+  "valid_binary_rate": 1.0,
+  "records": [
+    {
+      "room": 1,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 3.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 1,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "left",
+      "swap_scores": [
+        5.0,
+        3.0
+      ],
+      "swap_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": false,
+      "swap_ok": false,
+      "both_ok": false
+    },
+    {
+      "room": 1,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 2,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 2,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "left",
+      "swap_scores": [
+        6.0,
+        4.0
+      ],
+      "swap_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": false,
+      "swap_ok": false,
+      "both_ok": false
+    },
+    {
+      "room": 2,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 3,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 3,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        5.0,
+        3.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 2.0 vs 1.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 3.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 3,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 4,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 4,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 3.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        7.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 4.0 vs 3.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 4,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "left",
+      "swap_scores": [
+        6.0,
+        4.0
+      ],
+      "swap_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 5,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 3.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 5,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        7.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 5,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 6,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 6,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 3.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 6,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 7,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 7,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 3.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        7.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 4.0 vs 3.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 7,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 8,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 4.0 vs 3.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 8,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 8,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 9,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 9,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 3.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 9,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 10,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 10,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        7.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 4.0 vs 3.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 10,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        7.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 11,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 11,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "left",
+      "swap_scores": [
+        6.0,
+        4.0
+      ],
+      "swap_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 1.0, QA 3.0 vs 3.0).",
+      "order_consistent": true,
+      "orig_ok": false,
+      "swap_ok": false,
+      "both_ok": false
+    },
+    {
+      "room": 11,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        6.0,
+        8.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 12,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        6.0,
+        8.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 3.0, QA 4.0 vs 3.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 12,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        4.0,
+        6.0
+      ],
+      "orig_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        6.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 12,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        6.0,
+        4.0
+      ],
+      "orig_evidence": "Candidate A (left) better follows the instruction and preserves quality (IF 3.0 vs 2.0, QA 3.0 vs 2.0).",
+      "swap_pred": "right",
+      "swap_scores": [
+        4.0,
+        7.0
+      ],
+      "swap_evidence": "Candidate B (right) better follows the instruction and preserves quality (IF 4.0 vs 2.0, QA 3.0 vs 2.0).",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    }
+  ]
+}

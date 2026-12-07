@@ -161,12 +161,34 @@
       "id": "6b16877f5f905d98006446ea",
       "name": "referee-ministral3-blender-paired",
       "flavor": "h200",
-      "status": "RUNNING",
-      "gpu_hours": 0.43,
-      "notes": "Paired same-job eval with fix_mistral_regex=True: Step 1 Base DONE (45.0% acc, 3/100 both_ok, 4.0% left bias); running public v6 adapter + Step 2 Base & v6.",
-      "base_acc": 0.45,
-      "trained_acc": null,
-      "parse_rate": 0.88
+      "status": "COMPLETED",
+      "gpu_hours": 0.95,
+      "notes": "PAIRED SAME-JOB VERIFICATION (fix_mistral_regex=True, Base vs public jschoormans/ministral3-8b-image-referee-v6-lora): Step 1 Simple: acc 45.0% -> 75.0% (+30 pts), both_ok 3.0% -> 52.0% (17.3x!), valid_bin 88% -> 100%. Step 2 Furnished: acc 46.0% -> 87.5% (+41.5 pts!), both_ok 2.0% -> 76.0% (38.0x!!), pred_left 2.7% -> 51.5%, valid_bin 93.5% -> 100%.",
+      "base_acc": 0.46,
+      "trained_acc": 0.875,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b1692af6189de81a1f40ff9",
+      "name": "referee-ministral3-funda-staging",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.23,
+      "notes": "Real-world Funda virtual staging (12 rooms, style-vs-style): BASE 58.3% acc / 16.7% both_ok / 13.9% consist (pred_left 6.9%) -> SFT v6 66.7% acc / 45.8% both_ok (2.75x!) / 61.1% consist (4.4x!).",
+      "base_acc": 0.5833,
+      "trained_acc": 0.6667,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b1694aa544e98e3afe79981",
+      "name": "referee-ministral3-funda-orig-vs-ai",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.23,
+      "notes": "Real-world Funda Original vs AI-Staged audit (12 rooms x 3 styles = 36 pairs x 2 orders): BASE 8.3% order consistency (33/36 inconsistent, pred_left 4.2%, 0/36 rejected) -> SFT v6 52.8% consistency (6.3x!: 10/36 consistently kept Original, 9/36 consistently approved AI staging).",
+      "base_acc": 0.0833,
+      "trained_acc": 0.5278,
+      "parse_rate": 1.0
     }
   ]
 }
