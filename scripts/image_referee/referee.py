@@ -123,7 +123,10 @@ class LocalVLMReferee:
 
         self.max_new_tokens = max_new_tokens
         self.max_image_side = max_image_side
-        self.processor = AutoProcessor.from_pretrained(model_name_or_path)
+        try:
+            self.processor = AutoProcessor.from_pretrained(model_name_or_path, fix_mistral_regex=True)
+        except TypeError:
+            self.processor = AutoProcessor.from_pretrained(model_name_or_path)
         self.model = AutoModelForImageTextToText.from_pretrained(
             model_name_or_path,
             dtype=torch.bfloat16,

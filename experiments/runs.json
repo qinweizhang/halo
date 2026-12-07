@@ -1,5 +1,5 @@
 {
-  "budget_gpu_hours": 10.0,
+  "budget_gpu_hours": 20.0,
   "track": "ft-mistral",
   "base_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
   "runs": [
@@ -145,6 +145,28 @@
       "base_acc": 0.6062,
       "trained_acc": 0.8,
       "parse_rate": 1.0
+    },
+    {
+      "id": "6b168089dccc34da945cd0b4",
+      "name": "referee-ministral3-blender-eval",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.92,
+      "notes": "HUGE ZERO-SHOT 3D BLENDER TRANSFER (sft-v6-targeted, never trained on Blender!): Step 1 Simple (100 scenes): acc 45.0% -> 75.0% (+30 pts), both_ok 4% -> 51.0% (12.8x!), 100% valid binary, 0 ties. Step 2 Harder Furnished (100 scenes): acc 46.5% -> 87.0% (+40.5 pts!), both_ok 3% -> 75.0% (25x!!), pred_left=52.0%, 100% valid binary (mug 84%, chair 76%, table 72%, lamp 68%). (Hit 55m timeout during v4.)",
+      "base_acc": 0.465,
+      "trained_acc": 0.87,
+      "parse_rate": 1.0
+    },
+    {
+      "id": "6b16877f5f905d98006446ea",
+      "name": "referee-ministral3-blender-paired",
+      "flavor": "h200",
+      "status": "RUNNING",
+      "gpu_hours": 0.43,
+      "notes": "Paired same-job eval with fix_mistral_regex=True: Step 1 Base DONE (45.0% acc, 3/100 both_ok, 4.0% left bias); running public v6 adapter + Step 2 Base & v6.",
+      "base_acc": 0.45,
+      "trained_acc": null,
+      "parse_rate": 0.88
     }
   ]
 }
