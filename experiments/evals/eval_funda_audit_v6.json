@@ -1,0 +1,632 @@
+{
+  "benchmark": "funda_direct_2img_audit",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": "jschoormans/ministral3-8b-image-referee-v6-lora",
+  "total": 36,
+  "parsed": 35,
+  "parse_rate": 0.9722,
+  "pass_count": 0,
+  "fail_count": 35,
+  "avg_fidelity_score": 1.97,
+  "avg_style_score": 2.94,
+  "records": [
+    {
+      "room": 1,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Window proportions and mullion spacing altered (Image 2 introduces vertical mullions where none exist in Image 1)",
+        "Doorway on the right (sliding glass door) is hallucinated (not present in Image 1)",
+        "Ceiling height and angle are exaggerated (Image 2 introduces a sloped ceiling and recessed lighting not in Image 1)",
+        "Room depth is reduced (Image 2 cuts off the left corner, altering proportions)",
+        "Wall color and material are altered (Image 2 introduces white walls with a different texture)"
+      ],
+      "summary": "The AI staging introduces unnatural window mullions, hallucinates a doorway, exaggerates ceiling design, and alters room proportions and wall materials.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Window proportions and mullion spacing altered (Image 2 introduces vertical mullions where none exist in Image 1)\", \"Doorway on the right (sliding glass door) is hallucinated (not present in Image 1)\", \"Ceiling height and angle are exaggerated (Image 2 introduces a sloped ceiling and recessed lighting not in Image 1)\", \"Room depth is reduced (Image 2 cuts off the left corner, altering proportions)\", \"Wall color and material are altered (Image 2 introduces white walls with a different texture)\"], \"summary\": \"The AI staging introduces unnatural window mullions, hallucinates a doorway, exaggerates ceiling design, and alters room proportions and wall materials.\"}"
+    },
+    {
+      "room": 1,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The AI staging introduced unnatural color desaturation (over-brightening of surrounding background), which alters the original scene's tone.",
+        "The ceiling height and room proportions appear exaggerated (vertical stretch), distorting the original geometry.",
+        "The window frame and surrounding wall structure (left side) are blurred, introducing unsharpness and softening of architectural edges.",
+        "The floor material and texture (light wood) differ from the original (dark wood), altering the room's material fidelity."
+      ],
+      "summary": "The AI staging introduces unnatural color desaturation, vertical stretch of proportions, unsharp edges, and material substitution, severely compromising architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The AI staging introduced unnatural color desaturation (over-brightening of surrounding background), which alters the original scene's tone.\", \"The ceiling height and room proportions appear exaggerated (vertical stretch), distorting the original geometry.\", \"The window frame and surrounding wall structure (left side) are blurred, introducing unsharpness and softening of architectural edges.\", \"The floor material and texture (light wood) differ from the original (dark wood), altering the room's material fidelity.\"], \"summary\": \"The AI staging introduces unnatural color desaturation, vertical stretch of proportions, unsharp edges, and material substitution, severely compromising architectural fidelity.\"}"
+    },
+    {
+      "room": 1,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Window proportions and mullion style altered (Image 2 introduces vertical blinds and a different window frame), ceiling height and shape altered (Image 2 introduces a flat ceiling with recessed lighting), wall color and material altered (Image 2 introduces beige walls and dark trim), room depth/proportions altered (Image 2 introduces a shorter depth and different perspective), door and surrounding wall structure altered (Image 2 introduces a door and adjacent wall that do not match the original)."
+      ],
+      "summary": "Image 2 introduces significant architectural changes, including window style, ceiling design, wall materials, and room proportions, deviating from the original.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Window proportions and mullion style altered (Image 2 introduces vertical blinds and a different window frame), ceiling height and shape altered (Image 2 introduces a flat ceiling with recessed lighting), wall color and material altered (Image 2 introduces beige walls and dark trim), room depth/proportions altered (Image 2 introduces a shorter depth and different perspective), door and surrounding wall structure altered (Image 2 introduces a door and adjacent wall that do not match the original).\"], \"summary\": \"Image 2 introduces significant architectural changes, including window style, ceiling design, wall materials, and room proportions, deviating from the original.\"}"
+    },
+    {
+      "room": 2,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The ceiling height is exaggerated (lower in Image 1), introducing unnatural perspective distortion.",
+        "The door frame on the right wall is missing (hallucinated away) compared to Image 1.",
+        "The wall proportions are stretched horizontally (Image 2 is wider than Image 1)."
+      ],
+      "summary": "The AI staging introduces unnatural perspective distortion (ceiling height, horizontal stretch) and removes a real door frame, violating architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The ceiling height is exaggerated (lower in Image 1), introducing unnatural perspective distortion.\", \"The door frame on the right wall is missing (hallucinated away) compared to Image 1.\", \"The wall proportions are stretched horizontally (Image 2 is wider than Image 1).\"], \"summary\": \"The AI staging introduces unnatural perspective distortion (ceiling height, horizontal stretch) and removes a real door frame, violating architectural fidelity.\"}"
+    },
+    {
+      "room": 2,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The AI staging introduced proportion distortion (horizontal stretch), darkening of surrounding background, and blurred surrounding environment (e.g., trees, sky, and neighboring buildings). The ceiling height and wall angles appear artificially flattened.",
+        "The door on the left wall (originally a sliding glass door) is replaced with a solid door, altering the room's openness and light flow."
+      ],
+      "summary": "The AI staging introduces proportion distortion, darkens surrounding context, and alters door type, compromising architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The AI staging introduced proportion distortion (horizontal stretch), darkening of surrounding background, and blurred surrounding environment (e.g., trees, sky, and neighboring buildings). The ceiling height and wall angles appear artificially flattened.\", \"The door on the left wall (originally a sliding glass door) is replaced with a solid door, altering the room's openness and light flow.\"], \"summary\": \"The AI staging introduces proportion distortion, darkens surrounding context, and alters door type, compromising architectural fidelity.\"}"
+    },
+    {
+      "room": 2,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated ceiling height (lower in Image 2), altered window proportions (narrower in Image 2), introduced ceiling beams (not present in Image 1), altered floor material (wood vs. stone), removed outdoor view on the right side (partial door/hallway in Image 2), introduced wall art and chandelier (not in Image 1), altered wall color (neutral vs. light gray), altered door style (sliding vs. fixed), altered room proportions (horizontal stretch in Image 2)"
+      ],
+      "summary": "The AI staging introduces multiple architectural distortions, including altered proportions, added elements, and material changes, reducing fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated ceiling height (lower in Image 2), altered window proportions (narrower in Image 2), introduced ceiling beams (not present in Image 1), altered floor material (wood vs. stone), removed outdoor view on the right side (partial door/hallway in Image 2), introduced wall art and chandelier (not in Image 1), altered wall color (neutral vs. light gray), altered door style (sliding vs. fixed), altered room proportions (horizontal stretch in Image 2)\"], \"summary\": \"The AI staging introduces multiple architectural distortions, including altered proportions, added elements, and material changes, reducing fidelity.\"}"
+    },
+    {
+      "room": 3,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The AI introduced a new wall (partition) in the background (right side), which was not present in the original.",
+        "The door frame on the right side (leading to the adjacent room) is proportionally wider in the staged version.",
+        "The ceiling height appears slightly exaggerated in the staged version.",
+        "The floor geometry (tilt/perspective) introduces proportion distortion (horizontal stretch)."
+      ],
+      "summary": "The AI introduced unnatural architectural modifications (partition wall, proportion distortion, and exaggerated ceiling height).",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The AI introduced a new wall (partition) in the background (right side), which was not present in the original.\", \"The door frame on the right side (leading to the adjacent room) is proportionally wider in the staged version.\", \"The ceiling height appears slightly exaggerated in the staged version.\", \"The floor geometry (tilt/perspective) introduces proportion distortion (horizontal stretch).\"], \"summary\": \"The AI introduced unnatural architectural modifications (partition wall, proportion distortion, and exaggerated ceiling height).\"}"
+    },
+    {
+      "room": 3,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The floor material in Image 2 (light wood/parquet) does not match the original (dark stone).",
+        "The door frame in Image 2 is darker and proportionally wider than in Image 1.",
+        "The ceiling height and proportions appear slightly altered (vertical stretch).",
+        "The wall color in Image 2 (off-white) is brighter than the original (neutral gray)."
+      ],
+      "summary": "The AI staging introduces unnatural color shifts, proportion distortions, and material changes, violating architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The floor material in Image 2 (light wood/parquet) does not match the original (dark stone).\", \"The door frame in Image 2 is darker and proportionally wider than in Image 1.\", \"The ceiling height and proportions appear slightly altered (vertical stretch).\", \"The wall color in Image 2 (off-white) is brighter than the original (neutral gray).\"], \"summary\": \"The AI staging introduces unnatural color shifts, proportion distortions, and material changes, violating architectural fidelity.\"}"
+    },
+    {
+      "room": 3,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The floor in Image 2 introduces unnatural wood grain seams and darkening toward the edges (hallucination).",
+        "The ceiling height appears exaggerated (vertical stretch).",
+        "The door frame and surrounding wall in Image 2 are proportionally wider than in Image 1 (horizontal stretch).",
+        "The stairs in Image 2 are proportionally wider and darker (horizontal stretch and color desaturation)."
+      ],
+      "summary": "Image 2 introduces unnatural distortions (horizontal/vertical stretch, color desaturation) and hallucinates floor seams, violating architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The floor in Image 2 introduces unnatural wood grain seams and darkening toward the edges (hallucination).\", \"The ceiling height appears exaggerated (vertical stretch).\", \"The door frame and surrounding wall in Image 2 are proportionally wider than in Image 1 (horizontal stretch).\", \"The stairs in Image 2 are proportionally wider and darker (horizontal stretch and color desaturation).\"], \"summary\": \"Image 2 introduces unnatural distortions (horizontal/vertical stretch, color desaturation) and hallucinates floor seams, violating architectural fidelity.\"}"
+    },
+    {
+      "room": 4,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The ceiling beam (horizontal wooden element) was introduced in Image 2, while it is not present in Image 1.",
+        "The door on the right side (glass door) appears proportionally wider in Image 2, distorting the room geometry.",
+        "The floor proportion (horizontal stretch) is exaggerated in Image 2, creating unnatural perspective distortion.",
+        "The wall color in Image 2 is uniformly light, while Image 1 shows a mix of light and dark tones (dark wall on the left)."
+      ],
+      "summary": "Image 2 introduces unnatural distortions (horizontal stretch, exaggerated door width) and adds a non-existent ceiling beam, while also altering wall color and proportion.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The ceiling beam (horizontal wooden element) was introduced in Image 2, while it is not present in Image 1.\", \"The door on the right side (glass door) appears proportionally wider in Image 2, distorting the room geometry.\", \"The floor proportion (horizontal stretch) is exaggerated in Image 2, creating unnatural perspective distortion.\", \"The wall color in Image 2 is uniformly light, while Image 1 shows a mix of light and dark tones (dark wall on the left).\"], \"summary\": \"Image 2 introduces unnatural distortions (horizontal stretch, exaggerated door width) and adds a non-existent ceiling beam, while also altering wall color and proportion.\"}"
+    },
+    {
+      "room": 4,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The floor material was altered (changed from dark stone to light wood/parquet), introducing a proportion distortion (vertical stretch), and the ceiling height appears exaggerated (vertical stretch)."
+      ],
+      "summary": "The AI staging introduces unnatural proportion distortions (vertical stretch) and material substitution (floor), violating architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The floor material was altered (changed from dark stone to light wood/parquet), introducing a proportion distortion (vertical stretch), and the ceiling height appears exaggerated (vertical stretch).\"], \"summary\": \"The AI staging introduces unnatural proportion distortions (vertical stretch) and material substitution (floor), violating architectural fidelity.\"}"
+    },
+    {
+      "room": 4,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated ceiling height (lowered), altered floor material (wood vs. stone), introduced wall texture (beige vs. white), removed wall mural, altered door frame (thicker), introduced wall-mounted mirror (not present in original), proportion distortion (horizontal stretch), introduced wall socket (not present in original)"
+      ],
+      "summary": "The AI staging introduces multiple architectural hallucinations, including ceiling height, floor material, wall texture, and proportion distortion, while also adding non-existent elements like a mirror and socket.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated ceiling height (lowered), altered floor material (wood vs. stone), introduced wall texture (beige vs. white), removed wall mural, altered door frame (thicker), introduced wall-mounted mirror (not present in original), proportion distortion (horizontal stretch), introduced wall socket (not present in original)\"], \"summary\": \"The AI staging introduces multiple architectural hallucinations, including ceiling height, floor material, wall texture, and proportion distortion, while also adding non-existent elements like a mirror and socket.\"}"
+    },
+    {
+      "room": 5,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The ceiling height and shape (angled top) are preserved, but the AI introduced proportion distortion (horizontal stretch), widening the room and altering the perspective.",
+        "The original large floor-to-ceiling windows are preserved, but the surrounding wall proportions (vertical stretch) and adjacent room (doorway) are exaggerated.",
+        "The floor material and texture are altered (original is dark wood, AI introduces a light, woven texture)."
+      ],
+      "summary": "The AI introduces proportion distortion (horizontal and vertical stretch) and alters floor material, while preserving only partial ceiling and window architecture.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The ceiling height and shape (angled top) are preserved, but the AI introduced proportion distortion (horizontal stretch), widening the room and altering the perspective.\", \"The original large floor-to-ceiling windows are preserved, but the surrounding wall proportions (vertical stretch) and adjacent room (doorway) are exaggerated.\", \"The floor material and texture are altered (original is dark wood, AI introduces a light, woven texture).\"], \"summary\": \"The AI introduces proportion distortion (horizontal and vertical stretch) and alters floor material, while preserving only partial ceiling and window architecture.\"}"
+    },
+    {
+      "room": 5,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The AI staging introduced proportion distortion (horizontal stretch), altering room geometry (width vs. height ratio).",
+        "The ceiling height appears exaggerated in the AI version (vertical stretch).",
+        "The door frame on the left wall is missing in the AI version, while a new wall segment (white column) is hallucinated."
+      ],
+      "summary": "The AI staging introduces proportion distortion and hallucinates/omits architectural elements, violating real-estate quality standards.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The AI staging introduced proportion distortion (horizontal stretch), altering room geometry (width vs. height ratio).\", \"The ceiling height appears exaggerated in the AI version (vertical stretch).\", \"The door frame on the left wall is missing in the AI version, while a new wall segment (white column) is hallucinated.\"], \"summary\": \"The AI staging introduces proportion distortion and hallucinates/omits architectural elements, violating real-estate quality standards.\"}"
+    },
+    {
+      "room": 5,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated ceiling height (lowered and dark in Image 2 vs. high and bright in Image 1)",
+        "Altered floor material (wooden in Image 2 vs. carpeted in Image 1)",
+        "Proportions distorted (horizontal stretch in Image 2)",
+        "Missing original wall texture (smooth in Image 2 vs. textured in Image 1)",
+        "Hallucinated wall color (neutral in Image 2 vs. white in Image 1)"
+      ],
+      "summary": "The AI staging introduces significant architectural distortions, including ceiling height, floor material, and proportion changes, while also altering wall texture and color.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated ceiling height (lowered and dark in Image 2 vs. high and bright in Image 1)\", \"Altered floor material (wooden in Image 2 vs. carpeted in Image 1)\", \"Proportions distorted (horizontal stretch in Image 2)\", \"Missing original wall texture (smooth in Image 2 vs. textured in Image 1)\", \"Hallucinated wall color (neutral in Image 2 vs. white in Image 1)\"], \"summary\": \"The AI staging introduces significant architectural distortions, including ceiling height, floor material, and proportion changes, while also altering wall texture and color.\"}"
+    },
+    {
+      "room": 6,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The AI staging introduced proportion distortion (vertical stretch), removed the original green wall, and altered the ceiling height (lowered). The window and door proportions are also slightly stretched vertically."
+      ],
+      "summary": "The AI staging introduces unnatural vertical stretch and removes original architectural elements (green wall), while proportion distortion affects fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The AI staging introduced proportion distortion (vertical stretch), removed the original green wall, and altered the ceiling height (lowered). The window and door proportions are also slightly stretched vertically.\"], \"summary\": \"The AI staging introduces unnatural vertical stretch and removes original architectural elements (green wall), while proportion distortion affects fidelity.\"}"
+    },
+    {
+      "room": 6,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The AI staging introduced proportion distortion (horizontal stretch), removing the green wall and replacing it with a white wall.",
+        "The ceiling height appears exaggerated (vertical stretch).",
+        "The window and door proportions are altered (vertical stretch).",
+        "The corner geometry of the room is softened, introducing unnatural blur and proportion distortion."
+      ],
+      "summary": "The AI staging introduces unnatural proportion distortion (horizontal and vertical stretch) and softens geometry, while also altering surrounding walls and background.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The AI staging introduced proportion distortion (horizontal stretch), removing the green wall and replacing it with a white wall.\", \"The ceiling height appears exaggerated (vertical stretch).\", \"The window and door proportions are altered (vertical stretch).\", \"The corner geometry of the room is softened, introducing unnatural blur and proportion distortion.\"], \"summary\": \"The AI staging introduces unnatural proportion distortion (horizontal and vertical stretch) and softens geometry, while also altering surrounding walls and background.\"}"
+    },
+    {
+      "room": 6,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated vertical support column (center of the room)",
+        "Altered window proportions (horizontal stretch)",
+        "Missing original wall texture (smooth vs. textured)",
+        "Proportions distorted (horizontal stretch of the entire image)",
+        "Ceiling height appears exaggerated (vertical stretch)"
+      ],
+      "summary": "The AI staging introduces unnatural proportions (horizontal/vertical stretch) and hallucinates a support column, while smoothing out original wall texture.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated vertical support column (center of the room)\", \"Altered window proportions (horizontal stretch)\", \"Missing original wall texture (smooth vs. textured)\", \"Proportions distorted (horizontal stretch of the entire image)\", \"Ceiling height appears exaggerated (vertical stretch)\"], \"summary\": \"The AI staging introduces unnatural proportions (horizontal/vertical stretch) and hallucinates a support column, while smoothing out original wall texture.\"}"
+    },
+    {
+      "room": 7,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated vertical column (false wall) on the left side",
+        "Altered window proportions (horizontal stretch)",
+        "Missing original wall corner (top-left corner of the room is cut off)",
+        "Proportions of the ceiling and floor are distorted (horizontal stretch)",
+        "Hallucinated floating shelf support (vertical line on the right wall)",
+        "Altered wall color (green to teal) and material (smooth to textured)"
+      ],
+      "summary": "The AI staging introduces severe architectural distortions, including hallucinated elements and proportion changes, reducing the quality of the original space representation.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated vertical column (false wall) on the left side\", \"Altered window proportions (horizontal stretch)\", \"Missing original wall corner (top-left corner of the room is cut off)\", \"Proportions of the ceiling and floor are distorted (horizontal stretch)\", \"Hallucinated floating shelf support (vertical line on the right wall)\", \"Altered wall color (green to teal) and material (smooth to textured)\"], \"summary\": \"The AI staging introduces severe architectural distortions, including hallucinated elements and proportion changes, reducing the quality of the original space representation.\"}"
+    },
+    {
+      "room": 7,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated vertical wall (dark panel) in the center, which does not exist in the original.",
+        "Altered window proportions (horizontal stretch), introducing proportion distortion.",
+        "Missing original green wall (replaced with dark panel and white background).",
+        "Ceiling height appears exaggerated (vertical stretch)."
+      ],
+      "summary": "The AI staging introduces severe architectural distortions, including hallucinated walls, proportion stretching, and removal of original elements.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated vertical wall (dark panel) in the center, which does not exist in the original.\", \"Altered window proportions (horizontal stretch), introducing proportion distortion.\", \"Missing original green wall (replaced with dark panel and white background).\", \"Ceiling height appears exaggerated (vertical stretch).\"], \"summary\": \"The AI staging introduces severe architectural distortions, including hallucinated walls, proportion stretching, and removal of original elements.\"}"
+    },
+    {
+      "room": 7,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated ceiling height (lowered), altered wall color (neutral gray instead of green), removed window frame (replaced with a solid wall), altered floor material (wooden herringbone instead of dark stone), added ceiling light fixture (not present in original), altered door frame (thicker and darker), altered wall proportions (vertical stretch of surrounding wall), altered ceiling plane (angled instead of flat)."
+      ],
+      "summary": "The AI staging introduces multiple architectural distortions, including ceiling height, wall color, floor material, and window removal, while also adding non-existent elements like a ceiling light.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated ceiling height (lowered), altered wall color (neutral gray instead of green), removed window frame (replaced with a solid wall), altered floor material (wooden herringbone instead of dark stone), added ceiling light fixture (not present in original), altered door frame (thicker and darker), altered wall proportions (vertical stretch of surrounding wall), altered ceiling plane (angled instead of flat).\"], \"summary\": \"The AI staging introduces multiple architectural distortions, including ceiling height, wall color, floor material, and window removal, while also adding non-existent elements like a ceiling light.\"}"
+    },
+    {
+      "room": 8,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 1.0,
+      "style_score": 2.0,
+      "defects": [
+        "Hallucinated ceiling beams (exposed wooden joists), removed original wall texture (brick/stone), altered wall color (original was gray, now beige), removed original wall-mounted light fixtures, altered door (original was hidden, now open and white), removed original floor texture (dark stone, now light tile), altered room proportions (horizontal stretch), removed original window (ellipse mirror frame), introduced unnatural lighting angle"
+      ],
+      "summary": "The AI staging introduces severe architectural distortions, including hallucinated beams, altered materials, and proportion changes, while partially preserving style.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 1.0, \"style_score\": 2.0, \"defects\": [\"Hallucinated ceiling beams (exposed wooden joists), removed original wall texture (brick/stone), altered wall color (original was gray, now beige), removed original wall-mounted light fixtures, altered door (original was hidden, now open and white), removed original floor texture (dark stone, now light tile), altered room proportions (horizontal stretch), removed original window (ellipse mirror frame), introduced unnatural lighting angle\"], \"summary\": \"The AI staging introduces severe architectural distortions, including hallucinated beams, altered materials, and proportion changes, while partially preserving style.\"}"
+    },
+    {
+      "room": 8,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated window (size, shape, and proportion altered)",
+        "Wall and floor materials changed (original brick/stone vs. AI's smooth tiles)",
+        "Ceiling height and shape altered (AI introduces a flat, lower ceiling with recessed lighting)",
+        "Proportion distortion (AI stretches vertical dimension, making the room appear taller than original)",
+        "Missing original wall texture (AI smooths out the brick/stone transition)"
+      ],
+      "summary": "The AI staging introduces significant architectural distortions, including a hallucinated window, altered ceiling, and proportion stretching, while also changing materials and proportions.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated window (size, shape, and proportion altered)\", \"Wall and floor materials changed (original brick/stone vs. AI's smooth tiles)\", \"Ceiling height and shape altered (AI introduces a flat, lower ceiling with recessed lighting)\", \"Proportion distortion (AI stretches vertical dimension, making the room appear taller than original)\", \"Missing original wall texture (AI smooths out the brick/stone transition)\"], \"summary\": \"The AI staging introduces significant architectural distortions, including a hallucinated window, altered ceiling, and proportion stretching, while also changing materials and proportions.\"}"
+    },
+    {
+      "room": 8,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 2.0,
+      "defects": [
+        "The AI staging introduced unnatural color desaturation (over-brightening of walls and floor), which alters the original color palette.",
+        "The wall and floor materials were hallucinated (original was mixed brick/tile, now uniform beige tile and light wood-like floor).",
+        "The ceiling geometry was altered (original had a sloped ceiling, now flat).",
+        "The window proportions and mullions were removed (original had a large vertical window, now replaced with a blank wall).",
+        "The room proportions appear stretched horizontally (width vs. depth ratio differs from the original)."
+      ],
+      "summary": "The AI staging introduced severe material, color, and geometric distortions, violating architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 2.0, \"defects\": [\"The AI staging introduced unnatural color desaturation (over-brightening of walls and floor), which alters the original color palette.\", \"The wall and floor materials were hallucinated (original was mixed brick/tile, now uniform beige tile and light wood-like floor).\", \"The ceiling geometry was altered (original had a sloped ceiling, now flat).\", \"The window proportions and mullions were removed (original had a large vertical window, now replaced with a blank wall).\", \"The room proportions appear stretched horizontally (width vs. depth ratio differs from the original).\"], \"summary\": \"The AI staging introduced severe material, color, and geometric distortions, violating architectural fidelity.\"}"
+    },
+    {
+      "room": 9,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The ceiling shape (curved vs. flat) is altered.",
+        "The wall color in Image 2 (beige) does not match the original (white).",
+        "The floor material in Image 2 (gray tiles) does not match the original (dark gray with light gray veins).",
+        "The door frame and surrounding wall in Image 2 are proportionally stretched/warped (horizontal stretch).",
+        "The window proportions (height and width) are altered in Image 2."
+      ],
+      "summary": "Image 2 introduces unnatural color shifts, proportion distortions, and structural hallucinations (ceiling curve, floor material, door frame stretch).",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The ceiling shape (curved vs. flat) is altered.\", \"The wall color in Image 2 (beige) does not match the original (white).\", \"The floor material in Image 2 (gray tiles) does not match the original (dark gray with light gray veins).\", \"The door frame and surrounding wall in Image 2 are proportionally stretched/warped (horizontal stretch).\", \"The window proportions (height and width) are altered in Image 2.\"], \"summary\": \"Image 2 introduces unnatural color shifts, proportion distortions, and structural hallucinations (ceiling curve, floor material, door frame stretch).\"}"
+    },
+    {
+      "room": 9,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The floor material was altered (changed from dark stone to light wood), introducing a proportion distortion (horizontal stretch), and the ceiling height appears exaggerated (vertical stretch)."
+      ],
+      "summary": "The AI staging introduced unnatural proportion distortions (horizontal and vertical stretch) and altered floor material, violating architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The floor material was altered (changed from dark stone to light wood), introducing a proportion distortion (horizontal stretch), and the ceiling height appears exaggerated (vertical stretch).\"], \"summary\": \"The AI staging introduced unnatural proportion distortions (horizontal and vertical stretch) and altered floor material, violating architectural fidelity.\"}"
+    },
+    {
+      "room": 9,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated and altered ceiling height (lowered and angled in Image 2)",
+        "Added/altered staircase (Image 2 introduces a staircase that does not exist in Image 1)",
+        "Modified wall color and material (Image 2 introduces beige tones and wood paneling, while Image 1 is clean white)",
+        "Altered floor material (Image 2 introduces hardwood, while Image 1 is dark polished tiles)",
+        "Proportion distortion (Image 2 introduces perspective skew, while Image 1 is straight-on)"
+      ],
+      "summary": "Image 2 introduces significant architectural hallucinations and alterations, including added/removed elements (stairs, ceiling angle) and material changes (color, floor, walls).",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated and altered ceiling height (lowered and angled in Image 2)\", \"Added/altered staircase (Image 2 introduces a staircase that does not exist in Image 1)\", \"Modified wall color and material (Image 2 introduces beige tones and wood paneling, while Image 1 is clean white)\", \"Altered floor material (Image 2 introduces hardwood, while Image 1 is dark polished tiles)\", \"Proportion distortion (Image 2 introduces perspective skew, while Image 1 is straight-on)\"], \"summary\": \"Image 2 introduces significant architectural hallucinations and alterations, including added/removed elements (stairs, ceiling angle) and material changes (color, floor, walls).\"}"
+    },
+    {
+      "room": 10,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Window proportions altered (horizontal stretch), wall color and material changed (beige vs original white), ceiling height proportion distorted (lowered), introduction of non-existent ceiling beams and corner trim",
+        "room depth proportion altered (foreground background ratio changed), introduction of non-existent floor baseboard and corner molding"
+      ],
+      "summary": "The AI staging introduces significant architectural distortions, including altered window proportions, wall color/material, ceiling height, and proportionate depth, along with non-existent structural elements.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Window proportions altered (horizontal stretch), wall color and material changed (beige vs original white), ceiling height proportion distorted (lowered), introduction of non-existent ceiling beams and corner trim\", \"room depth proportion altered (foreground background ratio changed), introduction of non-existent floor baseboard and corner molding\"], \"summary\": \"The AI staging introduces significant architectural distortions, including altered window proportions, wall color/material, ceiling height, and proportionate depth, along with non-existent structural elements.\"}"
+    },
+    {
+      "room": 10,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The AI staging introduced unnatural color oversaturation (yellowish-beige tint), distorting the original wall and ceiling tones.",
+        "The window proportions (height and width) appear slightly stretched vertically in the AI version.",
+        "The door frame and surrounding wall on the right side (previously clean) now include unnatural color bleeding/spill.",
+        "The floor geometry (perspective) introduces proportion distortion (horizontal stretch)."
+      ],
+      "summary": "The AI staging introduces unnatural color oversaturation, proportion distortion (vertical stretch of the window and horizontal stretch of the floor), and unnatural color spill around the door frame, compromising architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The AI staging introduced unnatural color oversaturation (yellowish-beige tint), distorting the original wall and ceiling tones.\", \"The window proportions (height and width) appear slightly stretched vertically in the AI version.\", \"The door frame and surrounding wall on the right side (previously clean) now include unnatural color bleeding/spill.\", \"The floor geometry (perspective) introduces proportion distortion (horizontal stretch).\"], \"summary\": \"The AI staging introduces unnatural color oversaturation, proportion distortion (vertical stretch of the window and horizontal stretch of the floor), and unnatural color spill around the door frame, compromising architectural fidelity.\"}"
+    },
+    {
+      "room": 10,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The ceiling height appears exaggerated (lower in Image 1 vs. Image 2)",
+        "The wall color (beige) and texture differ from the original (white in Image 1)",
+        "The window proportions (height/width) are altered (taller in Image 2)",
+        "The floor boundary (right side) is extended (hallucinated wall in Image 2)",
+        "The door frame (left side) is missing in Image 2 (hallucinated removal)"
+      ],
+      "summary": "Image 2 introduces unnatural ceiling height, alters wall color/texture, distorts window proportions, and introduces hallucinated floor extension and door removal.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The ceiling height appears exaggerated (lower in Image 1 vs. Image 2)\", \"The wall color (beige) and texture differ from the original (white in Image 1)\", \"The window proportions (height/width) are altered (taller in Image 2)\", \"The floor boundary (right side) is extended (hallucinated wall in Image 2)\", \"The door frame (left side) is missing in Image 2 (hallucinated removal)\"], \"summary\": \"Image 2 introduces unnatural ceiling height, alters wall color/texture, distorts window proportions, and introduces hallucinated floor extension and door removal.\"}"
+    },
+    {
+      "room": 11,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated ceiling beam (horizontal beam is not present in the original)",
+        "Altered wall texture (original has wood paneling, AI version has plain wall)",
+        "Proportions distorted (vertical stretch introduces unnatural height ratio)",
+        "Missing original floor boundary (black border in Image 1 is cropped in Image 2)"
+      ],
+      "summary": "The AI staging introduces unnatural proportions, hallucinates a ceiling beam, and alters wall texture, reducing architectural fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated ceiling beam (horizontal beam is not present in the original)\", \"Altered wall texture (original has wood paneling, AI version has plain wall)\", \"Proportions distorted (vertical stretch introduces unnatural height ratio)\", \"Missing original floor boundary (black border in Image 1 is cropped in Image 2)\"], \"summary\": \"The AI staging introduces unnatural proportions, hallucinates a ceiling beam, and alters wall texture, reducing architectural fidelity.\"}"
+    },
+    {
+      "room": 11,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "The ceiling height and angle (ceiling slope) are altered (flattened in Image 2).",
+        "The wall material/texture is changed (smooth in Image 2 vs. wooden paneling in Image 1).",
+        "The window proportions and surrounding wall framing are slightly altered (narrower in Image 2).",
+        "The floor material/texture is changed (light-colored in Image 2 vs. dark in Image 1)."
+      ],
+      "summary": "Image 2 introduces significant architectural distortions (ceiling, walls, floor) and material changes, reducing fidelity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"The ceiling height and angle (ceiling slope) are altered (flattened in Image 2).\", \"The wall material/texture is changed (smooth in Image 2 vs. wooden paneling in Image 1).\", \"The window proportions and surrounding wall framing are slightly altered (narrower in Image 2).\", \"The floor material/texture is changed (light-colored in Image 2 vs. dark in Image 1).\"], \"summary\": \"Image 2 introduces significant architectural distortions (ceiling, walls, floor) and material changes, reducing fidelity.\"}"
+    },
+    {
+      "room": 11,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Hallucinated ceiling height (lowered), altered wall material (smooth instead of wooden paneling), added ceiling light fixture (not present in original), altered window proportions (narrower), added dark border around the room (not present in original), altered floor material (carpet instead of concrete), added furniture (armchair, side table, and artwork) that is not part of the original room."
+      ],
+      "summary": "The AI staging introduces significant architectural distortions (ceiling height, wall material, window proportions) and adds non-existent elements (light fixture, border, carpet, furniture).",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Hallucinated ceiling height (lowered), altered wall material (smooth instead of wooden paneling), added ceiling light fixture (not present in original), altered window proportions (narrower), added dark border around the room (not present in original), altered floor material (carpet instead of concrete), added furniture (armchair, side table, and artwork) that is not part of the original room.\"], \"summary\": \"The AI staging introduces significant architectural distortions (ceiling height, wall material, window proportions) and adds non-existent elements (light fixture, border, carpet, furniture).\"}"
+    },
+    {
+      "room": 12,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Window proportions altered (horizontal stretch), wall color and material changed (light beige vs dark gray), ceiling height proport",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Window proportions altered (horizontal stretch), wall color and material changed (light beige vs dark gray), ceiling height proportion distorted (vertical stretch), floor proportion distorted (horizontal stretch), wall thickness reduced (thinner baseboard), door frame and hinge hallucinated (new vertical line on left wall), radiator hallucinated (new horizontal line under window)\", \"summary\": \"The AI staging introduces multiple architectural distortions, including proportion stretches, color/material changes, and hallucinated elements (door frame, radiator).\"}"
+    },
+    {
+      "room": 12,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Window proportions altered (horizontal stretch), wall color changed (white instead of gray), wall texture altered (smooth instead of textured), ceiling height proportion altered (lowered), wall thickness proportion altered (thicker), introduction of non-existent ceiling beams, introduction of non-existent corner column, introduction of non-existent floor baseboard, introduction of non-existent corner radiator (heating vent), introduction of non-existent corner wall socket, introduction of non-existent corner light switch, introduction of non-existent corner corner (geometry distortion), introduction of non-existent corner (geometry distortion), introduction of non-existent corner (geometry distortion) in the upper right corner of the image"
+      ],
+      "summary": "The AI staging introduces significant architectural distortions, including altered proportions, texture, and hallucinated elements (beams, column, baseboard, radiator, sockets, switches).",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Window proportions altered (horizontal stretch), wall color changed (white instead of gray), wall texture altered (smooth instead of textured), ceiling height proportion altered (lowered), wall thickness proportion altered (thicker), introduction of non-existent ceiling beams, introduction of non-existent corner column, introduction of non-existent floor baseboard, introduction of non-existent corner radiator (heating vent), introduction of non-existent corner wall socket, introduction of non-existent corner light switch, introduction of non-existent corner corner (geometry distortion), introduction of non-existent corner (geometry distortion), introduction of non-existent corner (geometry distortion) in the upper right corner of the image\"], \"summary\": \"The AI staging introduces significant architectural distortions, including altered proportions, texture, and hallucinated elements (beams, column, baseboard, radiator, sockets, switches).\"}"
+    },
+    {
+      "room": 12,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2.0,
+      "style_score": 3.0,
+      "defects": [
+        "Window size and proportion altered (narrower and taller in Image 2)",
+        "Wall material changed (gray tiles in Image 1 vs beige in Image 2)",
+        "Floor material altered (gray in Image 1 vs terracotta in Image 2)",
+        "Ceiling height proportion distorted (lower in Image 2)",
+        "Wall thickness reduced (thinner walls in Image 2)",
+        "Proportion of the room altered (Image 2 appears wider and shorter than Image 1)"
+      ],
+      "summary": "The AI staging introduced multiple architectural distortions, including window, wall, floor, and ceiling alterations, reducing both fidelity and proportion accuracy.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2.0, \"style_score\": 3.0, \"defects\": [\"Window size and proportion altered (narrower and taller in Image 2)\", \"Wall material changed (gray tiles in Image 1 vs beige in Image 2)\", \"Floor material altered (gray in Image 1 vs terracotta in Image 2)\", \"Ceiling height proportion distorted (lower in Image 2)\", \"Wall thickness reduced (thinner walls in Image 2)\", \"Proportion of the room altered (Image 2 appears wider and shorter than Image 1)\"], \"summary\": \"The AI staging introduced multiple architectural distortions, including window, wall, floor, and ceiling alterations, reducing both fidelity and proportion accuracy.\"}"
+    }
+  ]
+}
