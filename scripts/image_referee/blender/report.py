@@ -155,6 +155,38 @@ def generate_report(results: dict, scene_records: list[dict], image_root: Path, 
     if len(manifest) != len(scene_records):
         raise ValueError("Duplicate scene IDs in manifest")
     models = validated_models(results, manifest)
+    comparison = ""
+    if results.get("reference_summary"):
+        compared = list(results["reference_summary"]["models"])
+        compared.extend({"stage": results["stage"], "label": m["label"], **m["measured"]} for m in models)
+        comparison_rows = []
+        for item in compared:
+            for count, total in (
+                ("correct", "judgments"),
+                ("both_correct", "complete_scenes"),
+                ("parsed", "judgments"),
+            ):
+                if (
+                    not isinstance(item[count], int)
+                    or not isinstance(item[total], int)
+                    or not 0 <= item[count] <= item[total]
+                ):
+                    raise ValueError("Invalid cross-stage summary counts")
+            comparison_rows.append(
+                f"<tr><th>{escape(item['stage'])}</th><td>{escape(item['label'])}</td>"
+                f"<td>{fraction(item['correct'], item['judgments'])} ({item['correct']}/{item['judgments']})</td>"
+                f"<td>{fraction(item['both_correct'], item['complete_scenes'])} ({item['both_correct']}/{item['complete_scenes']})</td>"
+                f"<td>{fraction(item['parsed'], item['judgments'])}</td></tr>"
+            )
+        comparison = (
+            '<section id="comparison"><h2>Comparison with the simple-scene benchmark</h2>'
+            '<div class="table-wrap"><table><thead><tr><th>Scene set</th><th>Condition</th>'
+            "<th>Judgment accuracy</th><th>Both orders correct</th><th>Valid binary verdicts</th>"
+            f"</tr></thead><tbody>{''.join(comparison_rows)}</tbody></table></div>"
+            '<p class="muted">The checkpoints and prompt are unchanged. These are different scene sets, '
+            "with several visual factors changing together. Differences are descriptive, not a paired "
+            "ablation or evidence of learning between stages.</p></section>"
+        )
     cache = {}
     model_cards = []
     for model in models:
@@ -266,6 +298,12 @@ def generate_report(results: dict, scene_records: list[dict], image_root: Path, 
     ]
     if job.get("running_seconds") is not None:
         provenance_items.append(("Job runtime", f"{float(job['running_seconds']):.1f} seconds"))
+    if results.get("code_commit"):
+        provenance_items.append(("Evaluation code commit", escape(results["code_commit"])))
+    if results.get("report_generator_sha256"):
+        provenance_items.append(("Report generator SHA-256", escape(results["report_generator_sha256"])))
+    if results.get("reference_summary", {}).get("source_sha256"):
+        provenance_items.append(("Simple-result JSON SHA-256", escape(results["reference_summary"]["source_sha256"])))
     if job.get("cost_estimate") is not None:
         provenance_items.append(
             ("Compute estimate", f"${float(job['cost_estimate']):.2f}; excludes storage and billing adjustments")
@@ -284,7 +322,7 @@ def generate_report(results: dict, scene_records: list[dict], image_root: Path, 
 +<section class="notice"><strong>Diagnostic synthetic benchmark</strong><p>These measurements test controlled recoloring and proportion preservation. They do not establish real-world transfer or a training gain. The two presentation orders share one scene; they are not independent samples.</p></section>
 +<section id="results"><h2>Measured results</h2>{"".join(model_cards)}
 +<details class="definitions"><summary>Metric definitions</summary><ul><li>Judgment accuracy counts every presentation. Unsupported ties and malformed responses count as incorrect. A valid binary verdict requires a left/right winner; this is stricter than JSON syntax validity.</li><li>Both orders correct counts scenes whose original and swapped presentations are both correct. It does not mean both candidates are acceptable.</li><li>Order consistency requires two parsed judgments that select the same physical candidate after swapping its position.</li><li>Left predictions is the fraction of parsed responses choosing the left candidate.</li><li>Coverage shows missing judgments explicitly. No confidence interval treats repeated orders as independent samples.</li></ul></details>{f'<ul class="notes">{notes}</ul>' if notes else ""}</section>
-+<section id="breakdowns"><h2>Where judgments succeed or fail</h2><p class="muted">Rates below count judgments; paired-scene counts show the underlying sample size. Categories are descriptive and can be correlated.</p>
++{comparison}<section id="breakdowns"><h2>Where judgments succeed or fail</h2><p class="muted">Rates below count judgments; paired-scene counts show the underlying sample size. Categories are descriptive and can be correlated.</p>
 +<h3>Object family</h3>{breakdown(models, manifest, "shape")}<h3>Deformation axis</h3>{breakdown(models, manifest, "axis")}<h3>Scale factor</h3>{breakdown(models, manifest, "severity")}</section>
 +<section id="scenes"><h2>Inspect the scenes</h2><p class="muted">Images show the original candidate order. A swapped judgment presents candidate B on the left and candidate A on the right.</p>
 +<div class="filters"><label>Model<select id="model-filter">{model_options}</select></label><label>Outcome<select id="status-filter"><option value="all">All scenes</option><option value="problem">Any error or missing verdict</option><option value="correct">Both orders correct</option><option value="unparsed">Non-binary / unparsed</option><option value="missing">Missing measurement</option></select></label><label>Shape<select id="shape-filter"><option value="all">All shapes</option>{shape_options}</select></label><label class="search">Search<input id="search-filter" type="search" placeholder="Scene, instruction, or evidence"></label></div>

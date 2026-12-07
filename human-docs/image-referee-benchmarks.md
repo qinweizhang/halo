@@ -111,3 +111,59 @@ checked rate. CPU preflight ran for 51 seconds. No GPU retry was launched.
 Both conditions used the same mounted base checkpoint; model loading was slow
 before the first judgment. The worker supports local model copies for subsequent
 stages to avoid memory-mapped weight access through a network mount.
+
+## Step two dataset and adapter reuse
+
+The private
+[furnished-scene dataset](https://huggingface.co/datasets/qzhang/blender-proportion-benchmark-harder-v1)
+contains 25 mugs, 25 chairs, 25 tables, and 25 lamps. It is evaluation-only at
+revision `9ba6708af018b26edc2f4925bbda7d6d96b821cd`. Source images, correct
+recolorings, and proportion-distorted candidates share the same camera and room
+within each scene. Room furniture, procedural textures, and viewpoints vary
+between scenes. This stage does not introduce rotation or lighting edit tasks.
+
+The second job can reuse the exact adapter already staged for step one, avoiding
+a download to the Mac and another upload. Pass these options to the cloud launcher:
+
+```bash
+--adapter-inputs benchmark-inputs/simple-20261206-025124/adapter \
+--expected-adapter-sha256 a4654123a1a15f4662603f3b5460f09a4c88c17a239bfd470fa8fb9895404b9e
+```
+
+CPU preflight verifies the weight hash before GPU submission. The evaluator
+checks the base-model provenance again. GPU inference reads local copies of
+the pinned model and adapter; original images retain their recorded hashes.
+The stopped local adapter transfer submitted no cloud job and used no GPU time.
+
+## Step two results
+
+The [HTML summary](../presentations/blender-step2-summary.html) contains all
+100 furnished-scene triplets and raw responses. The [measured JSON](../experiments/evals/blender_step2_harder_100.json)
+preserves all 400 judgments. The dataset was read back and validated against
+its pinned revision before evaluation. All 100 scenes have both candidate
+orders for both model conditions.
+
+| Condition | Correct judgments | Both orders correct | Valid binary verdicts | Unsupported ties |
+|---|---:|---:|---:|---:|
+| Base | 93/200 (46.5%) | 3/100 | 185/200 (92.5%) | 15 |
+| Ten-step smoke control | 92/200 (46.0%) | 3/100 | 180/200 (90.0%) | 20 |
+
+All non-binary responses were valid JSON with `winner: tie`; neither model
+produced malformed JSON. Both conditions chose the left candidate in fewer than
+4% of valid judgments (6/185 base, 7/180 smoke control), indicating a strong
+right-position bias. The higher valid-verdict rate on these scenes did not
+translate into reliably correct pairs: both orders were correct for only 3 of
+100 scenes in each condition. Object-family accuracy ranged from 44% to 48% for
+the base and 38% to 52% for the smoke control, with small samples of 25 scenes
+per family.
+
+Across the two scene sets, the base scored 45.0% on simple scenes and 46.5% on
+furnished scenes; the smoke control scored 33.5% and 46.0%. This is a
+descriptive comparison across different scenes, not a paired experiment or
+evidence that the model learned between stages. The saved smoke adapter is only
+a ten-step pipeline control; it is not Jasper's full SFT model. No model was
+trained in either stage.
+
+The [H200 job](https://huggingface.co/jobs/qzhang/6b151ad55f905d98005f812b)
+ran for 1,642 seconds, or approximately $2.28 in GPU compute at the checked
+$5/hour rate. CPU preflight ran for 19 seconds. No GPU retry was launched.

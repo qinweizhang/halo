@@ -129,6 +129,24 @@ class BlenderReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, self.assertRaises(ValueError):
             generate_report(self.results, [scene], Path(temp), "Report")
 
+    def test_cross_stage_summary_rejects_impossible_counts(self):
+        results = copy.deepcopy(self.results)
+        results["reference_summary"] = {
+            "models": [
+                {
+                    "stage": "simple",
+                    "label": "Base",
+                    "judgments": 2,
+                    "correct": 3,
+                    "complete_scenes": 1,
+                    "both_correct": 1,
+                    "parsed": 2,
+                }
+            ]
+        }
+        with tempfile.TemporaryDirectory() as temp, self.assertRaises(ValueError):
+            generate_report(results, [self.scene], Path(temp), "Report")
+
     def test_only_http_links_allowed(self):
         self.assertEqual(safe_url("file:///etc/passwd"), "")
         self.assertEqual(safe_url("https://huggingface.co/jobs/test"), "https://huggingface.co/jobs/test")
