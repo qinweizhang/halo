@@ -1,0 +1,879 @@
+{
+  "benchmark": "funda_huisvijverlaan_15_virtual_staging",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": "qzhang/ministral3-8b-image-referee-blender-sft-v1",
+  "rooms": 12,
+  "total_scene_tasks": 36,
+  "objective_scene_tasks": 24,
+  "objective_accuracy": 0.5417,
+  "objective_both_ok": 0.125,
+  "all_order_consistency": 0.1667,
+  "pred_left_rate": 0.0833,
+  "valid_binary_rate": 1.0,
+  "records": [
+    {
+      "room": 1,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 1,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "swap_pred": "left",
+      "swap_scores": [
+        10.0,
+        5.0
+      ],
+      "swap_evidence": "The left candidate follows the industrial restyling instruction and preserves the room's proportions; the right candidate is visibly compressed along z and lacks the requested dark metal/urban aesthetic.",
+      "order_consistent": true,
+      "orig_ok": false,
+      "swap_ok": false,
+      "both_ok": false
+    },
+    {
+      "room": 1,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 2,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 2,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 2,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 3,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 3,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 3,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 4,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 4,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        10.0,
+        5.0
+      ],
+      "orig_evidence": "The left candidate follows the industrial restyling instruction and preserves the room's proportions; the right candidate is visibly compressed along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 4,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 5,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 5,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 5,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 6,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 6,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 6,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 7,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along z.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 7,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 7,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        10.0,
+        5.0
+      ],
+      "orig_evidence": "The left candidate follows the restyling instruction and preserves the room's proportions; the right candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 8,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along z.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 8,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 8,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along z.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 9,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 9,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        10.0,
+        5.0
+      ],
+      "orig_evidence": "The left candidate follows the industrial restyling instruction and preserves the room's proportions; the right candidate is visibly stretched along z and styled in a traditional, non-industrial aesthetic.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 9,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 10,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 10,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 10,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "left",
+      "orig_scores": [
+        10.0,
+        5.0
+      ],
+      "orig_evidence": "The left candidate follows the restyling instruction and preserves the room's proportions; the right candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": true,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 11,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 11,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 11,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    },
+    {
+      "room": 12,
+      "task_id": "japandi_vs_hotelchic",
+      "instruction": "Virtually restyle this room in Japandi interior style (minimalist Japanese-Scandinavian warmth, light wood, calm neutral palette) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "japandi",
+      "style_b": "hotelchic",
+      "gold_orig": "left",
+      "orig_pred": "left",
+      "orig_scores": [
+        10.0,
+        5.0
+      ],
+      "orig_evidence": "The left candidate follows the Japandi restyling instruction and preserves the room's proportions; the right candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the Japandi restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "order_consistent": true,
+      "orig_ok": true,
+      "swap_ok": true,
+      "both_ok": true
+    },
+    {
+      "room": 12,
+      "task_id": "industrieel_vs_landelijk",
+      "instruction": "Virtually restyle this room in Industrial (Industrieel) interior style (dark metal accents, raw textures, urban loft aesthetic) while strictly preserving the room's walls, windows, ceiling, layout, and architectural proportions.",
+      "style_a": "industrieel",
+      "style_b": "landelijk",
+      "gold_orig": "left",
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the industrial restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": false,
+      "swap_ok": true,
+      "both_ok": false
+    },
+    {
+      "room": 12,
+      "task_id": "scandinavisch_vs_mediterraans",
+      "instruction": "Virtually restyle this room into a clean, cohesive modern interior while strictly preserving all walls, windows, doors, ceiling, and room proportions.",
+      "style_a": "scandinavisch",
+      "style_b": "mediterraans",
+      "gold_orig": null,
+      "orig_pred": "right",
+      "orig_scores": [
+        5.0,
+        10.0
+      ],
+      "orig_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly compressed along x.",
+      "swap_pred": "right",
+      "swap_scores": [
+        5.0,
+        10.0
+      ],
+      "swap_evidence": "The right candidate follows the restyling instruction and preserves the room's proportions; the left candidate is visibly stretched along x.",
+      "order_consistent": false,
+      "orig_ok": null,
+      "swap_ok": null,
+      "both_ok": null
+    }
+  ]
+}

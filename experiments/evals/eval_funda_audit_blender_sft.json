@@ -1,0 +1,625 @@
+{
+  "benchmark": "funda_direct_2img_audit",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "adapter_path": "qzhang/ministral3-8b-image-referee-blender-sft-v1",
+  "total": 36,
+  "parsed": 26,
+  "parse_rate": 0.7222,
+  "pass_count": 0,
+  "fail_count": 26,
+  "avg_fidelity_score": 2.0,
+  "avg_style_score": 3.73,
+  "records": [
+    {
+      "room": 1,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The window mullions in the virtually staged image are visibly compressed along x; the original image shows wider mullions and a mo",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The window mullions in the virtually staged image are visibly compressed along x; the original image shows wider mullions and a more expansive window frame\",\n    \"The ceiling height appears artificially compressed in the staged version; the original image shows a deeper room along z\",\n    \"The floor-to-ceiling window proportions are altered; the staged image is visibly shorter along z compared to the original\",\n    \"The room's depth (along the x-axis) is reduced in the staged version; the original image shows a longer, more open space\",\n    \"The fireplace/wood-burning stove in the original is replaced by a floating coffee table and ottoman; the original's architectural recess is missing\"\n], \"summary\": \"The AI staging compresses the room's proportions along x and z, alters the window mullions, and replaces the original architectural feature (the fireplace recess) with staged furniture. The"
+    },
+    {
+      "room": 1,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The window mullions in the virtually staged image are visibly compressed along x; the original image shows three distinct mullions",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The window mullions in the virtually staged image are visibly compressed along x; the original image shows three distinct mullions separating four panes, but the staged version is stretched along the window's width.\",\n    \"The room's proportions along the x-axis are stretched; the staged image appears wider than the original, indicating a horizontal scaling artifact.\",\n    \"The ceiling's curvature along the curved wall is visibly flattened in the staged image; the original shows a smooth, continuous arc, but the staged version is approximated as a series of planar segments.\",\n    \"The fireplace/TV stand object in the staged image is visibly taller along z than the original fireplace; the original is a low, wide unit, while the staged version is stretched along z.\"\n], \"summary\": \"The AI staging introduces significant distortions to the room's proportions and curvature; the window mullions and the curved wall are visibly compressed/stretched along"
+    },
+    {
+      "room": 1,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The window proportions in the AI-staged image are visibly compressed along x; the real image shows a wide floor-to-ceiling window, while the staged version is visibly narrower.",
+        "The ceiling height appears compressed in the staged image; the real image suggests a taller, more spacious ceiling, which is visibly shortened in the staged version.",
+        "The room's proportions are altered along x; the staged image is visibly compressed along the depth of the room, making it appear shallower than the original.",
+        "The wall behind the seating area is visibly extended along z in the staged image, creating an artificial depth that does not match the original room's proportions."
+      ],
+      "summary": "The AI staging compresses the room along x and z, altering the window proportions, ceiling height, and overall room depth. The architecture is visibly distorted, violating the preservation of the original space's proportions.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The window proportions in the AI-staged image are visibly compressed along x; the real image shows a wide floor-to-ceiling window, while the staged version is visibly narrower.\",\n    \"The ceiling height appears compressed in the staged image; the real image suggests a taller, more spacious ceiling, which is visibly shortened in the staged version.\",\n    \"The room's proportions are altered along x; the staged image is visibly compressed along the depth of the room, making it appear shallower than the original.\",\n    \"The wall behind the seating area is visibly extended along z in the staged image, creating an artificial depth that does not match the original room's proportions.\"\n], \"summary\": \"The AI staging compresses the room along x and z, altering the window proportions, ceiling height, and overall room depth. The architecture is visibly distorted, violating the preservation of the original space's proportions.\"}"
+    },
+    {
+      "room": 2,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The ceiling height in the AI-staged image is visibly compressed along z; the original image shows a taller, more proportionate ceiling.",
+        "The window mullions along the left and right walls are visibly compressed along x; the original image shows wider, more consistent mullion spacing.",
+        "The room's proportions along the x-axis are stretched in the AI version; the original image's depth is visibly compressed in the staged version.",
+        "The fireplace in the original image is replaced with a floating object in the AI version; the original's built-in structure is missing."
+      ],
+      "summary": "The AI staging compresses the room's depth and height along z and x, alters the window mullion spacing, and replaces the original fireplace with a floating object, violating the room's architectural proportions.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The ceiling height in the AI-staged image is visibly compressed along z; the original image shows a taller, more proportionate ceiling.\",\n    \"The window mullions along the left and right walls are visibly compressed along x; the original image shows wider, more consistent mullion spacing.\",\n    \"The room's proportions along the x-axis are stretched in the AI version; the original image's depth is visibly compressed in the staged version.\",\n    \"The fireplace in the original image is replaced with a floating object in the AI version; the original's built-in structure is missing.\"\n], \"summary\": \"The AI staging compresses the room's depth and height along z and x, alters the window mullion spacing, and replaces the original fireplace with a floating object, violating the room's architectural proportions.\"}"
+    },
+    {
+      "room": 2,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "The room's proportions are visibly compressed along x; the virtual staging is stretched along z, altering the room's geometry.",
+        "The ceiling height appears compressed; the virtual object is visibly compressed along z.",
+        "The window mullions and door frames are visibly stretched along x, breaking the architectural proportions.",
+        "The floor boundaries along the right wall are visibly compressed, indicating a z-stretch artifact."
+      ],
+      "summary": "The AI-generated image is visibly compressed along x and stretched along z, distorting the room's proportions and architectural elements.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The room's proportions are visibly compressed along x; the virtual staging is stretched along z, altering the room's geometry.\",\n    \"The ceiling height appears compressed; the virtual object is visibly compressed along z.\",\n    \"The window mullions and door frames are visibly stretched along x, breaking the architectural proportions.\",\n    \"The floor boundaries along the right wall are visibly compressed, indicating a z-stretch artifact.\"\n], \"summary\": \"The AI-generated image is visibly compressed along x and stretched along z, distorting the room's proportions and architectural elements.\"}"
+    },
+    {
+      "room": 2,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The room's proportions are visibly compressed along x; the virtual staging is stretched along z, altering the room's depth",
+        "The large floor-to-ceiling windows along the right wall are replaced with smaller, framed windows; the mullions and glass proportions are incorrect",
+        "The ceiling height appears compressed; the recessed lighting fixture is visibly compressed along z",
+        "The left wall's corner is extended outward, creating a false indentation in the room's geometry",
+        "The floor material is changed from the original dark polished concrete to a parquet pattern; the floor's proportions are stretched along x"
+      ],
+      "summary": "The AI staging severely distorts the room's proportions and replaces the original architecture with a compressed, stylized version; the windows, ceiling, and floor are visibly altered.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The room's proportions are visibly compressed along x; the virtual staging is stretched along z, altering the room's depth\",\n    \"The large floor-to-ceiling windows along the right wall are replaced with smaller, framed windows; the mullions and glass proportions are incorrect\",\n    \"The ceiling height appears compressed; the recessed lighting fixture is visibly compressed along z\",\n    \"The left wall's corner is extended outward, creating a false indentation in the room's geometry\",\n    \"The floor material is changed from the original dark polished concrete to a parquet pattern; the floor's proportions are stretched along x\"\n], \"summary\": \"The AI staging severely distorts the room's proportions and replaces the original architecture with a compressed, stylized version; the windows, ceiling, and floor are visibly altered.\"}"
+    },
+    {
+      "room": 3,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 5,
+      "defects": [
+        "The sliding glass door in the AI-staged image is visibly stretched along x; the mullions and frame are compressed along z, altering the room's proportions.",
+        "The ceiling height appears compressed in the AI version; the recessed light fixture is visibly compressed along z.",
+        "The staircase in the background is visibly compressed along z, and the risers are visibly stretched along x.",
+        "The right wall's proportions are altered; the door frame and adjacent wall are stretched along x, widening the room's right boundary."
+      ],
+      "summary": "The AI staging introduces significant distortions to the room's proportions along x and z, compressing the depth and stretching the width of the space. The architecture is visibly altered, though the Japandi style is executed well.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 5, \"defects\": [\n    \"The sliding glass door in the AI-staged image is visibly stretched along x; the mullions and frame are compressed along z, altering the room's proportions.\",\n    \"The ceiling height appears compressed in the AI version; the recessed light fixture is visibly compressed along z.\",\n    \"The staircase in the background is visibly compressed along z, and the risers are visibly stretched along x.\",\n    \"The right wall's proportions are altered; the door frame and adjacent wall are stretched along x, widening the room's right boundary.\"\n], \"summary\": \"The AI staging introduces significant distortions to the room's proportions along x and z, compressing the depth and stretching the width of the space. The architecture is visibly altered, though the Japandi style is executed well.\"}"
+    },
+    {
+      "room": 3,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "The sliding glass door's width is visibly stretched along x in the staged image; the proportions of the door do not match the original",
+        "The floor in the staged image is visibly compressed along x, altering the room's proportions; the depth of the space is visibly reduced",
+        "The ceiling height appears compressed along z in the staged image; the room's vertical proportions are distorted",
+        "The staircase in the staged image is visibly compressed along x, deviating from the original's proportions",
+        "The wall on the right side of the image is visibly stretched along x in the staged image, breaking the room's geometry"
+      ],
+      "summary": "The AI-generated image exhibits significant compression along x and z, altering the room's proportions and the proportions of key architectural elements like the door, floor, and staircase. The architecture is visibly distorted and does not match the original.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The sliding glass door's width is visibly stretched along x in the staged image; the proportions of the door do not match the original\",\n    \"The floor in the staged image is visibly compressed along x, altering the room's proportions; the depth of the space is visibly reduced\",\n    \"The ceiling height appears compressed along z in the staged image; the room's vertical proportions are distorted\",\n    \"The staircase in the staged image is visibly compressed along x, deviating from the original's proportions\",\n    \"The wall on the right side of the image is visibly stretched along x in the staged image, breaking the room's geometry\"\n], \"summary\": \"The AI-generated image exhibits significant compression along x and z, altering the room's proportions and the proportions of key architectural elements like the door, floor, and staircase. The architecture is visibly distorted and does not match the original.\"}"
+    },
+    {
+      "room": 3,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The floor in the virtually staged image is visibly stretched along x; the proportions of the room are compressed along the x-axis compared to the original.",
+        "The sliding glass door's proportions are compressed along x to match the stretched floor; the door's width is visibly narrower than in the original.",
+        "The ceiling height appears compressed along z; the ceiling beams and light fixture are visibly compressed along the same axis.",
+        "The staircase in the background is visibly compressed along x and appears shorter than in the original.",
+        "The wall on the right is visibly compressed along x; the door frame and wall proportions are altered."
+      ],
+      "summary": "The AI-generated image is visibly stretched along x, compressing the room's proportions and altering the architecture. The walls, floor, ceiling, and door are all visibly compressed along the x-axis, violating the room's original proportions.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The floor in the virtually staged image is visibly stretched along x; the proportions of the room are compressed along the x-axis compared to the original.\",\n    \"The sliding glass door's proportions are compressed along x to match the stretched floor; the door's width is visibly narrower than in the original.\",\n    \"The ceiling height appears compressed along z; the ceiling beams and light fixture are visibly compressed along the same axis.\",\n    \"The staircase in the background is visibly compressed along x and appears shorter than in the original.\",\n    \"The wall on the right is visibly compressed along x; the door frame and wall proportions are altered.\"\n], \"summary\": \"The AI-generated image is visibly stretched along x, compressing the room's proportions and altering the architecture. The walls, floor, ceiling, and door are all visibly compressed along the x-axis, violating the room's original proportions.\"}"
+    },
+    {
+      "room": 4,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The rightmost wall (leading to the bathroom) is visibly compressed along x; the door and adjacent wall are visibly narrower than in the original.",
+        "The left wall's window and wall socket are stretched along x; the proportions of the wall segment are distorted.",
+        "The ceiling's visible beam in the background is visibly compressed along x, breaking the room's proportions.",
+        "The floor's tiled pattern is visibly stretched along x, indicating a horizontal compression of the room's depth."
+      ],
+      "summary": "The AI staging compresses the room along x, visibly altering the proportions of walls, doors, and ceiling elements. The object proportions are stretched along x, indicating a clear hallucination of the room's geometry.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The rightmost wall (leading to the bathroom) is visibly compressed along x; the door and adjacent wall are visibly narrower than in the original.\",\n    \"The left wall's window and wall socket are stretched along x; the proportions of the wall segment are distorted.\",\n    \"The ceiling's visible beam in the background is visibly compressed along x, breaking the room's proportions.\",\n    \"The floor's tiled pattern is visibly stretched along x, indicating a horizontal compression of the room's depth.\"\n], \"summary\": \"The AI staging compresses the room along x, visibly altering the proportions of walls, doors, and ceiling elements. The object proportions are stretched along x, indicating a clear hallucination of the room's geometry.\"}"
+    },
+    {
+      "room": 4,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The left wall's window is visibly stretched along x; the mullions and window proportions are compressed compared to the original.",
+        "The door on the left wall is visibly compressed along x; its proportions do not match the original.",
+        "The floor appears stretched along x; the room's proportions are visibly elongated compared to the original.",
+        "The ceiling's depth is visibly compressed; the room's z-dimension is altered.",
+        "The right wall's door and adjacent wall segment are visibly compressed along x; the room's geometry is stretched along x."
+      ],
+      "summary": "The AI-generated image exhibits significant x-axis stretching along the room's length, compressing the left wall's window, door, and right wall's door while elongating the floor. The room's proportions are visibly distorted along x.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The left wall's window is visibly stretched along x; the mullions and window proportions are compressed compared to the original.\",\n    \"The door on the left wall is visibly compressed along x; its proportions do not match the original.\",\n    \"The floor appears stretched along x; the room's proportions are visibly elongated compared to the original.\",\n    \"The ceiling's depth is visibly compressed; the room's z-dimension is altered.\",\n    \"The right wall's door and adjacent wall segment are visibly compressed along x; the room's geometry is stretched along x.\"\n], \"summary\": \"The AI-generated image exhibits significant x-axis stretching along the room's length, compressing the left wall's window, door, and right wall's door while elongating the floor. The room's proportions are visibly distorted along x.\"}"
+    },
+    {
+      "room": 4,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The left wall in the original is a plain white surface with a window; the AI version is replaced with a textured wall and a circul",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The left wall in the original is a plain white surface with a window; the AI version is replaced with a textured wall and a circular mirror, altering the room's proportions along x.\",\n    \"The floor in the original is a dark, seamless material; the AI version is replaced with a parquet-like pattern, visibly stretching along z.\",\n    \"The right wall's door frame and proportions are compressed along x in the AI version; the original door is visibly wider.\",\n    \"The ceiling's proportions are visibly stretched along z in the AI version; the original ceiling appears flatter.\",\n    \"The wall-mounted light fixtures in the original are aligned with the window; the AI version is stretched along z, breaking the room's proportions.\"\n], \"summary\": \"The AI staging severely alters the room's architecture by replacing walls, stretching the floor and ceiling along z, and compressing the right wall along"
+    },
+    {
+      "room": 5,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The ceiling height is visibly compressed along z; the original image shows a taller, more proportionate ceiling with visible beams",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The ceiling height is visibly compressed along z; the original image shows a taller, more proportionate ceiling with visible beams and recessed lighting, while the staged version is visibly compressed along z\",\n    \"The window proportions are altered; the original image shows a continuous floor-to-ceiling window along the right wall, but the staged version is visibly compressed along x, making the windows appear narrower\",\n    \"The room's proportions are stretched along x; the original image shows a balanced ratio between the sofa's length and the room's depth, but the staged version is visibly stretched along x, making the room appear wider\",\n    \"The floor's texture and proportions are altered; the original image shows a continuous, seamless floor, while the staged version appears stretched along x and compressed along z\"\n], \"summary\": \"The AI staging has visibly compressed the room along z and stretched it along x, altering the ceiling height"
+    },
+    {
+      "room": 5,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "The ceiling height appears compressed along z; the original image shows a taller ceiling with visible beams, while the staged version is visibly compressed along z",
+        "The window mullions and glass panes are visibly stretched along x; the proportions of the windows are altered in the staged version",
+        "The room's proportions along x are stretched; the staged version is visibly wider than the original, indicating a horizontal scaling artifact",
+        "The floor boundaries along the left wall are visibly stretched; the original image shows a narrower space, while the staged version is wider"
+      ],
+      "summary": "The AI staging introduces significant compression along z and stretching along x, altering the room's proportions and window proportions. The architecture is visibly compressed along the ceiling and stretched along the floor, indicating a failure to preserve the original room's geometry.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The ceiling height appears compressed along z; the original image shows a taller ceiling with visible beams, while the staged version is visibly compressed along z\",\n    \"The window mullions and glass panes are visibly stretched along x; the proportions of the windows are altered in the staged version\",\n    \"The room's proportions along x are stretched; the staged version is visibly wider than the original, indicating a horizontal scaling artifact\",\n    \"The floor boundaries along the left wall are visibly stretched; the original image shows a narrower space, while the staged version is wider\"\n], \"summary\": \"The AI staging introduces significant compression along z and stretching along x, altering the room's proportions and window proportions. The architecture is visibly compressed along the ceiling and stretched along the floor, indicating a failure to preserve the original room's geometry.\"}"
+    },
+    {
+      "room": 5,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The room's proportions are visibly stretched along x; the virtual staging is wider than the original",
+        "The ceiling height appears compressed; the original room had a taller, more open ceiling",
+        "The window mullions and glass panes are visibly stretched along x, following the room's distortion",
+        "The floor transitions from the original's light gray carpet to a wooden parquet in the staged version (hallucinated floor material)",
+        "The wall behind the sofa is visibly stretched along x, breaking the room's proportions",
+        "The ceiling beams and recessed lighting are visibly compressed along z, inconsistent with the original"
+      ],
+      "summary": "The AI has stretched the room along x and compressed it along z, altering the room's proportions and hallucinating a wooden floor. The window mullions and ceiling elements follow the distortion, violating the architecture's integrity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The room's proportions are visibly stretched along x; the virtual staging is wider than the original\",\n    \"The ceiling height appears compressed; the original room had a taller, more open ceiling\",\n    \"The window mullions and glass panes are visibly stretched along x, following the room's distortion\",\n    \"The floor transitions from the original's light gray carpet to a wooden parquet in the staged version (hallucinated floor material)\",\n    \"The wall behind the sofa is visibly stretched along x, breaking the room's proportions\",\n    \"The ceiling beams and recessed lighting are visibly compressed along z, inconsistent with the original\"\n], \"summary\": \"The AI has stretched the room along x and compressed it along z, altering the room's proportions and hallucinating a wooden floor. The window mullions and ceiling elements follow the distortion, violating the architecture's integrity.\"}"
+    },
+    {
+      "room": 6,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The window on the right wall is visibly compressed along x; the mullions and glass proportions are stretched along z.",
+        "The ceiling height appears compressed; the ceiling beams and recessed lighting are visibly compressed along z.",
+        "The room's proportions along z are visibly compressed; the island's depth is shorter than in the original.",
+        "The wall on the left (green) is visibly compressed along z, altering the room's depth.",
+        "The corner of the room (top-left) is visibly truncated along z, indicating a compression artifact."
+      ],
+      "summary": "The AI-generated image exhibits significant compression artifacts along z, altering the room's proportions and distorting the window, ceiling, and walls. The architecture is visibly compressed, making the staged version geometrically inconsistent with the original.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The window on the right wall is visibly compressed along x; the mullions and glass proportions are stretched along z.\",\n    \"The ceiling height appears compressed; the ceiling beams and recessed lighting are visibly compressed along z.\",\n    \"The room's proportions along z are visibly compressed; the island's depth is shorter than in the original.\",\n    \"The wall on the left (green) is visibly compressed along z, altering the room's depth.\",\n    \"The corner of the room (top-left) is visibly truncated along z, indicating a compression artifact.\"\n], \"summary\": \"The AI-generated image exhibits significant compression artifacts along z, altering the room's proportions and distorting the window, ceiling, and walls. The architecture is visibly compressed, making the staged version geometrically inconsistent with the original.\"}"
+    },
+    {
+      "room": 6,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "The ceiling height appears compressed along z; the original image shows a taller ceiling with visible beams, while the staged version is visibly compressed along z",
+        "The window on the right wall is visibly stretched along x; the mullions and proportions do not match the original",
+        "The room's proportions along x are stretched; the countertop and appliances appear elongated compared to the original",
+        "The corner of the room (bottom-right) is visibly rounded in the staged version, whereas the original is a sharp 90-degree corner"
+      ],
+      "summary": "The AI staging compresses the room along z and stretches it along x, altering the room's proportions and rounding the corner; the window's proportions are also stretched along x.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The ceiling height appears compressed along z; the original image shows a taller ceiling with visible beams, while the staged version is visibly compressed along z\",\n    \"The window on the right wall is visibly stretched along x; the mullions and proportions do not match the original\",\n    \"The room's proportions along x are stretched; the countertop and appliances appear elongated compared to the original\",\n    \"The corner of the room (bottom-right) is visibly rounded in the staged version, whereas the original is a sharp 90-degree corner\"\n], \"summary\": \"The AI staging compresses the room along z and stretches it along x, altering the room's proportions and rounding the corner; the window's proportions are also stretched along x.\"}"
+    },
+    {
+      "room": 6,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The ceiling height is visibly compressed along z; the original room appears taller in Image 1.",
+        "The window on the right is stretched along x, widening the room's proportions along the back wall.",
+        "The corner of the room is smoothed and rounded in the virtual staging; the original has a sharp 90\u00b0 corner.",
+        "The ceiling beams and their attachment points are visibly compressed along z, altering the room's depth.",
+        "The proportions of the kitchen island are stretched along x, making it appear wider than in the original."
+      ],
+      "summary": "The AI staging compresses the room along z and stretches it along x, altering the room's proportions and smoothing architectural corners. The virtual object follows the 'Hotel Chic' style but violates the original architecture's proportions.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The ceiling height is visibly compressed along z; the original room appears taller in Image 1.\",\n    \"The window on the right is stretched along x, widening the room's proportions along the back wall.\",\n    \"The corner of the room is smoothed and rounded in the virtual staging; the original has a sharp 90\u00b0 corner.\",\n    \"The ceiling beams and their attachment points are visibly compressed along z, altering the room's depth.\",\n    \"The proportions of the kitchen island are stretched along x, making it appear wider than in the original.\"\n], \"summary\": \"The AI staging compresses the room along z and stretches it along x, altering the room's proportions and smoothing architectural corners. The virtual object follows the 'Hotel Chic' style but violates the original architecture's proportions.\"}"
+    },
+    {
+      "room": 7,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The wall along the left side of the kitchen has been extended outward, creating a false overhang; the original wall boundary is vi",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The wall along the left side of the kitchen has been extended outward, creating a false overhang; the original wall boundary is visibly compressed along x\",\n    \"The ceiling plane is visibly stretched along z, compressing the room's depth; the original ceiling height appears shallower in the staged version\",\n    \"The window on the left wall is visibly compressed along x, reducing its width; the mullions and frame are visibly stretched along z\",\n    \"The right wall's corner is extended along z, creating a false protrusion; the original room's proportions are visibly altered\",\n    \"The floor's proportions along x are compressed; the original room's length appears shorter in the staged version\"\n], \"summary\": \"The AI staging introduces multiple architectural distortions, including wall extensions, compression along x and z, and altered room proportions; the object is visibly stretched along z and compressed along x, violating the original"
+    },
+    {
+      "room": 7,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "The left wall of the kitchen has been extended outward along the x-axis, creating a false overhang; the original window and countertop are visibly stretched along z",
+        "The right wall (along the refrigerator) is visibly compressed along z, reducing the room's depth by ~30%",
+        "The ceiling plane is visibly stretched along x, altering the room's proportions",
+        "The original green wall is replaced with a dark industrial panel; the wall's original proportions are compressed along z",
+        "The window on the left wall is visibly stretched along x and compressed along z, breaking the object's proportions"
+      ],
+      "summary": "The AI staging severely distorts the room's architecture, compressing and stretching along x and z to accommodate the new industrial cabinets; the object proportions of the window and walls are visibly altered.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The left wall of the kitchen has been extended outward along the x-axis, creating a false overhang; the original window and countertop are visibly stretched along z\",\n    \"The right wall (along the refrigerator) is visibly compressed along z, reducing the room's depth by ~30%\",\n    \"The ceiling plane is visibly stretched along x, altering the room's proportions\",\n    \"The original green wall is replaced with a dark industrial panel; the wall's original proportions are compressed along z\",\n    \"The window on the left wall is visibly stretched along x and compressed along z, breaking the object's proportions\"\n], \"summary\": \"The AI staging severely distorts the room's architecture, compressing and stretching along x and z to accommodate the new industrial cabinets; the object proportions of the window and walls are visibly altered.\"}"
+    },
+    {
+      "room": 7,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The wall along the left side of the kitchen has been extended outward, creating a false overhang; the original wall boundary is vi",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The wall along the left side of the kitchen has been extended outward, creating a false overhang; the original wall boundary is visibly compressed along x\",\n    \"The ceiling plane is visibly stretched along z, compressing the room's depth; the original ceiling height appears shallower in the staging\",\n    \"The window on the left wall is visibly stretched along x, widening the mullions and the glass pane\",\n    \"The floor transitions from the original dark wood pattern to a stretched herringbone pattern along the staging's z-axis, altering the room's proportions\",\n    \"The right wall's corner is visibly pushed outward, creating a false indentation in the room's geometry\"\n], \"summary\": \"The AI staging severely distorts the room's proportions along x and z, stretching and compressing walls, the ceiling, and the floor to accommodate the new decorative elements. The architecture is visibly altered, violating"
+    },
+    {
+      "room": 8,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "The ceiling beams are visibly added; the original image has a flat ceiling with no exposed beams.",
+        "The door in the background is hallucinated; the original image shows a solid wall with no door.",
+        "The room proportions are stretched along x; the virtual staging is visibly wider than the original.",
+        "The wall and floor materials are recolored and resurfaced; the original has a tiled wall and a different flooring texture."
+      ],
+      "summary": "The AI staging introduces significant architectural hallucinations, including false ceiling beams, a non-existent door, and altered room proportions. The recoloring and resurfacing of surfaces further violate the original's material integrity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The ceiling beams are visibly added; the original image has a flat ceiling with no exposed beams.\",\n    \"The door in the background is hallucinated; the original image shows a solid wall with no door.\",\n    \"The room proportions are stretched along x; the virtual staging is visibly wider than the original.\",\n    \"The wall and floor materials are recolored and resurfaced; the original has a tiled wall and a different flooring texture.\"\n], \"summary\": \"The AI staging introduces significant architectural hallucinations, including false ceiling beams, a non-existent door, and altered room proportions. The recoloring and resurfacing of surfaces further violate the original's material integrity.\"}"
+    },
+    {
+      "room": 8,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "The window in the right wall is visibly stretched along x; the mullions and proportions are incorrect compared to the original.",
+        "The ceiling plane is visibly compressed along z, reducing the room's depth; the original ceiling height is visibly taller.",
+        "The left wall's corner is extended along x, creating an artificial bulge where the original wall is straight.",
+        "The floor plane is visibly compressed along z, altering the room's proportions along the depth axis."
+      ],
+      "summary": "The AI-generated version severely distorts the room's proportions along x and z, adding an artificial bulge to the left wall and compressing the window, ceiling, and floor. The architecture is visibly stretched and compressed along multiple axes.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The window in the right wall is visibly stretched along x; the mullions and proportions are incorrect compared to the original.\",\n    \"The ceiling plane is visibly compressed along z, reducing the room's depth; the original ceiling height is visibly taller.\",\n    \"The left wall's corner is extended along x, creating an artificial bulge where the original wall is straight.\",\n    \"The floor plane is visibly compressed along z, altering the room's proportions along the depth axis.\"\n], \"summary\": \"The AI-generated version severely distorts the room's proportions along x and z, adding an artificial bulge to the left wall and compressing the window, ceiling, and floor. The architecture is visibly stretched and compressed along multiple axes.\"}"
+    },
+    {
+      "room": 8,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The wall between the sink and the bathtub has been extended along x, compressing the room's proportions; the original narrow corri",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The wall between the sink and the bathtub has been extended along x, compressing the room's proportions; the original narrow corridor space is visibly stretched along z\",\n    \"The ceiling plane is visibly stretched along z, altering the room's depth\",\n    \"The wall along the left side of the image is visibly shifted inward, reducing the room's width\",\n    \"The original tiled section near the sink is replaced with a solid wooden vanity; the wall's material and texture are altered\",\n    \"The floor's material and texture are changed from the original to a marble-like finish; the floor's proportions along z are stretched\"\n], \"summary\": \"The AI staging severely distorts the room's proportions along z and x, compresses the space, and replaces the original wall materials with a wooden vanity. The ceiling and floor are also stretched along z, violating the room's architecture"
+    },
+    {
+      "room": 9,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The left wall's curved indentation (the alcove) is visibly compressed along x; the original alcove is wider than the staged version.",
+        "The window in the alcove is visibly stretched along z; the proportions of the window frame do not match the original.",
+        "The floor in the alcove is visibly compressed along x, breaking the room's proportions.",
+        "The ceiling's curvature along the left wall is less pronounced in the staged version; the original's arch is deeper.",
+        "The door frame on the right is visibly stretched along z; the proportions of the doorway are altered."
+      ],
+      "summary": "The AI staging compresses the left alcove and door along x/z, stretches the window and door frame along z, and reduces the ceiling's curvature, violating the room's proportions and architecture.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The left wall's curved indentation (the alcove) is visibly compressed along x; the original alcove is wider than the staged version.\",\n    \"The window in the alcove is visibly stretched along z; the proportions of the window frame do not match the original.\",\n    \"The floor in the alcove is visibly compressed along x, breaking the room's proportions.\",\n    \"The ceiling's curvature along the left wall is less pronounced in the staged version; the original's arch is deeper.\",\n    \"The door frame on the right is visibly stretched along z; the proportions of the doorway are altered.\"\n], \"summary\": \"The AI staging compresses the left alcove and door along x/z, stretches the window and door frame along z, and reduces the ceiling's curvature, violating the room's proportions and architecture.\"}"
+    },
+    {
+      "room": 9,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The left wall's curved indentation (alcove) is visibly compressed along z; the original depth is reduced by ~30%.\",\n    \"The floor",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The left wall's curved indentation (alcove) is visibly compressed along z; the original depth is reduced by ~30%.\",\n    \"The floor in the alcove is stretched along x, visibly wider than the adjacent hallway.\",\n    \"The ceiling's angled geometry is flattened; the original sloping section is replaced with a horizontal plane.\",\n    \"The door frame in the alcove is visibly compressed along z, matching the compressed wall.\",\n    \"The room proportions along the x-axis are stretched; the bedroom appears ~15% wider than the original.\",\n    \"The ceiling beams are hallucinated; no such structural elements exist in the original.\"\n], \"summary\": \"The AI staging severely distorts the room's architecture, compressing the alcove along z, stretching the floor and walls along x, and flattening the ceiling's angled geometry. Structural elements like ceiling beams are also hallucinated"
+    },
+    {
+      "room": 9,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The left wall and ceiling in the hallway are visibly stretched along z; the proportions of the room are compressed along x compare",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The left wall and ceiling in the hallway are visibly stretched along z; the proportions of the room are compressed along x compared to the original\",\n    \"The small window in the original is replaced with a larger, more decorative window in the AI version; the mullions and framing are altered\",\n    \"The floor material and texture are completely replaced with a parquet-like pattern; the original concrete/stone floor is hallucinated\",\n    \"The ceiling height appears compressed; the original angled ceiling is flattened in the AI version\",\n    \"The door frame and threshold in the original are replaced with a more ornate, stylized version in the AI rendering\",\n    \"The rightmost wall's proportions are stretched along z; the sliding glass door's proportions are altered to fit the stretched wall\"\n], \"summary\": \"The AI staging severely distorts the room's proportions and replaces the original architecture with a stylized"
+    },
+    {
+      "room": 10,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 5,
+      "defects": [
+        "The window mullions in the virtually staged image are visibly compressed along x; the window is visibly narrower than in the original.",
+        "The room's proportions along the x-axis are stretched; the virtually staged room is wider than the original.",
+        "The ceiling height appears compressed in the virtually staged image; the room's proportions along z are visibly compressed.",
+        "The wall on the left side of the virtually staged image extends beyond the original wall boundary; the original wall is visibly truncated in the original photo."
+      ],
+      "summary": "The AI staging introduces significant distortions to the room's proportions along x and z, compresses the window mullions, and extends the left wall beyond its original boundary. The object proportions are visibly altered, violating the architecture's integrity.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 5, \"defects\": [\n    \"The window mullions in the virtually staged image are visibly compressed along x; the window is visibly narrower than in the original.\",\n    \"The room's proportions along the x-axis are stretched; the virtually staged room is wider than the original.\",\n    \"The ceiling height appears compressed in the virtually staged image; the room's proportions along z are visibly compressed.\",\n    \"The wall on the left side of the virtually staged image extends beyond the original wall boundary; the original wall is visibly truncated in the original photo.\"\n], \"summary\": \"The AI staging introduces significant distortions to the room's proportions along x and z, compresses the window mullions, and extends the left wall beyond its original boundary. The object proportions are visibly altered, violating the architecture's integrity.\"}"
+    },
+    {
+      "room": 10,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The window on the left wall is visibly stretched along x; the mullions and frame are compressed along z, altering the room's proportions.",
+        "The ceiling plane is visibly compressed along z, reducing the room's depth by ~30%.",
+        "The right wall's proportions are stretched along x, creating a visibly wider room than the original.",
+        "The floor's proportions are compressed along z, further distorting the room's geometry."
+      ],
+      "summary": "The AI staging severely compresses the room along z, altering the window proportions, ceiling, and floor to create an unnaturally shallow space. The right wall is also stretched along x, violating the original architecture.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The window on the left wall is visibly stretched along x; the mullions and frame are compressed along z, altering the room's proportions.\",\n    \"The ceiling plane is visibly compressed along z, reducing the room's depth by ~30%.\",\n    \"The right wall's proportions are stretched along x, creating a visibly wider room than the original.\",\n    \"The floor's proportions are compressed along z, further distorting the room's geometry.\"\n], \"summary\": \"The AI staging severely compresses the room along z, altering the window proportions, ceiling, and floor to create an unnaturally shallow space. The right wall is also stretched along x, violating the original architecture.\"}"
+    },
+    {
+      "room": 10,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "the window mullions are visibly compressed along x; the original window is wider than the staged version",
+        "the right wall's proportions are stretched along x; the staged room is visibly wider than the original",
+        "a ceiling light fixture is hallucinated; it does not exist in the original image",
+        "the right wall's built-in cabinet is hallucinated; the original image shows a blank wall in that area",
+        "the floor's proportions along x are stretched in the staged version; the room appears elongated"
+      ],
+      "summary": "The AI staging compresses the window and stretches the room along x, altering the room's proportions. Additionally, it hallucinates a ceiling light and a built-in cabinet on the right wall.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"the window mullions are visibly compressed along x; the original window is wider than the staged version\",\n    \"the right wall's proportions are stretched along x; the staged room is visibly wider than the original\",\n    \"a ceiling light fixture is hallucinated; it does not exist in the original image\",\n    \"the right wall's built-in cabinet is hallucinated; the original image shows a blank wall in that area\",\n    \"the floor's proportions along x are stretched in the staged version; the room appears elongated\"\n], \"summary\": \"The AI staging compresses the window and stretches the room along x, altering the room's proportions. Additionally, it hallucinates a ceiling light and a built-in cabinet on the right wall.\"}"
+    },
+    {
+      "room": 11,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The ceiling beam along the left wall is visibly stretched along z and compressed along x; the original image shows a single, thin wooden beam, but the AI version is exaggerated in depth and width.",
+        "The room's proportions are altered along x; the bed in the AI version appears compressed along the wall, indicating the room's depth is reduced.",
+        "The window's proportions are stretched along x; the mullions and glass panes in the AI version are visibly compressed, contradicting the original's proportions."
+      ],
+      "summary": "The AI staging introduces significant distortions to the room's architecture, including an exaggerated ceiling beam and compressed x-dimensions of the room and window. The object proportions are visibly altered, violating the original's proportions.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The ceiling beam along the left wall is visibly stretched along z and compressed along x; the original image shows a single, thin wooden beam, but the AI version is exaggerated in depth and width.\",\n    \"The room's proportions are altered along x; the bed in the AI version appears compressed along the wall, indicating the room's depth is reduced.\",\n    \"The window's proportions are stretched along x; the mullions and glass panes in the AI version are visibly compressed, contradicting the original's proportions.\"\n], \"summary\": \"The AI staging introduces significant distortions to the room's architecture, including an exaggerated ceiling beam and compressed x-dimensions of the room and window. The object proportions are visibly altered, violating the original's proportions.\"}"
+    },
+    {
+      "room": 11,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "The wooden wall paneling from the original image is replaced with a smooth, flat wall; the left wall's texture is altered",
+        "The ceiling's sloped geometry is flattened; the original angled ceiling is no longer preserved",
+        "The room's proportions are compressed along z; the depth of the room appears shorter than the original",
+        "The window's position along the wall is shifted inward; the mullions and window frame are visibly compressed along x",
+        "The original bed's position along the left wall is moved toward the center; the room's geometry is stretched along x to accommodate the new furniture"
+      ],
+      "summary": "The AI staging severely alters the room's architecture, flattening the ceiling, compressing the room's depth, and shifting the window and bed along the x-axis. The original material and proportions are not preserved.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"The wooden wall paneling from the original image is replaced with a smooth, flat wall; the left wall's texture is altered\",\n    \"The ceiling's sloped geometry is flattened; the original angled ceiling is no longer preserved\",\n    \"The room's proportions are compressed along z; the depth of the room appears shorter than the original\",\n    \"The window's position along the wall is shifted inward; the mullions and window frame are visibly compressed along x\",\n    \"The original bed's position along the left wall is moved toward the center; the room's geometry is stretched along x to accommodate the new furniture\"\n], \"summary\": \"The AI staging severely alters the room's architecture, flattening the ceiling, compressing the room's depth, and shifting the window and bed along the x-axis. The original material and proportions are not preserved.\"}"
+    },
+    {
+      "room": 11,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": false,
+      "verdict": "UNPARSED",
+      "architecture_preserved": null,
+      "fidelity_score": null,
+      "style_score": null,
+      "defects": [],
+      "summary": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The wall along the left side of the room has been extended inward by ~0.5m, creating a false alcove with a built-in shelf and a fr",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The wall along the left side of the room has been extended inward by ~0.5m, creating a false alcove with a built-in shelf and a framed picture; the original wooden paneling is visibly truncated at the new wall boundary.\",\n    \"The window's proportions are stretched along x; the mullions and glass panes are visibly compressed in the original image but stretched in the staged version.\",\n    \"The room's depth appears compressed along z; the bed's proportions and the distance to the window are visibly compressed compared to the original.\",\n    \"The ceiling plane is visibly flattened along z; the original room's depth is reduced in the staged image.\"\n], \"summary\": \"The AI staging introduces multiple architectural distortions: the left wall is extended inward, the window is stretched along x, and the room's depth is compressed along z. These changes violate the original room's proportions and structural integrity"
+    },
+    {
+      "room": 12,
+      "style": "japandi",
+      "style_label": "Japandi",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The window above the bathtub has been stretched along x; the mullions are visibly compressed and the window's proportions are altered.",
+        "The ceiling plane is visibly stretched along x, compressing the room's proportions.",
+        "The wall between the sink and the toilet appears compressed along x, reducing the room's width.",
+        "The floor and ceiling edges along the left wall are visibly stretched along x, breaking the room's geometry."
+      ],
+      "summary": "The AI staging has stretched the room along x, compressing the window, walls, and ceiling; the room's proportions are visibly distorted.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The window above the bathtub has been stretched along x; the mullions are visibly compressed and the window's proportions are altered.\",\n    \"The ceiling plane is visibly stretched along x, compressing the room's proportions.\",\n    \"The wall between the sink and the toilet appears compressed along x, reducing the room's width.\",\n    \"The floor and ceiling edges along the left wall are visibly stretched along x, breaking the room's geometry.\"\n], \"summary\": \"The AI staging has stretched the room along x, compressing the window, walls, and ceiling; the room's proportions are visibly distorted.\"}"
+    },
+    {
+      "room": 12,
+      "style": "industrieel",
+      "style_label": "Industrial (Industrieel)",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 4,
+      "defects": [
+        "The window above the sink is visibly stretched along x; its proportions are 1.5x wider than in the original.",
+        "The wall between the sink and the shower area is compressed along x, reducing the room's width by ~30%.",
+        "The ceiling plane is visibly stretched along x, altering the room's proportions.",
+        "The floor appears compressed along x, further distorting the room's geometry.",
+        "The wall-mounted towel rack is stretched along x to match the compressed wall, breaking the object's proportions."
+      ],
+      "summary": "The AI staging application has visibly compressed the room along x, altering the window, walls, and ceiling proportions. The object scaling follows the compression, indicating a failure to preserve the original architecture.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 4, \"defects\": [\n    \"The window above the sink is visibly stretched along x; its proportions are 1.5x wider than in the original.\",\n    \"The wall between the sink and the shower area is compressed along x, reducing the room's width by ~30%.\",\n    \"The ceiling plane is visibly stretched along x, altering the room's proportions.\",\n    \"The floor appears compressed along x, further distorting the room's geometry.\",\n    \"The wall-mounted towel rack is stretched along x to match the compressed wall, breaking the object's proportions.\"\n], \"summary\": \"The AI staging application has visibly compressed the room along x, altering the window, walls, and ceiling proportions. The object scaling follows the compression, indicating a failure to preserve the original architecture.\"}"
+    },
+    {
+      "room": 12,
+      "style": "hotelchic",
+      "style_label": "Hotel Chic",
+      "parsed": true,
+      "verdict": "FAIL",
+      "architecture_preserved": false,
+      "fidelity_score": 2,
+      "style_score": 3,
+      "defects": [
+        "the window above the bathtub is visibly stretched along x; the original window is narrower and follows the wall's proportions",
+        "the wall between the sink and the bathtub is compressed along x; the original wall is wider and aligns with the room's proportions",
+        "the ceiling plane is visibly stretched along x, distorting the room's proportions",
+        "the floor tiles in the staged image are visibly compressed along x, altering the room's geometry",
+        "the wall behind the toilet is visibly stretched along x, breaking the room's rectangular proportions"
+      ],
+      "summary": "The AI-generated image exhibits significant x-direction stretching along the walls, ceiling, and floor, resulting in a visibly compressed and distorted room geometry. The window and wall proportions are visibly altered compared to the original.",
+      "raw_text": "{\"verdict\": \"FAIL\", \"architecture_preserved\": false, \"fidelity_score\": 2, \"style_score\": 3, \"defects\": [\n    \"the window above the bathtub is visibly stretched along x; the original window is narrower and follows the wall's proportions\",\n    \"the wall between the sink and the bathtub is compressed along x; the original wall is wider and aligns with the room's proportions\",\n    \"the ceiling plane is visibly stretched along x, distorting the room's proportions\",\n    \"the floor tiles in the staged image are visibly compressed along x, altering the room's geometry\",\n    \"the wall behind the toilet is visibly stretched along x, breaking the room's rectangular proportions\"\n], \"summary\": \"The AI-generated image exhibits significant x-direction stretching along the walls, ceiling, and floor, resulting in a visibly compressed and distorted room geometry. The window and wall proportions are visibly altered compared to the original.\"}"
+    }
+  ]
+}

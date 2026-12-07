@@ -189,6 +189,28 @@
       "base_acc": 0.0833,
       "trained_acc": 0.5278,
       "parse_rate": 1.0
+    },
+    {
+      "id": "6b1699bc544e98e3afe7a5f1",
+      "name": "referee-ministral3-funda-audit",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.17,
+      "notes": "Direct 2-image Funda architectural audit (36 pairs): Base 5.6% compact JSON (verbose fences, fid 2.14) vs Jasper v6 97.2% compact JSON (36/36 FAIL with concrete door/mullion/tone defects, fid 1.97, style 2.94).",
+      "base_acc": 0.0556,
+      "trained_acc": 0.9722,
+      "parse_rate": 0.9722
+    },
+    {
+      "id": "6b16bbcec52f695927174b1c",
+      "name": "referee-ministral3-funda-qzhang",
+      "flavor": "h200",
+      "status": "COMPLETED",
+      "gpu_hours": 0.58,
+      "notes": "Evaluated public qzhang Blender SFT & SMPO on Funda: Direct 2-img audit: Blender SFT 72.2% compact JSON (transfers 3D 'compressed along x' reasoning!), SMPO 8.3%. Pairwise Style-vs-Style: pure 3D Blender SFT reverts to 12.5% both_ok (pred_left 8.3%) & SMPO 20.8% both_ok vs Jasper 2D+Synth v6 45.8% both_ok / 61.1% consist!",
+      "base_acc": 0.5833,
+      "trained_acc": 0.5417,
+      "parse_rate": 1.0
     }
   ]
 }
