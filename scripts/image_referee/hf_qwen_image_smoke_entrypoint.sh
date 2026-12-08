@@ -9,7 +9,7 @@
 #   7. Reload both trained LoRA adapters into QwenImage21Pipeline and render before/after verification PNGs
 set -euo pipefail
 
-OVERLAY_DIR="/outputs/code/qwen_image_smoke/overlay"
+ARCHIVE_PATH="/outputs/code/qwen_image_smoke/checkout_tree.tar.gz"
 CONTROLS_DIR="/outputs/datasets/qwen_image_smoke_controls"
 CANDIDATES_DIR="/outputs/datasets/qwen_image_smoke_candidates"
 RANKED_DIR="/outputs/datasets/qwen_image_smoke_ranked"
@@ -24,10 +24,9 @@ TRAIN_STEPS="${QWEN_IMAGE_SMOKE_TRAIN_STEPS:-10}"
 REFEREE_MODEL="${QWEN_IMAGE_REFEREE_MODEL:-mistralai/Ministral-3-8B-Instruct-2512-BF16}"
 REFEREE_ADAPTER="${QWEN_IMAGE_REFEREE_ADAPTER:-jschoormans/ministral3-8b-image-referee-v6-lora}"
 
-echo "=== [1/7] Overlaying work-qwen-image onto /workspace ==="
-cp -rf "${OVERLAY_DIR}/halo/." /workspace/halo/
-cp -rf "${OVERLAY_DIR}/scripts/." /workspace/scripts/
-cp -rf "${OVERLAY_DIR}/examples/." /workspace/examples/
+echo "=== [1/7] Overlaying work-qwen-image checkout onto /workspace ==="
+rm -rf /workspace/halo /workspace/scripts /workspace/examples
+tar -xzf "${ARCHIVE_PATH}" -C /workspace
 cd /workspace
 export PYTHONPATH="/workspace:${PYTHONPATH:-}"
 mkdir -p /outputs/tmp "${EVAL_OUT_DIR}"
