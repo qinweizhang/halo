@@ -24,10 +24,12 @@ TRAINING_ROOT = REPO_ROOT / "scripts" / "training"
 # a config outside every rule.
 _SCRIPT_RULES = (
     ("examples/sft", "", "sft.py"),
+    ("examples/flow_sft", "", "flow_sft.py"),
     ("examples/classification", "", "classification.py"),
     ("examples/embedding", "", "embedding.py"),
     ("examples/reward", "", "reward/reward_model.py"),
     ("examples/preference", "dpo-", "preference/dpo.py"),
+    ("examples/preference", "flow-dpo-", "preference/flow_dpo.py"),
     ("examples/preference", "smpo-", "preference/smpo.py"),
     ("examples/preference", "kto-", "preference/kto.py"),
     ("examples/distillation", "self-distill-", "distillation/self_distill.py"),

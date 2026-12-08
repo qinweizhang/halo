@@ -725,6 +725,25 @@ These extend `CommonScriptArguments` with minimal additions:
 | `ClassificationScriptArguments` | `halo/configs/classification.py` | `text_field` (`None`) — raw-text column wrapped as one user turn when the dataset has no `prompt` conversation (e.g. text/label sets like imdb) |
 | `EmbeddingScriptArguments` | `halo/configs/embedding.py` | *None.* The script refuses inherited knobs it has no stage for: `pad_token`, `bos_token`, `eos_token`, `chat_template`, `force_chat_template`, `added_special_tokens`, `unfreeze_layers_patterns`, `freeze_layers_patterns`, `tools_field`, `reasoning_effort_field`, `log_decoded_samples`, `text_only_model` and a non-default `tokenizer_backend` |
 
+### Flow-Matching SFT and Flow-DPO
+
+**Source:** `halo/configs/flow_matching.py`
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `prompt_field` | `str` | `"prompt"` | Dataset column holding the edit instruction or generation prompt (`FlowSFTScriptArguments`, `FlowDPOScriptArguments`). |
+| `source_image_field` | `str \| None` | `"source_image"` | Dataset column holding input reference image(s) for editing, or `None` for text-to-image. |
+| `target_image_field` | `str` | `"target_image"` | Target edited image column (`FlowSFTScriptArguments`). |
+| `chosen_image_field` | `str` | `"chosen_image"` | Preferred edited image column (`FlowDPOScriptArguments`). |
+| `rejected_image_field` | `str` | `"rejected_image"` | Dispreferred edited image column (`FlowDPOScriptArguments`). |
+| `resolution` | `int` | `512` | Square pixel side (snapped to a multiple of 32) for VAE and condition encoding. |
+| `cache_latents` | `bool` | `True` | Pre-encode frozen `Qwen3-VL` hidden states and 64-channel RGBA VAE latents before loading the DiT, releasing both frozen towers from GPU memory. |
+| `weighting_scheme` | `Literal["logit_normal", "uniform"]` | `"logit_normal"` | Continuous flow timestep distribution before dynamic resolution shifting (`FlowMatchingSFTConfig`). |
+| `logit_mean` | `float` | `0.0` | Mean of the normal draw passed through sigmoid under `logit_normal`. |
+| `logit_std` | `float` | `1.0` | Standard deviation of the normal draw passed through sigmoid under `logit_normal`. |
+| `beta` | `float` | `500.0` | Inverse-temperature scale on chosen-vs-rejected velocity MSE differences against the frozen reference (`FlowDPOConfig`). |
+| `sft_loss_weight` | `float` | `0.0` | Non-negative weight adding chosen-sample flow-matching velocity MSE to the Flow-DPO objective (`FlowDPOConfig`). |
+
 ## YAML shape
 
 A config is the method's fields plus any `TrainingArguments` field. `bf16: true`,

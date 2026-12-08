@@ -114,6 +114,8 @@ them ([Reference model](../training-methods/grpo/offline.md#reference-model)).
 | `DistributedTeacherDistillationTrainer` | `Trainer` | No | No |
 | `DistributedSelfDistillationTrainer` | `DistributedSFTTrainer` | No | No |
 | `EmbeddingTrainer` | `SentenceTransformerTrainer` | No | No |
+| `FlowMatchingSFTTrainer` | `Trainer` | No | No |
+| `FlowDPOTrainer` | `FlowMatchingSFTTrainer` | No | No |
 
 No trainer refuses EP, TP or ETP. GPU rows run all three under SFT, DPO, offline, online and async GRPO,
 SDPG, reward, classification, SMPO and teacher and self distillation; KTO and embedding are verified under EP

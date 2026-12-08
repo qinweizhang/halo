@@ -163,6 +163,7 @@ Each family page covers its model-specific caveats (attention quirks, checkpoint
 - [GLM-5 Next](glm5-next.md): GLM-5.3-Flash composite VLM; KDA + DeepSeek sparse attention, hyper-connections, 288 routed experts.
 - [Step-3.7 Flash](step3p7.md): StepFun composite VLM; full/sliding attention interleave with per-layer head counts and per-head sigmoid gates, 288 routed experts.
 - [Muse Spark Open](muse-spark.md): Meta's composite with vision and audio towers; 256 sigmoid-routed experts on a latent, each expert's output normalized before its routing weight. LoRA on the text attention at EP8; its SFT and offline GRPO recipes ran twice each on one 8× B300 node.
+- [Qwen-Image-2.1](qwen-image.md): 7B single-stream block-causal DiT with frozen `Qwen3-VL` conditioning and 64-channel RGBA VAE; trained via Flow-Matching SFT and Flow-DPO under single-GPU or FSDP2.
 - [Adding a new model](adding-a-model.md): per-mode checklists for EP, CP, TP, or vendoring.
 
 Which layout to pick per sequence length and memory budget: [Parallelism → Recommendations](../parallelism/README.md#recommendations).

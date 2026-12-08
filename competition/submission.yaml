@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: "ft-mistral"
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,10 +31,10 @@ track: "ft-mistral"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Referee-guided Flow-SFT and Flow-DPO post-training for Qwen-Image-2.1 in Halo"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Adds pure-PyTorch Qwen-Image-2.1 (7B block-causal DiT + 64-channel RGBA VAE + Qwen3-VL conditioning) and FSDP2/LoRA Flow-Matching SFT and Flow-DPO trainers to Halo for referee-guided image editing."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -149,18 +149,21 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  - "https://github.com/huggingface/diffusers (Apache-2.0 QwenImage21Transformer2DModel, AutoencoderKLQwenImage21, FlowMatchEulerDiscreteScheduler, QwenImage21Pipeline)"
+  - "https://huggingface.co/Qwen/Qwen-Image-2.1 (Apache-2.0 base checkpoint)"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+agents:
+  - {name: "Antigravity", model: "Gemini"}
 notes: ""           # free form: anything else the judges should know
 limitations: ""     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
 extra:
-  model: "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+  model: "Qwen/Qwen-Image-2.1"

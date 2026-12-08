@@ -91,6 +91,21 @@ _EXPECTED = {
         "max_prompt_length": "None",
         "prompt_field": "'prompt'",
     },
+    "FlowDPOScriptArguments": {
+        "cache_latents": "True",
+        "chosen_image_field": "'chosen_image'",
+        "prompt_field": "'prompt'",
+        "rejected_image_field": "'rejected_image'",
+        "resolution": "512",
+        "source_image_field": "'source_image'",
+    },
+    "FlowSFTScriptArguments": {
+        "cache_latents": "True",
+        "prompt_field": "'prompt'",
+        "resolution": "512",
+        "source_image_field": "'source_image'",
+        "target_image_field": "'target_image'",
+    },
     "KTOScriptArguments": {
         "freeze_vision_tower": "False",
         "max_pixels": "None",

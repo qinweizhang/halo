@@ -21,8 +21,8 @@ TRAINING_ROOT = _SCRIPTS_ROOT / "training"
 # image, so none is a Halo tool.
 BENCHMARK_HARNESS_ROOT = _SCRIPTS_ROOT / "benchmarks"
 
-# ``training`` belongs to ``halo launch``; the benchmark harnesses belong to neither command.
-_NON_TOOL_DIRS = frozenset({TRAINING_ROOT.name, BENCHMARK_HARNESS_ROOT.name})
+# ``training`` belongs to ``halo launch``; benchmark harnesses and competition experiment drivers belong to neither.
+_NON_TOOL_DIRS = frozenset({TRAINING_ROOT.name, BENCHMARK_HARNESS_ROOT.name, "image_referee"})
 
 _EXTRA_ARGS = {"allow_extra_args": True, "ignore_unknown_options": True}
 _LAUNCH_USAGE = "halo launch METHOD CONFIG [launcher flags] [--field=value ...]"

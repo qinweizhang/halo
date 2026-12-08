@@ -12,6 +12,7 @@ import pytest
 from halo.configs.classification import ClassificationScriptArguments
 from halo.configs.distillation import SelfDistillScriptArguments, TeacherDistillScriptArguments
 from halo.configs.embedding import EmbeddingScriptArguments
+from halo.configs.flow_matching import FlowDPOScriptArguments, FlowSFTScriptArguments
 from halo.configs.grpo_environmental import EnvironmentalGRPOScriptArguments
 from halo.configs.grpo_offline import OfflineGRPOScriptArguments
 from halo.configs.grpo_online import OnlineGRPOScriptArguments
@@ -30,6 +31,8 @@ _PROJECT_NAMES = {
     TeacherDistillScriptArguments: "llm_distillation",
     EmbeddingScriptArguments: "embedding",
     EnvironmentalGRPOScriptArguments: "environmental-grpo",
+    FlowDPOScriptArguments: "flow-dpo",
+    FlowSFTScriptArguments: "flow-sft",
     KTOScriptArguments: "kto-tuning",
     OfflineGRPOScriptArguments: "offline-grpo-tuning",
     OnlineGRPOScriptArguments: "rlvr-online-grpo",

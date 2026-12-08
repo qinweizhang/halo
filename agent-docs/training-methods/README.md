@@ -17,6 +17,7 @@ Every method is YAML-driven, runs through the same distributed parallelism syste
 | [Classification](classification.md) | `ClassificationTrainer` | `prompt` or `text_field`, `label` | Single- and multi-label sequence classification |
 | [Distillation](distillation/README.md) | `DistributedTeacherDistillationTrainer`, `DistributedSelfDistillationTrainer`, `DistributedSDPGTrainer` | SFT conversations (`conversation_field`), or `prompt`, `answer` (online SDPG) | Compress a teacher, or self-distill from a privileged hint (offline or online SDPG) |
 | [Embedding](embedding.md) | `EmbeddingTrainer` | text pairs or triplets, optional `label` / `score` | Retrieval and similarity models, 10 SBERT losses and Matryoshka |
+| [Flow-Matching SFT & Flow-DPO](flow-matching.md) | `FlowMatchingSFTTrainer`, `FlowDPOTrainer` | `prompt`, optional `source_image`, and `target_image` (SFT) or `chosen_image`, `rejected_image` (DPO) | Continuous-latent DiT image generation and editing (`Qwen/Qwen-Image-2.1`) |
 
 Family overviews: [Preference](preference/README.md) · [GRPO](grpo/README.md).
 

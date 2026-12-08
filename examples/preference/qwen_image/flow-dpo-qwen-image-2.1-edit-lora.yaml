@@ -1,0 +1,40 @@
+# Flow-DPO LoRA preference optimization on Qwen/Qwen-Image-2.1 over referee-ranked edit pairs
+#
+# Uses peft_model.disable_adapter() for zero-VRAM frozen reference velocity predictions at shared (sigma, noise).
+# Launch (1x H200 / B200):
+#   halo launch preference/flow-dpo examples/preference/qwen_image/flow-dpo-qwen-image-2.1-edit-lora.yaml -n 1 --report_to=none
+
+model_name_or_path: Qwen/Qwen-Image-2.1
+dataset: datasets/qwen_image_referee_dpo
+test_size: 0.05
+
+beta: 500.0
+sft_loss_weight: 0.1
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+  - to_q
+  - to_k
+  - to_v
+  - to_out.0
+  - proj
+  - gate_layer
+  - out
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+max_steps: 200
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 15
+
+output_dir: checkpoints/qwen-image-2.1-edit-flow-dpo-lora
+eval_strategy: steps
+eval_steps: 50
+save_steps: 100
+save_only_model: true
+logging_steps: 5
+report_to: wandb

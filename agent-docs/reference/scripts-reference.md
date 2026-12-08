@@ -57,12 +57,15 @@ Which parallelism axes each trainer takes: [Trainer compatibility](trainer-archi
 | `scripts/training/embedding.py` | [Embedding fine-tuning](../training-methods/embedding.md) with SBERT losses |
 | `scripts/training/distillation/teacher_distill.py` | [Teacher distillation](../training-methods/distillation/teacher-distillation.md), off-policy, text or VLM |
 | `scripts/training/distillation/self_distill.py` | [Self-distillation](../training-methods/distillation/self-distillation.md): offline privileged-context SDPG, text or VLM |
+| `scripts/training/flow_sft.py` | [Flow-Matching SFT](../training-methods/flow-matching.md) on `Qwen/Qwen-Image-2.1` |
+| `scripts/training/preference/flow_dpo.py` | [Flow-DPO](../training-methods/flow-matching.md) preference optimization on `Qwen/Qwen-Image-2.1` |
 
 ## Inference & generation scripts
 
 | Script | Description |
 |--------|-------------|
 | `scripts/inference/generation/openai_batched_generation.py` | Async batched generation with OpenAI-compatible API. Every request goes out as plain text, so rows carrying a structured `response_format` (any `type` but `text`) are refused before generation; the reward-model scripts honor one |
+| `scripts/inference/generate_qwen_image.py` | Standalone image generation, editing, and Best-of-N candidate generation with `Qwen/Qwen-Image-2.1` and optional Halo PEFT LoRA adapters |
 | `scripts/inference/reward_model/rejection_sample.py` | Rejection-sampled preference (`--output_format preference`, the default) or offline-GRPO (`offline_grpo`) dataset generation: hypotheses from any OpenAI-compatible endpoint, scored by a local reward model. A hypothesis the endpoint cut at `--max_tokens` is dropped rather than scored as if it had finished, and a row left with fewer than two usable hypotheses is skipped; both counts are in the run summary. Each generated turn is written as `{role, content}` plus the reply's non-null extras (an engine's `reasoning_content`); null reply fields are dropped |
 | `scripts/inference/reward_model/score.py` | Score datasets using reward models. A response cut at `--max_tokens` is dropped and counted (`truncated=`) rather than scored as if it had finished. The scored turn is `{role, content}` plus the reply's non-null extras (an engine's `reasoning_content`) |
 | `scripts/inference/playground/gradio_openai_chatbot.py` | Chatbot UI (Gradio + OpenAI API) |

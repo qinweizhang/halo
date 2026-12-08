@@ -90,6 +90,8 @@ export are verified.
 | Async GRPO with environments | `scripts/training/grpo/environmental.py` | No | No | needs Ray and a vLLM or SGLang server |
 | Distillation | `scripts/training/distillation/` | No | No | teacher and self distillation |
 | Embedding | `scripts/training/embedding.py` | No | No | SentenceTransformer trainer |
+| Flow-Matching SFT | `scripts/training/flow_sft.py` | No | No | continuous-latent DiT (`Qwen-Image-2.1`), single-GPU or FSDP2 |
+| Flow-DPO | `scripts/training/preference/flow_dpo.py` | No | No | preference velocity MSE on `Qwen-Image-2.1`, single-GPU or FSDP2 |
 
 ### Rollout engines
 

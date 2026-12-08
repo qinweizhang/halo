@@ -17,6 +17,8 @@ from sentence_transformers import SentenceTransformer
 from transformers import AutoModel, AutoModelForCausalLM, AutoModelForSequenceClassification
 
 from halo.cli import TRAINING_ROOT, training_methods
+from halo.models.qwen_image.configuration_qwen_image import QwenImage21Config
+from halo.models.qwen_image.modeling_qwen_image import QwenImage21Transformer2DModel
 from tests.common.checkpoint_io import loading_problems
 from tests.common.models import QWEN3_0_6B
 from tests.common.repo import REPO_ROOT
@@ -137,6 +139,28 @@ def _sentence_pairs() -> DatasetDict:
     return _split([{"anchor": question, "positive": f"The sum is {answer}."} for question, answer in _sums()])
 
 
+def _flow_rows(*, include_rejected: bool) -> DatasetDict:
+    rng = torch.Generator().manual_seed(SEED)
+    rows = []
+    for idx in range(TRAIN_ROWS + TEST_ROWS):
+        target = torch.randn((16, 16), generator=rng).tolist()
+        cond = torch.randn((16, 16), generator=rng).tolist()
+        prompt_emb = torch.randn((8, 32), generator=rng).tolist()
+        row = {
+            "prompt": f"Edit scene {idx}",
+            "prompt_embeds": prompt_emb,
+            "image_pad_mask": [False, False, False, False, True, True, True, True],
+            "condition_latents": cond,
+            "condition_shapes": [[1, 4, 4]],
+            "target_latents": target,
+            "target_shape": [1, 4, 4],
+        }
+        if include_rejected:
+            row["rejected_latents"] = torch.randn((16, 16), generator=rng).tolist()
+        rows.append(row)
+    return _split(rows)
+
+
 @dataclass(frozen=True)
 class EntryScriptCase:
     """How one method's run is fed and its export read back. ``frozen_models`` counts models a launch loads beside the
@@ -148,6 +172,7 @@ class EntryScriptCase:
     model_fields: tuple[str, ...] = ("model_name_or_path",)
     server_fields: tuple[str, str] | None = None
     frozen_models: int = 0
+    family: str | None = None
 
 
 CASES: dict[str, EntryScriptCase] = {
@@ -157,12 +182,22 @@ CASES: dict[str, EntryScriptCase] = {
         lambda: _conversations("messages"), model_fields=("model_name_or_path", "teacher_model"), frozen_models=1
     ),
     "embedding": EntryScriptCase(_sentence_pairs, export=SentenceTransformer),
+    "flow-sft": EntryScriptCase(
+        lambda: _flow_rows(include_rejected=False),
+        export=QwenImage21Transformer2DModel,
+        family="qwen_image_21",
+    ),
     "grpo/environmental": EntryScriptCase(
         _answered_prompts, server_fields=("rollout_server_url", "rollout_group_port")
     ),
     "grpo/offline": EntryScriptCase(_graded_completions),
     "grpo/online": EntryScriptCase(_answered_prompts, server_fields=("vllm_server_base_url", "vllm_group_port")),
     "preference/dpo": EntryScriptCase(_preference_pairs, frozen_models=1),
+    "preference/flow-dpo": EntryScriptCase(
+        lambda: _flow_rows(include_rejected=True),
+        export=QwenImage21Transformer2DModel,
+        family="qwen_image_21",
+    ),
     "preference/kto": EntryScriptCase(_unpaired_preferences, frozen_models=1),
     "preference/smpo": EntryScriptCase(_preference_pairs),
     "reward/reward-model": EntryScriptCase(_preference_pairs, export=AutoModelForSequenceClassification),
@@ -303,6 +338,21 @@ def had_a_learning_signal(checkpoint: Path) -> bool:
 
 def build_tiny_model(path: Path, family: str) -> Path:
     """Save the tiny model of ``family`` a run trains, with the Qwen3 tokenizer and chat template, at ``path``."""
+    if family == "qwen_image_21":
+        torch.manual_seed(SEED)
+        cfg = QwenImage21Config(
+            patch_size=1,
+            in_channels=16,
+            out_channels=16,
+            num_layers=TINY_LAYERS,
+            attention_head_dim=16,
+            num_attention_heads=4,
+            context_in_dim=32,
+            mlp_ratio=2,
+            axes_dims_rope=(4, 6, 6),
+        )
+        QwenImage21Transformer2DModel(cfg).to(torch.bfloat16).save_pretrained(str(path), safe_serialization=True)
+        return path
     build_tiny_family_checkpoint(
         TINY_FAMILIES[family],
         str(path),
@@ -315,7 +365,8 @@ def build_tiny_model(path: Path, family: str) -> Path:
 def export_checks(export: type, checkpoint: Path, base: str, *, learned: bool) -> dict[str, bool]:
     """Whether ``checkpoint`` loads as ``export`` with every weight and, if ``learned``, holds weights moved off
     ``base``."""
-    base_state = AutoModelForCausalLM.from_pretrained(base).state_dict()
+    base_loader = QwenImage21Transformer2DModel if export is QwenImage21Transformer2DModel else AutoModelForCausalLM
+    base_state = base_loader.from_pretrained(base).state_dict()
     if export is SentenceTransformer:
         backbone = SentenceTransformer(str(checkpoint), device="cpu")[0].auto_model
         trained = {f"model.{name}": tensor for name, tensor in backbone.state_dict().items()}
