@@ -10,6 +10,8 @@ for editor training.
 
 Start with the [project plan and TODOs](human-docs/image-referee.md) and the
 [Blender benchmark notes](human-docs/image-referee-benchmarks.md).
+The next-step transfer results are summarized in the
+[OOD and real-room report](presentations/referee-transfer-results.html).
 
 ## Published referee adapters (`ft-mistral`)
 
