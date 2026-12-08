@@ -30,7 +30,15 @@ from halo.models.qwen_image.pipeline_qwen_image import (
     resolve_image_dimensions,
 )
 from scripts.image_referee.eval_editreward_bench import load_stratified_scenes
-from scripts.image_referee.referee import DEFAULT_MODEL, LocalVLMReferee
+from scripts.image_referee.referee import (
+    DEFAULT_MODEL,
+    PAIRWISE_SYSTEM_PROMPT,
+    LocalVLMReferee,
+    PairwiseJudgment,
+    build_pairwise_user_text,
+    parse_pairwise_judgment,
+    resize_max_side,
+)
 
 DEFAULT_REFEREE_ADAPTER = "jschoormans/ministral3-8b-image-referee-v6-lora"
 
@@ -103,43 +111,79 @@ def generate_all_edits(
     resolution: int,
     steps: int,
     seed: int,
+    renders_dir: Path,
     gallery_dir: Path,
     max_gallery_scenes: int,
 ) -> list[dict]:
     """Generate Base, Flow-SFT, and Flow-DPO edits for every scene using shared conditioning and matched seeds."""
-    pipe = QwenImage21Pipeline.from_pretrained(
-        model_name_or_path,
-        adapter_path=sft_adapter_path,
-        dtype=torch.bfloat16,
-        device="cuda" if torch.cuda.is_available() else "cpu",
-    )
-    assert isinstance(pipe.transformer, PeftModel)
-    pipe.transformer.load_adapter(str(dpo_adapter_path), adapter_name="dpo", is_trainable=False)
-    pipe.transformer.to(next(pipe.vae.parameters()).device, dtype=torch.bfloat16)
-    pipe.transformer.eval()
-
+    renders_dir.mkdir(parents=True, exist_ok=True)
     gallery_dir.mkdir(parents=True, exist_ok=True)
+
+    # Fast path if all 100 scenes were already rendered on a prior attempt
+    all_cached = all(
+        all(
+            (renders_dir / f"scene_{idx:03d}_{tag}.jpg").is_file()
+            for tag in ("source", "base", "flow_sft", "flow_dpo")
+        )
+        for idx in range(len(scenes))
+    )
+    pipe: QwenImage21Pipeline | None = None
+    if not all_cached:
+        pipe = QwenImage21Pipeline.from_pretrained(
+            model_name_or_path,
+            adapter_path=sft_adapter_path,
+            dtype=torch.bfloat16,
+            device="cuda" if torch.cuda.is_available() else "cpu",
+        )
+        assert isinstance(pipe.transformer, PeftModel)
+        pipe.transformer.load_adapter(str(dpo_adapter_path), adapter_name="dpo", is_trainable=False)
+        pipe.transformer.to(next(pipe.vae.parameters()).device, dtype=torch.bfloat16)
+        pipe.transformer.eval()
+
     multiple = VAE_SCALE_FACTOR * 2
     rendered: list[dict] = []
 
     for idx, scene in enumerate(scenes):
         src_img: PILImage.Image = scene["source_image"]
         prompt: str = scene["prompt"]
-        cand_w, cand_h = resolve_image_dimensions(resolution * resolution, src_img.size[0] / src_img.size[1])
-        cand_w = (cand_w // multiple) * multiple
-        cand_h = (cand_h // multiple) * multiple
-
-        cond = pipe.encode_conditions(
-            prompt,
-            condition_images=[src_img],
-            output_resolution=resolution,
-            fixed_width=cand_w,
-            fixed_height=cand_h,
-        )
         scene_seed = seed + idx * 17
+        r_paths = {
+            tag: renders_dir / f"scene_{idx:03d}_{tag}.jpg" for tag in ("source", "base", "flow_sft", "flow_dpo")
+        }
 
-        with pipe.transformer.disable_adapter():
-            base_img = pipe(
+        if all(p.is_file() for p in r_paths.values()):
+            base_img = PILImage.open(r_paths["base"]).convert("RGB")
+            sft_img = PILImage.open(r_paths["flow_sft"]).convert("RGB")
+            dpo_img = PILImage.open(r_paths["flow_dpo"]).convert("RGB")
+        else:
+            assert pipe is not None
+            assert isinstance(pipe.transformer, PeftModel)
+            cand_w, cand_h = resolve_image_dimensions(resolution * resolution, src_img.size[0] / src_img.size[1])
+            cand_w = (cand_w // multiple) * multiple
+            cand_h = (cand_h // multiple) * multiple
+
+            cond = pipe.encode_conditions(
+                prompt,
+                condition_images=[src_img],
+                output_resolution=resolution,
+                fixed_width=cand_w,
+                fixed_height=cand_h,
+            )
+
+            with pipe.transformer.disable_adapter():
+                base_img = pipe(
+                    prompt,
+                    image=src_img,
+                    width=cand_w,
+                    height=cand_h,
+                    output_resolution=resolution,
+                    num_inference_steps=steps,
+                    seed=scene_seed,
+                    conditioning=cond,
+                )[0]
+
+            pipe.transformer.set_adapter("default")
+            sft_img = pipe(
                 prompt,
                 image=src_img,
                 width=cand_w,
@@ -150,37 +194,28 @@ def generate_all_edits(
                 conditioning=cond,
             )[0]
 
-        pipe.transformer.set_adapter("default")
-        sft_img = pipe(
-            prompt,
-            image=src_img,
-            width=cand_w,
-            height=cand_h,
-            output_resolution=resolution,
-            num_inference_steps=steps,
-            seed=scene_seed,
-            conditioning=cond,
-        )[0]
+            pipe.transformer.set_adapter("dpo")
+            dpo_img = pipe(
+                prompt,
+                image=src_img,
+                width=cand_w,
+                height=cand_h,
+                output_resolution=resolution,
+                num_inference_steps=steps,
+                seed=scene_seed,
+                conditioning=cond,
+            )[0]
 
-        pipe.transformer.set_adapter("dpo")
-        dpo_img = pipe(
-            prompt,
-            image=src_img,
-            width=cand_w,
-            height=cand_h,
-            output_resolution=resolution,
-            num_inference_steps=steps,
-            seed=scene_seed,
-            conditioning=cond,
-        )[0]
+            for tag, im in (("source", src_img), ("base", base_img), ("flow_sft", sft_img), ("flow_dpo", dpo_img)):
+                im.convert("RGB").save(r_paths[tag], format="JPEG", quality=92)
 
         saved_paths: dict[str, str] = {}
-        # Save evenly spaced ID + OOD gallery items for visual inspection
         if idx < max_gallery_scenes or (scene["benchmark"] == "ood_editreward_bench" and idx % 4 == 0):
             prefix = f"scene_{idx:03d}_{scene['benchmark']}"
             for tag, im in (("source", src_img), ("base", base_img), ("flow_sft", sft_img), ("flow_dpo", dpo_img)):
                 out_p = gallery_dir / f"{prefix}_{tag}.jpg"
-                im.convert("RGB").save(out_p, format="JPEG", quality=92)
+                if not out_p.is_file():
+                    im.convert("RGB").save(out_p, format="JPEG", quality=92)
                 saved_paths[tag] = str(out_p)
 
         rendered.append(
@@ -196,24 +231,96 @@ def generate_all_edits(
         )
         print(f"[gen {idx + 1}/{len(scenes)}] ({scene['benchmark']}) {prompt[:72]}")
 
-    del pipe
-    gc.collect()
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
+    if pipe is not None:
+        del pipe
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
     return rendered
 
 
-def _score_pair_both_orders(
+def _extract_subscores(judgment: PairwiseJudgment) -> dict[str, float | None]:
+    """Parse optional `left_if`, `left_qa`, `right_if`, `right_qa` fields from `PairwiseJudgment.raw_text`."""
+    out: dict[str, float | None] = {"left_if": None, "left_qa": None, "right_if": None, "right_qa": None}
+    text = (judgment.raw_text or "").strip()
+    if not text:
+        return out
+    start = text.find("{")
+    end = text.rfind("}")
+    if start < 0 or end <= start:
+        return out
+    try:
+        payload = json.loads(text[start : end + 1])
+    except (json.JSONDecodeError, ValueError, TypeError):
+        return out
+    if not isinstance(payload, dict):
+        return out
+    for key in tuple(out):
+        if payload.get(key) is not None:
+            try:
+                out[key] = float(payload[key])
+            except (ValueError, TypeError):
+                out[key] = None
+    return out
+
+
+def _judge_scene_six_way(
     referee: LocalVLMReferee,
     prompt: str,
     src_img: PILImage.Image,
-    img_a: PILImage.Image,
-    img_b: PILImage.Image,
-) -> dict[str, Any]:
-    """Compare candidate A against baseline B in both `(A, B)` and `(B, A)` orders."""
-    ab = referee.judge_pairwise(prompt, src_img, img_a, img_b)
-    ba = referee.judge_pairwise(prompt, src_img, img_b, img_a)
+    pairs: list[tuple[PILImage.Image, PILImage.Image]],
+) -> list[PairwiseJudgment]:
+    """Run all 6 fixed-shape pairwise judgments for one scene in one batched VLM generate call (with fallback)."""
+    messages = [
+        {"role": "system", "content": PAIRWISE_SYSTEM_PROMPT},
+        {
+            "role": "user",
+            "content": [
+                {"type": "image"},
+                {"type": "image"},
+                {"type": "image"},
+                {"type": "text", "text": build_pairwise_user_text(prompt)},
+            ],
+        },
+    ]
+    try:
+        rendered_prompt = referee.processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        src_resized = resize_max_side(src_img, referee.max_image_side)
+        nested_imgs = [
+            [
+                src_resized,
+                resize_max_side(left_im, referee.max_image_side),
+                resize_max_side(right_im, referee.max_image_side),
+            ]
+            for left_im, right_im in pairs
+        ]
+        inputs = referee.processor(
+            text=[rendered_prompt] * len(pairs),
+            images=nested_imgs,
+            padding=True,
+            return_tensors="pt",
+        ).to(referee.model.device)
+        prompt_width = inputs["input_ids"].shape[1]
+        with torch.no_grad():
+            out_ids = referee.model.generate(
+                **inputs,
+                max_new_tokens=referee.max_new_tokens,
+                do_sample=False,
+            )
+        results: list[PairwiseJudgment] = []
+        for row_idx in range(len(pairs)):
+            gen_ids = out_ids[row_idx, prompt_width:]
+            raw = referee.processor.decode(gen_ids, skip_special_tokens=True)
+            results.append(parse_pairwise_judgment(raw))
+        if len(results) == len(pairs):
+            return results
+    except Exception as exc:
+        print(f"[batch referee fallback to sequential: {type(exc).__name__}: {exc}]")
+    return [referee.judge_pairwise(prompt, src_img, left_im, right_im) for left_im, right_im in pairs]
 
+
+def summarize_bidirectional_judgments(ab: PairwiseJudgment, ba: PairwiseJudgment) -> dict[str, Any]:
+    """Aggregate `(A, B)` and swapped `(B, A)` `PairwiseJudgment` objects into position-debiased metrics."""
     a_win_1 = ab.parsed and ab.winner == "left"
     a_win_2 = ba.parsed and ba.winner == "right"
     b_win_1 = ab.parsed and ab.winner == "right"
@@ -230,12 +337,15 @@ def _score_pair_both_orders(
         clean = [float(v) for v in vals if v is not None]
         return round(sum(clean) / len(clean), 4) if clean else None
 
+    sub_ab = _extract_subscores(ab)
+    sub_ba = _extract_subscores(ba)
+
     a_score = _avg([ab.left_score, ba.right_score])
     b_score = _avg([ab.right_score, ba.left_score])
-    a_if = _avg([ab.left_if, ba.right_if])
-    b_if = _avg([ab.right_if, ba.left_if])
-    a_qa = _avg([ab.left_qa, ba.right_qa])
-    b_qa = _avg([ab.right_qa, ba.left_qa])
+    a_if = _avg([sub_ab["left_if"], sub_ba["right_if"]])
+    b_if = _avg([sub_ab["right_if"], sub_ba["left_if"]])
+    a_qa = _avg([sub_ab["left_qa"], sub_ba["right_qa"]])
+    b_qa = _avg([sub_ab["right_qa"], sub_ba["left_qa"]])
 
     return {
         "outcome": outcome,
@@ -347,6 +457,7 @@ def main() -> None:
         resolution=args.resolution,
         steps=args.steps,
         seed=args.seed,
+        renders_dir=args.output_dir / "renders",
         gallery_dir=args.output_dir / "gallery",
         max_gallery_scenes=args.max_gallery_scenes,
     )
@@ -370,9 +481,18 @@ def main() -> None:
         idx = item["scene_idx"]
         prompt = item["prompt"]
         src_img = item["source_image"]
-        sft_vs_base = _score_pair_both_orders(referee, prompt, src_img, item["sft_image"], item["base_image"])
-        dpo_vs_base = _score_pair_both_orders(referee, prompt, src_img, item["dpo_image"], item["base_image"])
-        dpo_vs_sft = _score_pair_both_orders(referee, prompt, src_img, item["dpo_image"], item["sft_image"])
+        six_pairs = [
+            (item["sft_image"], item["base_image"]),
+            (item["base_image"], item["sft_image"]),
+            (item["dpo_image"], item["base_image"]),
+            (item["base_image"], item["dpo_image"]),
+            (item["dpo_image"], item["sft_image"]),
+            (item["sft_image"], item["dpo_image"]),
+        ]
+        j0, j1, j2, j3, j4, j5 = _judge_scene_six_way(referee, prompt, src_img, six_pairs)
+        sft_vs_base = summarize_bidirectional_judgments(j0, j1)
+        dpo_vs_base = summarize_bidirectional_judgments(j2, j3)
+        dpo_vs_sft = summarize_bidirectional_judgments(j4, j5)
 
         bname = item["benchmark"]
         for mkey, res in (
