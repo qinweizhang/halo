@@ -3,6 +3,7 @@
 import json
 import logging
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -11,6 +12,8 @@ import torch
 from huggingface_hub import snapshot_download
 from peft import PeftModel
 from PIL import Image as PILImage
+from safetensors.torch import load_file as load_safetensors_file
+from safetensors.torch import save_file as save_safetensors_file
 from transformers import AutoModelForImageTextToText, AutoProcessor, PreTrainedModel
 
 from halo.models.qwen_image.autoencoder_qwen_image import AutoencoderKLQwenImage21, load_qwen_image_vae
@@ -266,6 +269,102 @@ def load_qwen_vl_conditioner(
     return text_encoder, processor
 
 
+def _split_adapter_paths(adapter_path: str | Path | Sequence[str | Path] | None) -> list[str]:
+    """Normalize a single path, comma-separated path string, or sequence of paths into ordered adapter paths."""
+    if adapter_path is None:
+        return []
+    if isinstance(adapter_path, Path):
+        return [str(adapter_path)]
+    if isinstance(adapter_path, str):
+        return [part.strip() for part in adapter_path.split(",") if part.strip()]
+    return [str(item).strip() for item in adapter_path if str(item).strip()]
+
+
+def merge_lora_into_transformer(
+    transformer: QwenImage21Transformer2DModel,
+    adapter_path: str | Path | Sequence[str | Path],
+) -> QwenImage21Transformer2DModel:
+    """Fold one or more PEFT LoRA adapters into ``transformer`` weights in place and return the plain DiT module."""
+    current: QwenImage21Transformer2DModel = transformer
+    for path_str in _split_adapter_paths(adapter_path):
+        wrapped = PeftModel.from_pretrained(current, path_str, is_trainable=False)
+        current = wrapped.merge_and_unload()
+        if is_global_main_process():
+            logger.info(f"Merged initial Qwen-Image-2.1 LoRA adapter from {path_str} into base DiT")
+    return current
+
+
+def compose_peft_lora_adapters(
+    first_adapter_dir: str | Path,
+    second_adapter_dir: str | Path,
+    output_dir: str | Path,
+) -> Path:
+    """Exactly compose two sequential LoRA adapters (``W_0 + dW_1 + dW_2``) into one standalone rank-``(r_1 + r_2)`` PEFT directory."""
+    dir_1 = Path(first_adapter_dir)
+    dir_2 = Path(second_adapter_dir)
+    cfg_1 = json.loads((dir_1 / "adapter_config.json").read_text(encoding="utf-8"))
+    cfg_2 = json.loads((dir_2 / "adapter_config.json").read_text(encoding="utf-8"))
+
+    if cfg_1.get("use_dora") or cfg_2.get("use_dora") or cfg_1.get("use_rslora") or cfg_2.get("use_rslora"):
+        raise ValueError("compose_peft_lora_adapters supports standard additive LoRA adapters only.")
+
+    r_1 = int(cfg_1["r"])
+    r_2 = int(cfg_2["r"])
+    scale_1 = float(cfg_1["lora_alpha"]) / float(r_1)
+    scale_2 = float(cfg_2["lora_alpha"]) / float(r_2)
+
+    r_out = r_1 + r_2
+    alpha_out = float(r_out) * scale_1
+    scale_out = alpha_out / float(r_out)
+
+    weights_1 = load_safetensors_file(str(dir_1 / "adapter_model.safetensors"))
+    weights_2 = load_safetensors_file(str(dir_2 / "adapter_model.safetensors"))
+    all_keys = sorted(set(weights_1) | set(weights_2))
+
+    composed: dict[str, torch.Tensor] = {}
+    for key in all_keys:
+        t1 = weights_1.get(key)
+        t2 = weights_2.get(key)
+        if ".lora_A." in key:
+            if t1 is not None and t2 is not None:
+                composed[key] = torch.cat([t1, t2.to(dtype=t1.dtype)], dim=0).contiguous()
+            elif t1 is not None:
+                pad = torch.zeros((r_2, t1.shape[1]), dtype=t1.dtype)
+                composed[key] = torch.cat([t1, pad], dim=0).contiguous()
+            else:
+                assert t2 is not None
+                pad = torch.zeros((r_1, t2.shape[1]), dtype=t2.dtype)
+                composed[key] = torch.cat([pad, t2], dim=0).contiguous()
+        elif ".lora_B." in key:
+            b1 = (
+                (t1.float() * (scale_1 / scale_out)).to(dtype=t1.dtype)
+                if t1 is not None
+                else torch.zeros((t2.shape[0], r_1), dtype=t2.dtype)  # type: ignore[union-attr]
+            )
+            b2 = (
+                (t2.float() * (scale_2 / scale_out)).to(dtype=b1.dtype)
+                if t2 is not None
+                else torch.zeros((b1.shape[0], r_2), dtype=b1.dtype)
+            )
+            composed[key] = torch.cat([b1, b2], dim=1).contiguous()
+        else:
+            raise ValueError(f"Unsupported non-LoRA adapter tensor key {key!r} during adapter composition.")
+
+    merged_cfg = dict(cfg_1)
+    targets_1 = cfg_1.get("target_modules")
+    targets_2 = cfg_2.get("target_modules")
+    if isinstance(targets_1, list) and isinstance(targets_2, list):
+        merged_cfg["target_modules"] = sorted(set(targets_1) | set(targets_2))
+    merged_cfg["r"] = r_out
+    merged_cfg["lora_alpha"] = int(alpha_out) if alpha_out.is_integer() else alpha_out
+
+    dest = Path(output_dir)
+    dest.mkdir(parents=True, exist_ok=True)
+    save_safetensors_file(composed, str(dest / "adapter_model.safetensors"))
+    (dest / "adapter_config.json").write_text(json.dumps(merged_cfg, indent=2), encoding="utf-8")
+    return dest
+
+
 class QwenImage21Pipeline:
     """Pure-PyTorch text-to-image and image-editing inference pipeline for Qwen-Image-2.1 (and LoRA adapters)."""
 
@@ -291,12 +390,12 @@ class QwenImage21Pipeline:
         cls,
         model_name_or_path: str,
         *,
-        adapter_path: str | Path | None = None,
+        adapter_path: str | Path | Sequence[str | Path] | None = None,
         revision: str | None = None,
         dtype: torch.dtype = torch.bfloat16,
         device: str | torch.device = "cuda",
     ) -> "QwenImage21Pipeline":
-        """Load all Qwen-Image-2.1 components (and optional Halo PEFT LoRA adapter) onto ``device``."""
+        """Load all Qwen-Image-2.1 components (and optional Halo PEFT LoRA adapter(s)) onto ``device``."""
         repo_dir = resolve_qwen_image_repo(model_name_or_path, revision=revision)
         sample_sigmas: list[float] | None = None
         index_file = repo_dir / "model_index.json"
@@ -306,10 +405,13 @@ class QwenImage21Pipeline:
                 sample_sigmas = [float(val) for val in raw_index["sample_sigmas"]]
 
         transformer: QwenImage21Transformer2DModel | PeftModel = load_qwen_image_transformer(repo_dir, dtype=dtype)
-        if adapter_path is not None:
-            transformer = PeftModel.from_pretrained(transformer, str(adapter_path), is_trainable=False)
+        adapters = _split_adapter_paths(adapter_path)
+        if len(adapters) > 1:
+            transformer = merge_lora_into_transformer(transformer, adapters[:-1])
+        if adapters:
+            transformer = PeftModel.from_pretrained(transformer, adapters[-1], is_trainable=False)
             if is_global_main_process():
-                logger.info(f"Loaded Qwen-Image-2.1 LoRA adapter from {adapter_path}")
+                logger.info(f"Loaded Qwen-Image-2.1 LoRA adapter from {adapters[-1]}")
         transformer.eval()
         transformer = transformer.to(device)
 
@@ -392,6 +494,7 @@ class QwenImage21Pipeline:
         seed: int | None = None,
         use_kv_cache: bool = True,
         keep_alpha: bool = False,
+        conditioning: QwenImageConditioning | None = None,
     ) -> list[PILImage.Image]:
         """Generate or edit an image for ``prompt`` (and optional reference ``image`` / list of images)."""
         device = next(self.transformer.parameters()).device
@@ -411,12 +514,16 @@ class QwenImage21Pipeline:
         width = (width // multiple) * multiple
         height = (height // multiple) * multiple
 
-        cond = self.encode_conditions(
-            prompt,
-            condition_images=cond_list,
-            output_resolution=output_resolution,
-            fixed_width=width if cond_list and len(cond_list) == 1 else None,
-            fixed_height=height if cond_list and len(cond_list) == 1 else None,
+        cond = (
+            conditioning
+            if conditioning is not None
+            else self.encode_conditions(
+                prompt,
+                condition_images=cond_list,
+                output_resolution=output_resolution,
+                fixed_width=width if cond_list and len(cond_list) == 1 else None,
+                fixed_height=height if cond_list and len(cond_list) == 1 else None,
+            )
         )
 
         generator = torch.Generator(device=device).manual_seed(seed) if seed is not None else None

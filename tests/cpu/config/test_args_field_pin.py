@@ -94,6 +94,7 @@ _EXPECTED = {
     "FlowDPOScriptArguments": {
         "cache_latents": "True",
         "chosen_image_field": "'chosen_image'",
+        "init_adapter_path": "None",
         "prompt_field": "'prompt'",
         "rejected_image_field": "'rejected_image'",
         "resolution": "512",
@@ -101,6 +102,7 @@ _EXPECTED = {
     },
     "FlowSFTScriptArguments": {
         "cache_latents": "True",
+        "init_adapter_path": "None",
         "prompt_field": "'prompt'",
         "resolution": "512",
         "source_image_field": "'source_image'",

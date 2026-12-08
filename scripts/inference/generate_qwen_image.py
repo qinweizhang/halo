@@ -12,7 +12,11 @@ from datasets import Dataset, DatasetDict, load_dataset, load_from_disk
 from PIL import Image as PILImage
 
 from halo.data.flow_editing import decode_flow_image
-from halo.models.qwen_image.pipeline_qwen_image import QwenImage21Pipeline
+from halo.models.qwen_image.pipeline_qwen_image import (
+    VAE_SCALE_FACTOR,
+    QwenImage21Pipeline,
+    resolve_image_dimensions,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -113,6 +117,22 @@ def _run_batch(pipe: QwenImage21Pipeline, args: argparse.Namespace) -> None:
         prompt = str(row[args.prompt_field])
         src_raw = row.get(args.source_image_field) if args.source_image_field else None
         src_pil = decode_flow_image(src_raw) if src_raw is not None else None
+        multiple = VAE_SCALE_FACTOR * 2
+        if src_pil is not None:
+            cand_w, cand_h = resolve_image_dimensions(
+                args.resolution * args.resolution, src_pil.size[0] / src_pil.size[1]
+            )
+        else:
+            cand_w = cand_h = args.resolution
+        cand_w = (cand_w // multiple) * multiple
+        cand_h = (cand_h // multiple) * multiple
+        shared_cond = pipe.encode_conditions(
+            prompt,
+            condition_images=[src_pil] if src_pil is not None else None,
+            output_resolution=args.resolution,
+            fixed_width=cand_w if src_pil is not None else None,
+            fixed_height=cand_h if src_pil is not None else None,
+        )
         candidates = []
         seeds = []
         for cand_idx in range(args.num_candidates):
@@ -120,9 +140,12 @@ def _run_batch(pipe: QwenImage21Pipeline, args: argparse.Namespace) -> None:
             edited = pipe(
                 prompt,
                 image=src_pil,
+                width=cand_w,
+                height=cand_h,
                 output_resolution=args.resolution,
                 num_inference_steps=args.steps,
                 seed=cand_seed,
+                conditioning=shared_cond,
             )[0]
             candidates.append(_image_to_jpeg_bytes(edited))
             seeds.append(cand_seed)

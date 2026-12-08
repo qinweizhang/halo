@@ -40,6 +40,13 @@ class FlowSFTScriptArguments(CommonScriptArguments):
             "freeing both frozen towers during optimization."
         },
     )
+    init_adapter_path: str | None = field(
+        default=None,
+        metadata={
+            "help": "Optional PEFT LoRA checkpoint directory or Hub ID merged into the base DiT before wrapping the "
+            "new trainable adapter."
+        },
+    )
 
     def _validate_fields(self) -> None:
         super()._validate_fields()
@@ -79,6 +86,13 @@ class FlowDPOScriptArguments(CommonScriptArguments):
         metadata={
             "help": "Pre-encode frozen Qwen3-VL prompt states and 64-channel VAE latents once before loading the DiT, "
             "freeing both frozen towers during optimization."
+        },
+    )
+    init_adapter_path: str | None = field(
+        default=None,
+        metadata={
+            "help": "Optional PEFT LoRA checkpoint directory or Hub ID merged into the base DiT before wrapping the "
+            "new trainable adapter."
         },
     )
 

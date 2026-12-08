@@ -26,7 +26,7 @@ from halo.entrypoints.script import (
 from halo.model_loading.parallel.peft_setup import configure_adapter_training
 from halo.models.qwen_image.configuration_qwen_image import FlowMatchSchedulerConfig
 from halo.models.qwen_image.modeling_qwen_image import load_qwen_image_transformer
-from halo.models.qwen_image.pipeline_qwen_image import resolve_qwen_image_repo
+from halo.models.qwen_image.pipeline_qwen_image import merge_lora_into_transformer, resolve_qwen_image_repo
 from halo.runtime.collectives import barrier
 from halo.runtime.ranks import is_global_main_process
 from halo.trainers.flow_matching import FlowDPOTrainer
@@ -118,6 +118,8 @@ def main() -> None:
         )
 
     model = load_qwen_image_transformer(transformer_source, dtype=run_dtype)
+    if args.init_adapter_path:
+        model = merge_lora_into_transformer(model, args.init_adapter_path)
     if model_config.use_peft:
         model_config.lora_task_type = None
     peft_config = configure_adapter_training(args, model, model_config, expected_task_type=None)
@@ -160,6 +162,7 @@ def main() -> None:
             f"Resolution: {args.resolution}x{args.resolution}",
             f"Flow-DPO beta: {flow_config.beta} (sft_loss_weight={flow_config.sft_loss_weight})",
             f"Latent cache: {'pre-encoded' if args.cache_latents else 'live'}",
+            *((f"Reference / warm-start SFT LoRA: {args.init_adapter_path}",) if args.init_adapter_path else ()),
         ),
     )
 

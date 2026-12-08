@@ -738,6 +738,7 @@ These extend `CommonScriptArguments` with minimal additions:
 | `rejected_image_field` | `str` | `"rejected_image"` | Dispreferred edited image column (`FlowDPOScriptArguments`). |
 | `resolution` | `int` | `512` | Square pixel side (snapped to a multiple of 32) for VAE and condition encoding. |
 | `cache_latents` | `bool` | `True` | Pre-encode frozen `Qwen3-VL` hidden states and 64-channel RGBA VAE latents before loading the DiT, releasing both frozen towers from GPU memory. |
+| `init_adapter_path` | `str \| None` | `None` | Optional PEFT LoRA checkpoint directory or Hub ID merged into the base DiT before wrapping a new trainable adapter (for example, initializing Stage-2 Flow-DPO from a Stage-1 Flow-SFT LoRA so `disable_adapter()` evaluates the SFT reference policy). |
 | `weighting_scheme` | `Literal["logit_normal", "uniform"]` | `"logit_normal"` | Continuous flow timestep distribution before dynamic resolution shifting (`FlowMatchingSFTConfig`). |
 | `logit_mean` | `float` | `0.0` | Mean of the normal draw passed through sigmoid under `logit_normal`. |
 | `logit_std` | `float` | `1.0` | Standard deviation of the normal draw passed through sigmoid under `logit_normal`. |

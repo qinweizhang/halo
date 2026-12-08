@@ -22,7 +22,11 @@ from halo.models.qwen_image.modeling_qwen_image import (
     QwenImage21KVCache,
     QwenImage21Transformer2DModel,
 )
-from halo.models.qwen_image.pipeline_qwen_image import append_target_image_slots
+from halo.models.qwen_image.pipeline_qwen_image import (
+    append_target_image_slots,
+    compose_peft_lora_adapters,
+    merge_lora_into_transformer,
+)
 from halo.models.qwen_image.scheduler_qwen_image import FlowMatchEulerDiscreteScheduler, sample_flow_sigmas
 from halo.trainers.flow_matching import FlowDPOTrainer, FlowMatchingSFTTrainer
 
@@ -249,6 +253,121 @@ def test_flow_sft_and_flow_dpo_lora_losses_backpropagate(tmp_path):
     dpo_loss.backward()
     dpo_grads = [p.grad for n, p in dpo_trainer.model.named_parameters() if "lora_" in n and p.requires_grad]
     assert dpo_grads and any(g is not None and g.abs().sum() > 0 for g in dpo_grads)
+
+
+def test_two_stage_sft_to_dpo_lora_composition_is_exact(tmp_path):
+    torch.manual_seed(11)
+    cfg = _tiny_dit_config()
+    raw_base = QwenImage21Transformer2DModel(cfg)
+    base_state = {k: v.clone() for k, v in raw_base.state_dict().items()}
+
+    lora_1 = LoraConfig(r=4, lora_alpha=8, target_modules=["to_q", "to_v", "proj"], task_type=None)
+    sft_peft = get_peft_model(raw_base, lora_1)
+    for name, param in sft_peft.named_parameters():
+        if "lora_B" in name:
+            torch.nn.init.normal_(param, std=0.08)
+    sft_dir = tmp_path / "stage1_sft"
+    sft_peft.save_pretrained(str(sft_dir))
+
+    # Stage 2: merge Stage-1 SFT into fresh base DiT, wrap Stage-2 DPO LoRA, verify step-0 reference margin is 0
+    stage2_dit = QwenImage21Transformer2DModel(cfg)
+    stage2_dit.load_state_dict(base_state)
+    stage2_dit = merge_lora_into_transformer(stage2_dit, sft_dir)
+
+    lora_2 = LoraConfig(r=4, lora_alpha=8, target_modules=["to_q", "to_v", "proj"], task_type=None)
+    dpo_ds = PreencodedFlowDataset([_tiny_encoded_row(seed=30 + i, with_rejected=True) for i in range(2)])
+    dpo_args = FlowDPOConfig(
+        output_dir=str(tmp_path / "stage2_dpo_out"),
+        use_cpu=True,
+        bf16=False,
+        fp16=False,
+        beta=100.0,
+        sft_loss_weight=0.0,
+        gradient_checkpointing=False,
+        per_device_train_batch_size=2,
+        report_to="none",
+    )
+    dpo_trainer = FlowDPOTrainer(
+        model=stage2_dit,
+        args=dpo_args,
+        train_dataset=dpo_ds,
+        peft_config=lora_2,
+        parallelism_config=ParallelismConfig(),
+    )
+    dpo_batch = FlowEditingDataCollator(is_preference=True)([dpo_ds[0], dpo_ds[1]])
+    with torch.no_grad():
+        _, init_metrics = dpo_trainer.get_batch_loss_metrics(dpo_trainer.model, dpo_batch, train_eval="eval")
+    assert abs(float(init_metrics["rewards/margins"])) < 1e-5
+
+    # Perturb Stage-2 lora_B to simulate trained DPO weights, save Stage-2 adapter, and compose into one standalone LoRA
+    for name, param in dpo_trainer.model.named_parameters():
+        if "lora_B" in name:
+            torch.nn.init.normal_(param, std=0.06)
+    dpo_dir = tmp_path / "stage2_dpo"
+    dpo_trainer.save_model(str(dpo_dir))
+
+    composed_dir = compose_peft_lora_adapters(sft_dir, dpo_dir, tmp_path / "composed_lora")
+    fresh_dit = QwenImage21Transformer2DModel(cfg)
+    fresh_dit.load_state_dict(base_state)
+    composed_peft = PeftModel.from_pretrained(fresh_dit, str(composed_dir), is_trainable=False).eval()
+    dpo_trainer.model.eval()
+
+    with torch.no_grad():
+        ref_out = dpo_trainer.model(
+            hidden_states=torch.cat([dpo_batch["condition_latents"], dpo_batch["target_latents"]], dim=1),
+            encoder_hidden_states=dpo_batch["prompt_embeds"],
+            timestep=torch.tensor([0.5, 0.5]),
+            img_shapes=dpo_batch["img_shapes"],
+            img_mask=dpo_batch["img_mask"],
+        ).sample
+        comp_out = composed_peft(
+            hidden_states=torch.cat([dpo_batch["condition_latents"], dpo_batch["target_latents"]], dim=1),
+            encoder_hidden_states=dpo_batch["prompt_embeds"],
+            timestep=torch.tensor([0.5, 0.5]),
+            img_shapes=dpo_batch["img_shapes"],
+            img_mask=dpo_batch["img_mask"],
+        ).sample
+    assert torch.allclose(ref_out, comp_out, atol=1e-5, rtol=1e-5)
+
+    # Also verify single-DiT multi-adapter switching (Base / SFT / SFT+DPO) used by eval_qwen_image_editing.py
+    eval_dit = QwenImage21Transformer2DModel(cfg)
+    eval_dit.load_state_dict(base_state)
+    eval_base_ref = QwenImage21Transformer2DModel(cfg)
+    eval_base_ref.load_state_dict(base_state)
+    eval_base_ref.eval()
+
+    multi_peft = PeftModel.from_pretrained(eval_dit, str(sft_dir), is_trainable=False)
+    multi_peft.load_adapter(str(composed_dir), adapter_name="dpo", is_trainable=False)
+    multi_peft.eval()
+
+    hidden_in = torch.cat([dpo_batch["condition_latents"], dpo_batch["target_latents"]], dim=1)
+    t_in = torch.tensor([0.5, 0.5])
+    with torch.no_grad():
+        expected_base = eval_base_ref(
+            hidden_states=hidden_in,
+            encoder_hidden_states=dpo_batch["prompt_embeds"],
+            timestep=t_in,
+            img_shapes=dpo_batch["img_shapes"],
+            img_mask=dpo_batch["img_mask"],
+        ).sample
+        with multi_peft.disable_adapter():
+            got_base = multi_peft(
+                hidden_states=hidden_in,
+                encoder_hidden_states=dpo_batch["prompt_embeds"],
+                timestep=t_in,
+                img_shapes=dpo_batch["img_shapes"],
+                img_mask=dpo_batch["img_mask"],
+            ).sample
+        multi_peft.set_adapter("dpo")
+        got_dpo = multi_peft(
+            hidden_states=hidden_in,
+            encoder_hidden_states=dpo_batch["prompt_embeds"],
+            timestep=t_in,
+            img_shapes=dpo_batch["img_shapes"],
+            img_mask=dpo_batch["img_mask"],
+        ).sample
+    assert torch.allclose(expected_base, got_base, atol=1e-5, rtol=1e-5)
+    assert torch.allclose(ref_out, got_dpo, atol=1e-5, rtol=1e-5)
 
 
 if __name__ == "__main__":
