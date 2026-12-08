@@ -24,31 +24,40 @@ The evaluation implementation is `scripts/image_referee/eval_editreward_bench.py
 
 The Funda evaluation used 12 real room photos and 3 candidate-style comparisons
 per room. Two styles had explicit requested-style labels (24 scene tasks, 48
-judgments); one open quality comparison had no objective winner. On the two
-labelled comparisons, base accuracy was 58.3% with 16.7% both-order accuracy;
-SFT v6 reached 66.7% and 45.8%. Across all 36 comparisons, order consistency
-was 13.9% for base and 61.1% for SFT v6. The open task contributes to
-consistency, not to the labelled accuracy.
+judgments); one open quality comparison had no objective winner. The four-way
+comparison measured:
+
+| Model | Accuracy on 24 labelled tasks | Both orders correct | Order consistency on all 36 |
+|---|---:|---:|---:|
+| Base | 58.3% | 16.7% | 13.9% |
+| Jasper SFT v6 | 66.7% | 45.8% | 61.1% |
+| qzhang Blender SFT | 54.2% | 12.5% | 16.7% |
+| qzhang Blender SMPO | 52.1% | 20.8% | 36.1% |
+
+The open task contributes to consistency, not to labelled accuracy. The two
+Blender adapters scored below base on the labelled style task, which is evidence
+that the Blender-only behavior did not transfer to this broader real-photo task.
 
 Committed outputs: `experiments/evals/eval_funda_{base,v6}.json` and
 `presentations/funda-orig-vs-ai.html`.
 
-There is a separate original-versus-AI-staged audit for 36 room/style pairs.
-It has no independently adjudicated preservation labels, so its order
-consistency (8.3% base; 52.8% SFT v6) is not accuracy. Its base output parser
-also accepted only 2 of 36 responses, compared with 35 of 36 for v6. See
-`experiments/evals/eval_funda_orig_vs_ai_{base,v6}.json` and
-`presentations/funda-direct-audit.html`.
+There are also original-versus-AI-staged audits for 36 room/style pairs. They
+have no independently adjudicated preservation labels, so their consistency
+scores are not accuracy. The separate structured architecture audit parsed
+2/36 base responses, 35/36 Jasper v6 responses, 26/36 Blender SFT responses,
+and 3/36 Blender SMPO responses. Its PASS/FAIL rates are not comparable until
+the output-format problem is corrected. See the `eval_funda_audit_*.json`
+files and `presentations/funda-direct-audit.html`.
 
 ## Scope and next experiment
 
-These are Jasper's EditReward/MagicBrush-trained adapters. They show that a
-broader referee can rank candidates on an external preference benchmark and a
-small real-room set. They do not show that the Blender SFT or SMPO adapters
-transfer to real images. The next controlled comparison should evaluate the base
-and both qzhang Blender adapters on the same frozen external sample, then use
-independent human ratings to check whether the selected edits are actually
-better. No image editor was fine-tuned in these evaluations.
+Jasper's EditReward/MagicBrush adapters improve over base on the external
+preference benchmark and the small Funda set. The qzhang Blender adapters trail
+base on the labelled Funda style task and remain untested on EditReward-Bench.
+The next experiment should evaluate base, Blender SFT, and Blender SMPO on the
+same frozen EditReward-Bench sample. A broader training mix should then be
+tested before using the referee to select real edits. No image editor was
+fine-tuned in these evaluations.
 
 Regenerate the HTML from the committed JSON files with:
 

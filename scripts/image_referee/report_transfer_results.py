@@ -42,10 +42,18 @@ def main() -> None:
     funda = {
         "Base": load("eval_funda_base.json"),
         "Jasper SFT v6": load("eval_funda_v6.json"),
+        "qzhang Blender SFT": load("eval_funda_blender_sft.json"),
+        "qzhang Blender SMPO": load("eval_funda_blender_smpo.json"),
     }
     direct = {
         "Base": load("eval_funda_orig_vs_ai_base.json"),
         "Jasper SFT v6": load("eval_funda_orig_vs_ai_v6.json"),
+    }
+    audit = {
+        "Base": load("eval_funda_audit_base.json"),
+        "Jasper SFT v6": load("eval_funda_audit_v6.json"),
+        "qzhang Blender SFT": load("eval_funda_audit_blender_sft.json"),
+        "qzhang Blender SMPO": load("eval_funda_audit_blender_smpo.json"),
     }
 
     er_columns = [
@@ -73,6 +81,15 @@ def main() -> None:
         f"<td>{data.get('inconsistent', 0)}/36</td>"
         "</tr>"
         for name, data in direct.items()
+    )
+    audit_rows = "".join(
+        "<tr>"
+        f"<th scope='row'>{html.escape(name)}</th>"
+        f"<td>{pct(data.get('parse_rate'))}</td>"
+        f"<td>{data.get('pass_count', 0)}</td>"
+        f"<td>{data.get('fail_count', 0)}</td>"
+        "</tr>"
+        for name, data in audit.items()
     )
 
     key_map = {r["key"]: r for r in er["Jasper SFT v6"]["records"]}
@@ -115,9 +132,9 @@ a{color:#116b55}small,.muted{color:var(--muted)}.caveat{border-left:4px solid #d
 footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
 </style></head><body><main>
 <header class="hero"><div class="eyebrow">Image referee · transfer studies</div><h1>Can the referee pick better edits beyond Blender?</h1>
-<p>Two evaluations already in Jasper’s branch test preference ranking on public edited-image pairs, then on real room photos with virtual staging. This report gathers the results and keeps their scope separate from the qzhang Blender-trained adapters.</p>
+<p>External preference and real-room evaluations show both what generalizes and where the Blender-trained referee falls short. The results compare Jasper’s broader EditReward/MagicBrush adapters with qzhang’s Blender SFT and SMPO adapters.</p>
 <div class="stamp">Repository results reviewed 8 December 2026</div></header>
-<div class="callout"><b>Model provenance:</b> the adapted results below are Jasper’s EditReward/MagicBrush SFT v4 and v6 adapters. They are not the qzhang Blender SFT or SMPO adapters. The evaluations show what a broader referee can do; they do not establish Blender-to-real transfer.</div>
+<div class="callout"><b>Model provenance:</b> EditReward-Bench results are Jasper’s SFT v4/v6. Funda style ranking includes qzhang’s Blender SFT and SMPO adapters. They were evaluated on the same real-room tasks, with weak transfer performance.</div>
 <section><div class="section-head"><span class="number">03</span><h2>OOD preference ranking</h2></div>
 <p>On 80 task-stratified scenes from <a href="https://huggingface.co/datasets/EditScore/EditReward-Bench">EditScore/EditReward-Bench</a>, each instruction and two candidate edits were presented in both orders (160 judgments per model). The dataset supplies a human-preferred candidate, so accuracy measures whether the referee selects it. “Both orders correct” requires both presentations for the same scene to be correct.</p>
 <div class="facts"><div class="fact"><b>80 scenes</b><span>one frozen sample</span></div><div class="fact"><b>160</b><span>candidate comparisons per model</span></div><div class="fact"><b>+19.4 pts</b><span>v6 accuracy over base</span></div><div class="fact"><b>2.8×</b><span>v6 both-order success vs base</span></div></div>
@@ -133,15 +150,19 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 <div class="card table-wrap"><table><thead><tr><th>Model</th><th>Accuracy on 24 style tasks</th><th>Both orders correct</th><th>Order consistency, all 36</th><th>Left-choice rate</th></tr></thead><tbody>"""
         + funda_rows
         + """</tbody></table></div>
-<p>The adapter improves both objective style selection and order consistency. The open comparison contributes only to consistency, not accuracy. Counts are modest (12 rooms), so treat these as a real-photo pilot rather than a broad generalization claim.</p>
-<p><a href="funda-orig-vs-ai.html">Open the room-photo candidate gallery and evidence</a>.</p>
+<p>Jasper v6 leads the two objective style comparisons. The Blender SFT and SMPO adapters score below the unmodified base on accuracy (54.2% and 52.1% versus 58.3%). Their both-order success is 12.5% and 20.8%, respectively. The open comparison contributes only to consistency, not to accuracy. The 12-room sample is small, but it shows no useful transfer from Blender-only training to this broader real-photo task.</p>
+<p><a href="funda-4way-comparison.html">Open the four-model room-photo gallery and evidence</a>.</p>
 <div class="card"><h3>Separate original-versus-staged audit</h3><p>This audit compares each original room with three AI-staged versions. It has no independent ground-truth label for whether each staged image truly preserved the architecture, so only order consistency and the model’s consistent choice are reported.</p>
 <div class="table-wrap"><table><thead><tr><th>Model</th><th>Order consistency</th><th>Consistently chose original</th><th>Consistently chose staged</th><th>Order-inconsistent</th></tr></thead><tbody>"""
         + direct_rows
-        + """</tbody></table></div><p class="muted">The v6 result is more position-consistent, but consistency alone is not correctness. The separate direct-audit parser had only 5.6% parse success for base and 97.2% for v6; inspect its raw outputs before comparing verdict rates. <a href="funda-direct-audit.html">Open the direct audit report</a>.</p></div></section>
+        + """</tbody></table></div><p class="muted">This comparison has no independent ground-truth preservation labels, so order consistency is not accuracy.</p>
+<h4>Architecture-audit output diagnostics</h4><p>The direct audit asks each model to label the staged image PASS or FAIL. Without independent labels, PASS/FAIL counts are not accuracy; parse rates show whether the structured response could be read.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Parse rate</th><th>PASS</th><th>FAIL</th></tr></thead><tbody>"""
+        + audit_rows
+        + """</tbody></table></div><p class="muted">Parse rates were 5.6% for base, 97.2% for Jasper v6, 72.2% for Blender SFT, and 8.3% for Blender SMPO. Do not compare their verdict rates until this output-format problem is corrected. <a href="funda-direct-audit.html">Open the direct audit report</a>.</p></div></section>
 <section><div class="section-head"><span class="number">Next</span><h2>What this means for our Blender adapters</h2></div>
-<div class="caveat"><b>Still untested:</b> qzhang’s public Blender SFT and SMPO adapters have not been evaluated on EditReward-Bench or the Funda photos. The next controlled check should run base, Blender SFT, and Blender SMPO on the same frozen external sample, then judge the chosen edits independently. The current Funda outputs come from Jasper’s broader EditReward/MagicBrush-trained adapter.</div>
-<p>For a reproducible snapshot of the underlying results, see <a href="../experiments/evals/eval_erbench_base.json">EditReward base</a>, <a href="../experiments/evals/eval_erbench_v4.json">v4</a>, <a href="../experiments/evals/eval_erbench_v6.json">v6</a>, and the <a href="../experiments/evals/eval_funda_v6.json">Funda comparison results</a>.</p></section>
+<div class="caveat"><b>Remaining:</b> qzhang’s Blender SFT and SMPO adapters have not been evaluated on EditReward-Bench. On Funda, both trail the base model on objective style selection. The next step is training on broader real editing preferences and controlled non-Blender defects, then repeating frozen external evaluations. These runs train the referee; no image editor was fine-tuned.</div>
+<p>For a reproducible snapshot, see <a href="../experiments/evals/eval_erbench_base.json">EditReward base</a>, <a href="../experiments/evals/eval_erbench_v4.json">v4</a>, <a href="../experiments/evals/eval_erbench_v6.json">v6</a>, and the <a href="../experiments/evals/eval_funda_blender_sft.json">Funda Blender SFT</a> and <a href="../experiments/evals/eval_funda_blender_smpo.json">SMPO results</a>.</p></section>
 <footer>Generated from committed evaluation JSON by <code>scripts/image_referee/report_transfer_results.py</code>. Candidate image pixels are not embedded for the EditReward sample; the linked Funda gallery contains the room examples.</footer>
 </main></body></html>""",
         encoding="utf-8",
