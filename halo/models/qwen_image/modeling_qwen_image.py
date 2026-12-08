@@ -441,6 +441,7 @@ class QwenImage21Transformer2DModel(PreTrainedModel):
 
     config_class = QwenImage21Config
     main_input_name = "hidden_states"
+    supports_gradient_checkpointing = True
     _supports_gradient_checkpointing = True
     _no_split_modules = ["QwenImage21TransformerBlock"]
 
@@ -478,6 +479,10 @@ class QwenImage21Transformer2DModel(PreTrainedModel):
     def layers(self) -> nn.ModuleList:
         """Expose ``transformer_blocks`` to Halo FSDP2 per-layer sharding without registering duplicate parameters."""
         return self.transformer_blocks
+
+    def get_input_embeddings(self) -> nn.Module:
+        """Return ``img_in`` so ``enable_input_require_grads`` marks patch embeddings trainable-input for checkpointing."""
+        return self.img_in
 
     def _init_weights(self, module: nn.Module) -> None:
         if isinstance(module, nn.Linear):

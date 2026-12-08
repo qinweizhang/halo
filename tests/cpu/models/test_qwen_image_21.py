@@ -182,8 +182,9 @@ def test_flow_sft_and_flow_dpo_lora_losses_backpropagate(tmp_path):
         task_type=None,
     )
 
-    # 1. Flow-Matching SFT loss + gradient flow into LoRA weights + adapter save/reload forward
+    # 1. Flow-Matching SFT loss + gradient checkpointing + eval + adapter save/reload forward
     sft_ds = PreencodedFlowDataset([_tiny_encoded_row(seed=i) for i in range(4)])
+    sft_eval_ds = PreencodedFlowDataset([_tiny_encoded_row(seed=20 + i) for i in range(2)])
     sft_args = FlowMatchingSFTConfig(
         output_dir=str(tmp_path / "sft"),
         use_cpu=True,
@@ -191,24 +192,29 @@ def test_flow_sft_and_flow_dpo_lora_losses_backpropagate(tmp_path):
         fp16=False,
         gradient_checkpointing=True,
         per_device_train_batch_size=2,
+        per_device_eval_batch_size=2,
         report_to="none",
     )
     sft_trainer = FlowMatchingSFTTrainer(
         model=base_model,
         args=sft_args,
         train_dataset=sft_ds,
+        eval_dataset=sft_eval_ds,
         peft_config=lora_cfg,
         parallelism_config=ParallelismConfig(),
     )
     assert type(sft_trainer.model) is PeftModel
+    sft_trainer.model.gradient_checkpointing_enable()
     sft_batch = FlowEditingDataCollator(is_preference=False)([sft_ds[0], sft_ds[1]])
     sft_loss = sft_trainer.compute_loss(sft_trainer.model, sft_batch)
     sft_loss.backward()
     lora_grads = [p.grad for n, p in sft_trainer.model.named_parameters() if "lora_" in n and p.requires_grad]
     assert lora_grads and any(g is not None and g.abs().sum() > 0 for g in lora_grads)
+    sft_eval_metrics = sft_trainer.evaluate()
+    assert "eval_flow/mse" in sft_eval_metrics
 
     adapter_dir = tmp_path / "saved_adapter"
-    sft_trainer.model.save_pretrained(str(adapter_dir))
+    sft_trainer.save_model(str(adapter_dir))
     reloaded_peft = PeftModel.from_pretrained(QwenImage21Transformer2DModel(_tiny_dit_config()), str(adapter_dir))
     assert type(reloaded_peft) is PeftModel
     with torch.no_grad():
