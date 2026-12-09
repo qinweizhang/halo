@@ -48,8 +48,9 @@ rm -rf /workspace/halo /workspace/scripts /workspace/examples
 tar -xzf "${ARCHIVE_PATH}" -C /workspace
 cd /workspace
 export PYTHONPATH="/workspace:${PYTHONPATH:-}"
-mkdir -p /outputs/tmp "${DATA_ROOT}" "${EVAL_OUT_DIR}"
-export TMPDIR="/outputs/tmp"
+mkdir -p "${DATA_ROOT}" "${EVAL_OUT_DIR}" /tmp/hf_datasets
+export TMPDIR="/tmp"
+export HF_DATASETS_CACHE="/tmp/hf_datasets"
 
 python -c "
 import halo.models.qwen_image.registration
@@ -57,7 +58,7 @@ from halo.models.qwen_image.pipeline_qwen_image import QwenImage21Pipeline
 from halo.trainers.flow_matching import FlowDPOTrainer
 print('Overlay verified: batched multi-seed QwenImage21Pipeline + FlowDPOTrainer ready.')
 "
-pytest tests/cpu/models/test_qwen_image_21.py -q
+pytest --basetemp=/tmp/pytest_qwen tests/cpu/models/test_qwen_image_21.py -q
 
 SOURCE_ER_DIR="/outputs/datasets/editreward_v5"
 if [ ! -d "${SOURCE_ER_DIR}" ]; then
