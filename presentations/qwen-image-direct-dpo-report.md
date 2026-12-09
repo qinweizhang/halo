@@ -33,7 +33,7 @@
 
 ---
 
-## 2. Full-Resolution Native `512px` 5-Up Progression Gallery (`21` Scenes, `2644 px` Wide)
+## 2. Full-Resolution Native `512px` 5-Up Progression Gallery (`22` Scenes, `2644 px` Wide)
 
 Every strip compares all 5 checkpoints at matched RNG seeds (`42 + scene_idx * 17`):
 **`1. Control Source` → `2. Base Qwen-Image-2.1` → `3. Off-Policy Flow-SFT` → `4. Two-Stage SFT+DPO` → `5. Direct On-Policy Flow-DPO v2`**.
