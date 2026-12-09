@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qwen-Image-2.1 Two-Stage Flow-SFT + On-Policy Flow-DPO Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b0e14;
+      --foreground: #e6edf3;
+      --card: #121722;
+      --card-border: #222b3a;
+      --content: #171e2c;
+      --border: #263042;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --chart-1: #60a5fa;
+      --chart-2: #f59e0b;
+      --chart-3: #a78bfa;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #eab308;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --foreground: #0f172a;
+        --card: #ffffff;
+        --card-border: #e2e8f0;
+        --content: #f1f5f9;
+        --border: #cbd5e1;
+        --muted-foreground: #475569;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --chart-1: #2563eb;
+        --chart-2: #d97706;
+        --chart-3: #7c3aed;
+        --success: #16a34a;
+        --error: #dc2626;
+        --warning: #ca8a04;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-6 m-0">
+  <div class="max-w-7xl mx-auto space-y-6 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+            <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">Qwen/Qwen-Image-2.1 (7B DiT)</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--content)]">1x NVIDIA H200 (141 GB)</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--content)]">Referee: ministral3-8b-image-referee-v6-lora</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--content)]">Track: ft-hf (work-qwen-image)</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Two-Stage Post-Training &amp; 100-Scene Blind ID + OOD Benchmark</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Stage 1: 300-step off-policy Flow-SFT on 800 unique high-margin <span class="font-mono">editreward_v5</span> scenes. Stage 2: 540 on-policy rollouts &rarr; 150 bidirectional referee pairs &rarr; 150-step Flow-DPO (&pi;<sub>ref</sub> = &pi;<sub>SFT</sub>, zero extra VRAM) composed into one standalone rank-32 PEFT LoRA.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">Stage-1 Off-Policy Flow-SFT</div>
+          <div class="text-base sm:text-lg font-semibold font-mono tabular-nums">300 steps &bull; 0.0940 MSE</div>
+          <div class="text-xs text-[var(--muted-foreground)]">800 scenes (6m 08s). Off-policy external targets caused <span class="text-[var(--error)] font-mono">12W-46T-42L (-0.71)</span> vs Base.</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">Stage-2 On-Policy Pair Mining</div>
+          <div class="text-base sm:text-lg font-semibold font-mono tabular-nums">150 / 180 pairs (83.3%)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">540 Stage-1 rollouts (3 seeds/scene) filtered bidirectionally (A,B) &amp; (B,A) at margin &ge; 1.0.</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">On-Policy Flow-DPO vs Flow-SFT</div>
+          <div class="text-base sm:text-lg font-semibold font-mono tabular-nums text-[var(--success)]">68.4% Overall &bull; 81.0% OOD</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Decisive win rate (<span class="font-mono">26W-62T-12L</span> overall, <span class="font-mono">+0.56</span> score; <span class="font-mono">17W-39T-4L</span>, <span class="font-mono">+0.88</span> on OOD).</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">DPO Recovery vs Base (600 Verdicts)</div>
+          <div class="text-base sm:text-lg font-semibold font-mono tabular-nums">75% SFT Drop Recovered</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Delta <span class="font-mono">-0.71 &rarr; -0.18</span> overall (<span class="font-mono">-0.04</span> on ID, QA <span class="font-mono">3.22 &gt; 3.18</span>). Pure Base&rarr;DPO is next.</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scientific Diagnostic Banner -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold">Core Experimental Finding: Why On-Policy Flow-DPO Worked While Off-Policy Flow-SFT Regressed</h2>
+        <span class="text-xs font-mono text-[var(--muted-foreground)]">100 unseen scenes &times; 3 models &times; 2 orderings = 600 blind referee calls</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[var(--muted-foreground)]">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">1. Off-Policy SFT Manifold Drift</div>
+          <p><span class="font-mono">EditReward-Data</span> targets come from external editors (GPT-Image-1, Flux-Kontext, OmniGen) resized to 512&times;512. Fitting 300 steps at <span class="font-mono">lr=1e-4</span> lowered held-out velocity MSE (<span class="font-mono">0.0976 &rarr; 0.0940</span>) but blurred native typography and fine textures (<span class="font-mono">-0.71</span> vs Base).</p>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">2. On-Policy DPO + FT Referee Signal</div>
+          <p>Optimizing 150 steps of Flow-DPO on <span class="font-mono">Qwen-Image-2.1</span>'s own rollouts beat Stage-1 SFT decisively (<span class="font-mono">17W vs 4L</span> on external <span class="font-mono">EditReward-Bench</span>, <span class="font-mono">+0.39</span> IF, <span class="font-mono">+0.49</span> QA) and flipped OOD <span class="font-mono">background_change</span> from <span class="font-mono">2W/5L</span> to <span class="font-mono">3W/1L</span> vs Base.</p>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">3. Honest Caveats &amp; Clear Next Step</div>
+          <p>Sub-pixel UI micro-text (Scene 035) stayed degraded because DPO started from SFT with <span class="font-mono">sft_loss_weight=0.1</span>, and on <span class="font-mono">extract</span> (<span class="font-mono">4W/0L</span>) the VLM referee favored crisp subject QA over strict cutout isolation. Skipping off-policy SFT to run on-policy Flow-DPO directly from Base removes the bottleneck.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Chart Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Chart 1: Stage-1 Flow-SFT -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold">Stage 1: Flow-SFT Velocity MSE (300 Steps)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">800 unique train scenes (batch=4, lr=1e-4) &amp; 40 disjoint held-out eval scenes</p>
+          </div>
+          <span id="sftReadout" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">Eval min: 0.09398 @ step 200</span>
+        </div>
+        <div id="chartSft" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Chart 2: Stage-2 Flow-DPO -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold">Stage 2: On-Policy Flow-DPO Implicit Reward Margin (150 Steps)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">&beta;=500, lr=3e-5, &pi;<sub>ref</sub>=&pi;<sub>SFT</sub> (step-1 margin = 0.0000 &rarr; 90% batch acc @ step 150)</p>
+          </div>
+          <span id="dpoReadout" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">Eval peak: +0.0218 @ step 125</span>
+        </div>
+        <div id="chartDpo" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Chart 3: Position-Debiased Head-to-Head Win/Tie/Loss -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold">Blind Bidirectional Win / Tie / Loss Breakdown</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Strict swap-invariant wins: model must win (A,B) and win/tie (B,A)</p>
+          </div>
+          <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap" id="splitTabs">
+            <button data-split="overall" class="split-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">All (100)</button>
+            <button data-split="id_editreward_eval" class="split-btn px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">ID Eval (40)</button>
+            <button data-split="ood_editreward_bench" class="split-btn px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">OOD Bench (60)</button>
+          </div>
+        </div>
+        <div id="chartWinRate" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Chart 4: Subscore Deltas & Task Family Breakdown -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-semibold">Referee Subscores (IF / QA) &amp; Task-Family Wins</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Instruction Following (0-5), Visual Quality (0-5), and per-category W/L</p>
+          </div>
+          <div class="flex items-center gap-1 overflow-x-auto whitespace-nowrap">
+            <button id="btnViewScores" class="px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Mean Scores</button>
+            <button id="btnViewTasks" class="px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">By Task Family</button>
+          </div>
+        </div>
+        <div id="chartSubscores" class="w-full overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Before/After Wipe Comparator -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-semibold">Interactive Pixel-Aligned Before / After Wipe Comparator</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Select any benchmark scene below or switch the Left vs Right checkpoint pair to inspect local edits</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            Pair:
+            <select id="pairSelect" class="rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] px-2 py-1 text-xs">
+              <option value="flow_sft:flow_dpo" selected>Stage-1 Flow-SFT (Left) vs Stage-2 Flow-SFT+DPO (Right)</option>
+              <option value="base:flow_dpo">Base Qwen-Image-2.1 (Left) vs Stage-2 Flow-SFT+DPO (Right)</option>
+              <option value="source:flow_dpo">Control Source (Left) vs Stage-2 Flow-SFT+DPO (Right)</option>
+              <option value="base:flow_sft">Base Qwen-Image-2.1 (Left) vs Stage-1 Flow-SFT (Right)</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+            Wipe
+            <input id="wipeRange" type="range" min="0" max="100" value="50" class="accent-[var(--primary)] w-28 sm:w-36" />
+            <span id="wipePct" class="font-mono tabular-nums text-[var(--foreground)] w-9">50%</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Scene Selector Pills -->
+      <div id="sceneSelector" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+      <!-- Wipe Stage + Active Scene Details -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <div class="lg:col-span-6 flex justify-center">
+          <div id="wipeStage" class="relative select-none overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-ew-resize" style="width: min(100%, 480px); aspect-ratio: 1 / 1;">
+            <img id="wipeRightImg" alt="Right comparison" class="block w-full h-full object-contain pointer-events-none" />
+            <div id="wipeLeftClip" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+              <img id="wipeLeftImg" alt="Left comparison" class="block w-full h-full object-contain" />
+            </div>
+            <div id="wipeDivider" class="absolute top-0 bottom-0 w-0.5 bg-[var(--primary)] pointer-events-none" style="left: 50%;"></div>
+            <span id="wipeLeftLabel" class="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-mono bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] opacity-90">Stage-1 SFT</span>
+            <span id="wipeRightLabel" class="absolute top-2 right-2 px-2 py-0.5 rounded text-xs font-mono bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] opacity-90">Stage-2 DPO</span>
+          </div>
+        </div>
+
+        <div id="activeSceneMeta" class="lg:col-span-6 space-y-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- All-Scenes 4-Up Gallery (All on One Page) -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-semibold">Side-by-Side 4-Up Benchmark Gallery (Control &bull; Base &bull; Flow-SFT &bull; Flow-SFT+DPO)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Matched-seed 20-step Euler rollouts across held-out ID <span class="font-mono">editreward_v5/eval</span> and external OOD <span class="font-mono">EditReward-Bench</span>, including honest failure analysis</p>
+        </div>
+        <span class="text-xs font-mono text-[var(--muted-foreground)]">Click any card to load in Wipe Comparator &uarr;</span>
+      </div>
+
+      <div id="galleryGrid" class="space-y-5"></div>
+    </section>
+
+  </div>
+
+  <script>
+    const DATA = {
+      sft_train: [{"step":1,"mse":0.08123,"gn":0.0281},{"step":10,"mse":0.13522,"gn":0.0198},{"step":20,"mse":0.14088,"gn":0.0214},{"step":30,"mse":0.13354,"gn":0.0153},{"step":40,"mse":0.14069,"gn":0.0146},{"step":50,"mse":0.16061,"gn":0.0249},{"step":60,"mse":0.12969,"gn":0.0293},{"step":70,"mse":0.15548,"gn":0.0208},{"step":80,"mse":0.15428,"gn":0.012},{"step":90,"mse":0.12973,"gn":0.0114},{"step":100,"mse":0.11884,"gn":0.0278},{"step":110,"mse":0.14758,"gn":0.014},{"step":120,"mse":0.1227,"gn":0.0123},{"step":130,"mse":0.13571,"gn":0.0342},{"step":140,"mse":0.13154,"gn":0.0153},{"step":150,"mse":0.1294,"gn":0.0129},{"step":160,"mse":0.1382,"gn":0.0222},{"step":170,"mse":0.14874,"gn":0.0125},{"step":180,"mse":0.13708,"gn":0.0593},{"step":190,"mse":0.15195,"gn":0.0108},{"step":200,"mse":0.12901,"gn":0.012},{"step":210,"mse":0.13678,"gn":0.0114},{"step":220,"mse":0.13007,"gn":0.0104},{"step":230,"mse":0.14319,"gn":0.0215},{"step":240,"mse":0.13221,"gn":0.0183},{"step":250,"mse":0.11535,"gn":0.0435},{"step":260,"mse":0.12659,"gn":0.0109},{"step":270,"mse":0.1497,"gn":0.0238},{"step":280,"mse":0.12413,"gn":0.0415},{"step":290,"mse":0.13861,"gn":0.0214},{"step":300,"mse":0.16307,"gn":0.0078}],
+      sft_eval: [{"step":50,"mse":0.09761},{"step":100,"mse":0.09529},{"step":150,"mse":0.09401},{"step":200,"mse":0.09398},{"step":250,"mse":0.09422},{"step":300,"mse":0.09414}],
+      dpo_train: [{"step":1,"loss":0.7001,"margin":0.0,"acc":0.0,"chosen":0.0,"rejected":0.0},{"step":5,"loss":0.7051,"margin":0.0069,"acc":0.5,"chosen":0.0008,"rejected":-0.0061},{"step":10,"loss":0.7046,"margin":0.0007,"acc":0.35,"chosen":-0.0015,"rejected":-0.0021},{"step":15,"loss":0.7097,"margin":-0.0047,"acc":0.6,"chosen":0.0007,"rejected":0.0054},{"step":20,"loss":0.7075,"margin":-0.0059,"acc":0.45,"chosen":-0.0015,"rejected":0.0044},{"step":25,"loss":0.7082,"margin":-0.0041,"acc":0.55,"chosen":0.0017,"rejected":0.0059},{"step":30,"loss":0.7019,"margin":-0.0011,"acc":0.45,"chosen":0.0095,"rejected":0.0106},{"step":35,"loss":0.6977,"margin":0.007,"acc":0.7,"chosen":0.0134,"rejected":0.0065},{"step":40,"loss":0.7033,"margin":0.0105,"acc":0.6,"chosen":0.006,"rejected":-0.0045},{"step":45,"loss":0.6889,"margin":0.0276,"acc":0.7,"chosen":0.0435,"rejected":0.0159},{"step":50,"loss":0.6879,"margin":0.0347,"acc":0.7,"chosen":0.017,"rejected":-0.0177},{"step":55,"loss":0.6844,"margin":0.048,"acc":0.65,"chosen":0.0455,"rejected":-0.0025},{"step":60,"loss":0.7023,"margin":0.0329,"acc":0.6,"chosen":0.057,"rejected":0.0241},{"step":65,"loss":0.6888,"margin":0.0356,"acc":0.6,"chosen":-0.011,"rejected":-0.0466},{"step":70,"loss":0.6379,"margin":0.1489,"acc":0.85,"chosen":0.1606,"rejected":0.0118},{"step":75,"loss":0.6529,"margin":0.1138,"acc":0.7,"chosen":0.1067,"rejected":-0.0071},{"step":80,"loss":0.649,"margin":0.226,"acc":0.65,"chosen":0.1641,"rejected":-0.062},{"step":85,"loss":0.6179,"margin":0.193,"acc":0.9,"chosen":0.2034,"rejected":0.0104},{"step":90,"loss":0.6863,"margin":0.0513,"acc":0.65,"chosen":-0.0524,"rejected":-0.1037},{"step":95,"loss":0.6502,"margin":0.1327,"acc":0.55,"chosen":0.0784,"rejected":-0.0543},{"step":100,"loss":0.6701,"margin":0.0907,"acc":0.7,"chosen":-0.0562,"rejected":-0.1469},{"step":105,"loss":0.6394,"margin":0.1724,"acc":0.8,"chosen":0.0125,"rejected":-0.16},{"step":110,"loss":0.6077,"margin":0.2189,"acc":0.85,"chosen":0.1012,"rejected":-0.1177},{"step":115,"loss":0.5959,"margin":0.3151,"acc":0.8,"chosen":0.0621,"rejected":-0.253},{"step":120,"loss":0.6862,"margin":0.2257,"acc":0.7,"chosen":-0.1318,"rejected":-0.3575},{"step":125,"loss":0.6536,"margin":0.1337,"acc":0.7,"chosen":0.1769,"rejected":0.0432},{"step":130,"loss":0.6335,"margin":0.1658,"acc":0.7,"chosen":0.2281,"rejected":0.0623},{"step":135,"loss":0.6198,"margin":0.1867,"acc":0.75,"chosen":0.143,"rejected":-0.0436},{"step":140,"loss":0.6513,"margin":0.2759,"acc":0.65,"chosen":0.0131,"rejected":-0.2628},{"step":145,"loss":0.6142,"margin":0.2549,"acc":0.8,"chosen":0.0233,"rejected":-0.2317},{"step":150,"loss":0.647,"margin":0.145,"acc":0.9,"chosen":0.026,"rejected":-0.119}],
+      dpo_eval: [{"step":25,"loss":0.706,"margin":-0.0081,"chosen_mse":0.08207,"rejected_mse":0.08906},{"step":50,"loss":0.6962,"margin":0.0167,"chosen_mse":0.08184,"rejected_mse":0.08893},{"step":75,"loss":0.7089,"margin":0.0143,"chosen_mse":0.08155,"rejected_mse":0.08863},{"step":100,"loss":0.7171,"margin":0.0116,"chosen_mse":0.08186,"rejected_mse":0.08894},{"step":125,"loss":0.7161,"margin":0.0218,"chosen_mse":0.08195,"rejected_mse":0.08907},{"step":150,"loss":0.7206,"margin":0.0124,"chosen_mse":0.08195,"rejected_mse":0.08902}],
+      splits: {
+        overall: {
+          flow_sft_vs_base: {num_scenes:100,strict_wins:12,strict_ties:46,strict_losses:42,decisive_win_rate:0.2222,order_averaged_win_rate:0.35,mean_a_score:6.0075,mean_b_score:6.72,mean_score_delta:-0.7125,mean_a_if:2.9725,mean_b_if:3.3575,mean_a_qa:3.035,mean_b_qa:3.3625},
+          flow_dpo_vs_base: {num_scenes:100,strict_wins:19,strict_ties:53,strict_losses:28,decisive_win_rate:0.4043,order_averaged_win_rate:0.455,mean_a_score:6.3375,mean_b_score:6.5125,mean_score_delta:-0.175,mean_a_if:3.115,mean_b_if:3.25,mean_a_qa:3.2225,mean_b_qa:3.2625},
+          flow_dpo_vs_flow_sft: {num_scenes:100,strict_wins:26,strict_ties:62,strict_losses:12,decisive_win_rate:0.6842,order_averaged_win_rate:0.57,mean_a_score:6.785,mean_b_score:6.2225,mean_score_delta:0.5625,mean_a_if:3.3625,mean_b_if:3.1425,mean_a_qa:3.4225,mean_b_qa:3.08}
+        },
+        id_editreward_eval: {
+          flow_sft_vs_base: {num_scenes:40,strict_wins:6,strict_ties:18,strict_losses:16,decisive_win_rate:0.2727,order_averaged_win_rate:0.375,mean_a_score:5.7812,mean_b_score:6.3187,mean_score_delta:-0.5375,mean_a_if:2.775,mean_b_if:3.0875,mean_a_qa:3.0063,mean_b_qa:3.2313},
+          flow_dpo_vs_base: {num_scenes:40,strict_wins:9,strict_ties:20,strict_losses:11,decisive_win_rate:0.45,order_averaged_win_rate:0.475,mean_a_score:6.15,mean_b_score:6.1937,mean_score_delta:-0.0437,mean_a_if:2.9312,mean_b_if:3.0187,mean_a_qa:3.2188,mean_b_qa:3.175},
+          flow_dpo_vs_flow_sft: {num_scenes:40,strict_wins:9,strict_ties:23,strict_losses:8,decisive_win_rate:0.5294,order_averaged_win_rate:0.5125,mean_a_score:6.35,mean_b_score:6.2687,mean_score_delta:0.0813,mean_a_if:3.0562,mean_b_if:3.0938,mean_a_qa:3.2938,mean_b_qa:3.175}
+        },
+        ood_editreward_bench: {
+          flow_sft_vs_base: {num_scenes:60,strict_wins:6,strict_ties:28,strict_losses:26,decisive_win_rate:0.1875,order_averaged_win_rate:0.3333,mean_a_score:6.1583,mean_b_score:6.9875,mean_score_delta:-0.8292,mean_a_if:3.1042,mean_b_if:3.5375,mean_a_qa:3.0542,mean_b_qa:3.45},
+          flow_dpo_vs_base: {num_scenes:60,strict_wins:10,strict_ties:33,strict_losses:17,decisive_win_rate:0.3704,order_averaged_win_rate:0.4417,mean_a_score:6.4625,mean_b_score:6.725,mean_score_delta:-0.2625,mean_a_if:3.2375,mean_b_if:3.4042,mean_a_qa:3.225,mean_b_qa:3.3208},
+          flow_dpo_vs_flow_sft: {num_scenes:60,strict_wins:17,strict_ties:39,strict_losses:4,decisive_win_rate:0.8095,order_averaged_win_rate:0.6083,mean_a_score:7.075,mean_b_score:6.1917,mean_score_delta:0.8833,mean_a_if:3.5667,mean_b_if:3.175,mean_a_qa:3.5083,mean_b_qa:3.0167}
+        }
+      },
+      tasks: [
+        {name: "ID: editreward_eval (n=40)", sft_w: 6, sft_l: 16, dpo_b_w: 9, dpo_b_l: 11, dpo_s_w: 9, dpo_s_l: 8},
+        {name: "OOD: extract (n=10)", sft_w: 3, sft_l: 0, dpo_b_w: 4, dpo_b_l: 0, dpo_s_w: 3, dpo_s_l: 0},
+        {name: "OOD: background_change (n=10)", sft_w: 2, sft_l: 5, dpo_b_w: 3, dpo_b_l: 1, dpo_s_w: 4, dpo_s_l: 0},
+        {name: "OOD: color_alter (n=10)", sft_w: 0, sft_l: 4, dpo_b_w: 1, dpo_b_l: 1, dpo_s_w: 4, dpo_s_l: 0},
+        {name: "OOD: compose (n=10)", sft_w: 1, sft_l: 4, dpo_b_w: 2, dpo_b_l: 4, dpo_s_w: 2, dpo_s_l: 3},
+        {name: "OOD: material_alter (n=10)", sft_w: 0, sft_l: 8, dpo_b_w: 0, dpo_b_l: 5, dpo_s_w: 1, dpo_s_l: 0},
+        {name: "OOD: motion_change (n=10)", sft_w: 0, sft_l: 5, dpo_b_w: 0, dpo_b_l: 6, dpo_s_w: 3, dpo_s_l: 1}
+      ],
+      scenes: [
+        {
+                "idx": 30,
+                "tag": "DPO Win vs Base & SFT (ID)",
+                "note": "Fixes backwards floating laptop & restores forearm posture while keeping 'We Can Code It' & tattoo.",
+                "benchmark": "ID Held-Out (editreward_v5/eval)",
+                "prompt": "Change the slogan to ‘We Can Code It’, add a sleek laptop balanced on her bicep and have her sleeve rolled up to reveal circuit-board tattoos.",
+                "w": 512,
+                "h": 512,
+                "sft_vs_base": {
+                        "outcome": "loss",
+                        "score_delta": -2.0,
+                        "a_if": 2.5,
+                        "b_if": 3.5,
+                        "a_qa": 2.0,
+                        "b_qa": 3.0
+                },
+                "dpo_vs_base": {
+                        "outcome": "win",
+                        "score_delta": 2.0,
+                        "a_if": 4.0,
+                        "b_if": 3.0,
+                        "a_qa": 3.5,
+                        "b_qa": 2.5
+                },
+                "dpo_vs_sft": {
+                        "outcome": "win",
+                        "score_delta": 2.0,
+                        "a_if": 4.0,
+                        "b_if": 3.0,
+                        "a_qa": 3.5,
+                        "b_qa": 2.5
+                },
+                "images": {
+                        "source": "./qwen-image-twostage/assets/scene_030_source.jpg",
+                        "base": "./qwen-image-twostage/assets/scene_030_base.jpg",
+                        "flow_sft": "./qwen-image-twostage/assets/scene_030_flow_sft.jpg",
+                        "flow_dpo": "./qwen-image-twostage/assets/scene_030_flow_dpo.jpg"
+                }
+        },
+        {
+                "idx": 32,
+                "tag": "DPO Win vs Base & SFT (ID)",
+                "note": "Adds crisp anatomical pen-and-ink stippling and hatching over Base's faint low-contrast outline.",
+                "benchmark": "ID Held-Out (editreward_v5/eval)",
+                "prompt": "create an illustrated version of a sketch of this louse",
+                "w": 512,
+                "h": 512,
+                "sft_vs_base": {
+                        "outcome": "tie",
+                        "score_delta": 0.0,
+                        "a_if": 3.5,
+                        "b_if": 3.5,
+                        "a_qa": 3.5,
+                        "b_qa": 3.5
+                },
+                "dpo_vs_base": {
+                        "outcome": "win",
+                        "score_delta": 2.0,
+                        "a_if": 4.0,
+                        "b_if": 3.0,
+                        "a_qa": 4.0,
+                        "b_qa": 3.0
+                },
+                "dpo_vs_sft": {
+                        "outcome": "win",
+                        "score_delta": 2.5,
+                        "a_if": 4.0,
+                        "b_if": 2.5,
+                        "a_qa": 3.5,
+                        "b_qa": 2.5
+                },
+                "images": {
+                        "source": "./qwen-image-twostage/assets/scene_032_source.jpg",
+                        "base": "./qwen-image-twostage/assets/scene_032_base.jpg",
+                        "flow_sft": "./qwen-image-twostage/assets/scene_032_flow_sft.jpg",
+                        "flow_dpo": "./qwen-image-twostage/assets/scene_032_flow_dpo.jpg"
+                }
+        },
+        {
+                "idx": 3,
+                "tag": "DPO Win vs Base & SFT (ID)",
+                "note": "Populates distinct turgid plant cells inside cell walls with sharper membrane boundaries than Stage-1 SFT.",
+                "benchmark": "ID Held-Out (editreward_v5/eval)",
+                "prompt": "Populate these empty plant cells wall with versions of live plant cells",
+                "w": 512,
+                "h": 512,
+                "sft_vs_base": {
+                        "outcome": "win",
+                        "score_delta": 2.0,
+                        "a_if": 4.0,
+                        "b_if": 3.0,
+                        "a_qa": 4.0,
+                        "b_qa": 3.0
+                },
+                "dpo_vs_base": {
+                        "outcome": "win",
+                        "score_delta": 2.0,
+                        "a_if": 4.0,
+                        "b_if": 3.0,
+                        "a_qa": 4.0,
+                        "b_qa": 3.0
+                },
+                "dpo_vs_sft": {
+                        "outcome": "win",
+                        "score_delta": 2.0,
+                        "a_if": 4.0,
+                        "b_if": 3.0,
+                        "a_qa": 4.0,
+                        "b_qa": 3.0
+                },
+                "images": {
+                        "source": "./qwen-image-twostage/assets/scene_003_source.jpg",
+                        "base": "./qwen-image-twostage/assets/scene_003_base.jpg",
+                        "flow_sft": "./qwen-image-twostage/assets/scene_003_flow_sft.jpg",
+                        "flow_dpo": "./qwen-image-twostage/assets/scene_003_flow_dpo.jpg"
+                }
+        },
+        {
+                "idx": 83,
+                "tag": "DPO Win vs Base & SFT (OOD Color)",
+                "note": "Restores metallic silver felt & central cookie texture after Stage-1 SFT drifted to icy blue.",
+                "benchmark": "OOD EditReward-Bench (color_alter)",
+                "prompt": "alter the color of doughnut to silver",
+                "w": 512,
+                "h": 512,
+                "sft_vs_base": {
+                        "outcome": "tie",
+                        "score_delta": 0.0,
+                        "a_if": 3.5,
+                        "b_if": 3.5,
+                        "a_qa": 3.5,
+                        "b_qa": 3.5
+                },
+                "dpo_vs_base": {
+                        "outcome": "win",
+                        "score_delta": 2.0,
+                        "a_if": 4.0,
+                        "b_if": 3.0,
+                        "a_qa": 4.0,
+                        "b_qa": 3.0
+                },
+                "dpo_vs_sft": {
+                        "outcome": "win",
+                        "score_delta": 3.25,
+                        "a_if": 4.25,
+                        "b_if": 2.75,
+                        "a_qa": 4.25,
+                        "b_qa": 2.5
+                },
+                "images": {
+                        "source": "./qwen-image-twostage/assets/scene_083_source.jpg",
+                        "base": "./qwen-image-twostage/assets/scene_083_base.jpg",
+                        "flow_sft": "./qwen-image-twostage/assets/scene_083_flow_sft.jpg",
+                        "flow_dpo": "./qwen-image-twostage/assets/scene_083_flow_dpo.jpg"
+                }
+        },
+        {
+                "idx": 21,
+                "tag": "SFT Text Drift -> DPO Recovery (ID)",
+                "note": "Stage-1 SFT garbled 'MIAMI' and dropped 'by Night'; Stage-2 on-policy DPO recovered full poster typography.",
+                "benchmark": "ID Held-Out (editreward_v5/eval)",
+                "prompt": "Change the title to ‘Miami by Night’ in the same font, and swap the sky to a deep black night sky with firework.",
+                "w": 512,
+                "h": 512,
+                "sft_vs_base": {
+                        "outcome": "loss",
+                        "score_delta": -2.0,
+                        "a_if": 3.0,
+                        "b_if": 4.0,
+                        "a_qa": 3.0,
+                        "b_qa": 4.0
+                },
+                "dpo_vs_base": {
+                        "outcome": "tie",
+                        "score_delta": 0.0,
+                        "a_if": 3.5,
+                        "b_if": 3.5,
+                        "a_qa": 3.5,
+                        "b_qa": 3.5
+                },
+                "dpo_vs_sft": {
+                        "outcome": "win",
+                        "score_delta": 2.5,
+                        "a_if": 4.0,
+                        "b_if": 2.5,
+                        "a_qa": 3.5,
+                        "b_qa": 2.5
+                },
+                "images": {
+                        "source": "./qwen-image-twostage/assets/scene_021_source.jpg",
+                        "base": "./qwen-image-twostage/assets/scene_021_base.jpg",
+                        "flow_sft": "./qwen-image-twostage/assets/scene_021_flow_sft.jpg",
+                        "flow_dpo": "./qwen-image-twostage/assets/scene_021_flow_dpo.jpg"
+                }
+        },
+        {
+                "idx": 52,
+                "tag": "SFT Blur -> DPO Recovery (OOD Bg)",
+                "note": "Restores clean glass-wall partition while preserving foreground clutter (OOD background_change flipped 2W/5L -> 3W/1L).",
+                "benchmark": "OOD EditReward-Bench (background_change)",
+                "prompt": "Adjust the background to a glass wall.",
+                "w": 512,
+                "h": 512,
+                "sft_vs_base": {
+                        "outcome": "loss",
+                        "score_delta": -2.5,
+                        "a_if": 2.5,
+                        "b_if": 4.0,
+                        "a_qa": 2.5,
+                        "b_qa": 3.5
+                },
+                "dpo_vs_base": {
+                        "outcome": "tie",
+                        "score_delta": 0.0,
+                        "a_if": 3.5,
+                        "b_if": 3.5,
+                        "a_qa": 3.5,
+                        "b_qa": 3.5
+                },
+                "dpo_vs_sft": {
+                        "outcome": "win",
+                        "score_delta": 2.5,
+                        "a_if": 4.0,
+                        "b_if": 2.5,
+                        "a_qa": 3.5,
+                        "b_qa": 2.5
+                },
+                "images": {
+                        "source": "./qwen-image-twostage/assets/scene_052_source.jpg",
+                        "base": "./qwen-image-twostage/assets/scene_052_base.jpg",
+                        "flow_sft": "./qwen-image-twostage/assets/scene_052_flow_sft.jpg",
+                        "flow_dpo": "./qwen-image-twostage/assets/scene_052_flow_dpo.jpg"
+                }
+        },
+        {
+                "idx": 84,
+                "tag": "SFT Flat Light -> DPO Recovery (OOD)",
+                "note": "Removes the airborne gift box cleanly and restores studio key lighting (+3.0 vs Stage-1 SFT).",
+                "benchmark": "OOD EditReward-Bench (compose)",
+                "prompt": "Remove the gift box in the air held by the woman on the right, and adjust the lighting to brighten the scene.",
+                "w": 512,
+                "h": 512,
+                "sft_vs_base": {
+                        "outcome": "loss",
+                        "score_delta": -2.0,
+                        "a_if": 2.5,
+                        "b_if": 3.5,
+                        "a_qa": 2.5,
+                        "b_qa": 3.5
+                },
+                "dpo_vs_base": {
+                        "outcome": "tie",
+                        "score_delta": 0.0,
+                        "a_if": 2.5,
+                        "b_if": 2.5,
+                        "a_qa": 3.0,
+                        "b_qa": 3.0
+                },
+                "dpo_vs_sft": {
+                        "outcome": "win",
+                        "score_delta": 3.0,
+                        "a_if": 4.0,
+                        "b_if": 2.5,
+                        "a_qa": 4.0,
+                        "b_qa": 2.5
+                },
+                "images": {
+                        "source": "./qwen-image-twostage/assets/scene_084_source.jpg",
+                        "base": "./qwen-image-twostage/assets/scene_084_base.jpg",
+                        "flow_sft": "./qwen-image-twostage/assets/scene_084_flow_sft.jpg",
+                        "flow_dpo": "./qwen-image-twostage/assets/scene_084_flow_dpo.jpg"
+                }
+        },
+        {
+                "idx": 35,
+                "tag": "Honest Failure: Micro-Text (ID)",
+                "note": "512px off-policy SFT degraded tiny UI '@ImaginHub' handle and Stage-2 DPO could not recover sub-pixel glyphs.",
+                "benchmark": "ID Held-Out (editreward_v5/eval)",
+                "prompt": "Set username in this tweet to ‘@ImaginHub.”",
+                "w": 512,
+                "h": 512,
+                "sft_vs_base": {
+                        "outcome": "loss",
+                        "score_delta": -2.5,
+                        "a_if": 2.0,
+                        "b_if": 4.0,
+                        "a_qa": 3.5,
+                        "b_qa": 4.0
+                },
+                "dpo_vs_base": {
+                        "outcome": "loss",
+                        "score_delta": -3.0,
+                        "a_if": 1.0,
+                        "b_if": 4.0,
+                        "a_qa": 4.0,
+                        "b_qa": 4.0
+                },
+                "dpo_vs_sft": {
+                        "outcome": "loss",
+                        "score_delta": -3.0,
+                        "a_if": 1.0,
+                        "b_if": 4.0,
+                        "a_qa": 4.0,
+                        "b_qa": 4.0
+                },
+                "images": {
+                        "source": "./qwen-image-twostage/assets/scene_035_source.jpg",
+                        "base": "./qwen-image-twostage/assets/scene_035_base.jpg",
+                        "flow_sft": "./qwen-image-twostage/assets/scene_035_flow_sft.jpg",
+                        "flow_dpo": "./qwen-image-twostage/assets/scene_035_flow_dpo.jpg"
+                }
+        }
+]
+    };
+
+    function renderSftChart() {
+      const W = 540, H = 225, padL = 52, padR = 18, padT = 18, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const minY = 0.075, maxY = 0.170;
+      const x = s => padL + (s / 300) * plotW;
+      const y = v => padT + (1 - (v - minY) / (maxY - minY)) * plotH;
+
+      // 5-pt EMA on train MSE
+      let ema = DATA.sft_train[1].mse;
+      const emaPts = DATA.sft_train.map((d, i) => {
+        ema = i === 0 ? d.mse : 0.35 * d.mse + 0.65 * ema;
+        return {step: d.step, mse: ema};
+      });
+
+      const polyTrain = DATA.sft_train.map(d => `${x(d.step).toFixed(1)},${y(d.mse).toFixed(1)}`).join(" ");
+      const polyEma = emaPts.map(d => `${x(d.step).toFixed(1)},${y(d.mse).toFixed(1)}`).join(" ");
+      const polyEval = DATA.sft_eval.map(d => `${x(d.step).toFixed(1)},${y(d.mse).toFixed(1)}`).join(" ");
+
+      let grid = "";
+      [0.08, 0.10, 0.12, 0.14, 0.16].forEach(v => {
+        const yy = y(v).toFixed(1);
+        grid += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        grid += `<text x="${padL - 6}" y="${Number(yy) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">${v.toFixed(2)}</text>`;
+      });
+      [0, 50, 100, 150, 200, 250, 300].forEach(s => {
+        const xx = x(s).toFixed(1);
+        grid += `<text x="${xx}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" font-family="monospace">${s}</text>`;
+      });
+
+      const evalDots = DATA.sft_eval.map(d =>
+        `<circle cx="${x(d.step).toFixed(1)}" cy="${y(d.mse).toFixed(1)}" r="4.5" fill="var(--chart-2)" stroke="var(--card)" stroke-width="1.5"><title>Step ${d.step}: Eval MSE ${d.mse.toFixed(5)}</title></circle>`
+      ).join("");
+
+      document.getElementById("chartSft").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[340px] h-auto">
+          ${grid}
+          <polyline fill="none" stroke="var(--chart-1)" stroke-opacity="0.35" stroke-width="1.5" points="${polyTrain}" />
+          <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.2" points="${polyEma}" />
+          <polyline fill="none" stroke="var(--chart-2)" stroke-width="2.5" points="${polyEval}" />
+          ${evalDots}
+          <g transform="translate(${padL + 10}, ${padT + 8})">
+            <line x1="0" y1="0" x2="16" y2="0" stroke="var(--chart-1)" stroke-width="2.2" />
+            <text x="22" y="4" font-size="12" fill="var(--foreground)">Train flow/mse (EMA)</text>
+            <line x1="170" y1="0" x2="186" y2="0" stroke="var(--chart-2)" stroke-width="2.5" />
+            <circle cx="178" cy="0" r="3.5" fill="var(--chart-2)" />
+            <text x="192" y="4" font-size="12" fill="var(--foreground)">Held-out eval_flow/mse</text>
+          </g>
+        </svg>`;
+    }
+
+    function renderDpoChart() {
+      const W = 540, H = 225, padL = 52, padR = 18, padT = 18, padB = 34;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const minY = -0.15, maxY = 0.34;
+      const x = s => padL + (s / 150) * plotW;
+      const y = v => padT + (1 - (v - minY) / (maxY - minY)) * plotH;
+
+      const polyMargin = DATA.dpo_train.map(d => `${x(d.step).toFixed(1)},${y(d.margin).toFixed(1)}`).join(" ");
+      const polyChosen = DATA.dpo_train.map(d => `${x(d.step).toFixed(1)},${y(d.chosen).toFixed(1)}`).join(" ");
+      const polyEval = DATA.dpo_eval.map(d => `${x(d.step).toFixed(1)},${y(d.margin).toFixed(1)}`).join(" ");
+
+      let grid = "";
+      [-0.1, 0.0, 0.1, 0.2, 0.3].forEach(v => {
+        const yy = y(v).toFixed(1);
+        const dash = v === 0 ? "" : 'stroke-dasharray="3,3"';
+        const col = v === 0 ? "var(--muted-foreground)" : "var(--border)";
+        grid += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="${col}" ${dash} />`;
+        grid += `<text x="${padL - 6}" y="${Number(yy) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)" font-family="monospace">${v >= 0 ? "+" : ""}${v.toFixed(1)}</text>`;
+      });
+      [0, 25, 50, 75, 100, 125, 150].forEach(s => {
+        grid += `<text x="${x(s).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" font-family="monospace">${s}</text>`;
+      });
+
+      const evalDots = DATA.dpo_eval.map(d =>
+        `<circle cx="${x(d.step).toFixed(1)}" cy="${y(d.margin).toFixed(1)}" r="4.5" fill="var(--success)" stroke="var(--card)" stroke-width="1.5"><title>Step ${d.step}: Eval margin ${d.margin >= 0 ? "+" : ""}${d.margin.toFixed(4)}</title></circle>`
+      ).join("");
+
+      document.getElementById("chartDpo").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[340px] h-auto">
+          ${grid}
+          <polyline fill="none" stroke="var(--chart-3)" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4,3" points="${polyChosen}" />
+          <polyline fill="none" stroke="var(--primary)" stroke-width="2.3" points="${polyMargin}" />
+          <polyline fill="none" stroke="var(--success)" stroke-width="2.5" points="${polyEval}" />
+          ${evalDots}
+          <g transform="translate(${padL + 8}, ${padT + 8})">
+            <line x1="0" y1="0" x2="15" y2="0" stroke="var(--primary)" stroke-width="2.3" />
+            <text x="20" y="4" font-size="12" fill="var(--foreground)">Train margin</text>
+            <line x1="115" y1="0" x2="130" y2="0" stroke="var(--success)" stroke-width="2.5" />
+            <circle cx="122.5" cy="0" r="3.5" fill="var(--success)" />
+            <text x="136" y="4" font-size="12" fill="var(--foreground)">Held-out eval margin</text>
+            <line x1="286" y1="0" x2="301" y2="0" stroke="var(--chart-3)" stroke-width="1.6" stroke-dasharray="4,3" />
+            <text x="306" y="4" font-size="12" fill="var(--foreground)">Chosen reward</text>
+          </g>
+        </svg>`;
+    }
+
+    let currentSplit = "overall";
+    function renderWinRateChart() {
+      const sp = DATA.splits[currentSplit];
+      const rows = [
+        {label: "Flow-SFT+DPO vs Flow-SFT", key: "flow_dpo_vs_flow_sft"},
+        {label: "Flow-SFT+DPO vs Base", key: "flow_dpo_vs_base"},
+        {label: "Flow-SFT vs Base", key: "flow_sft_vs_base"}
+      ];
+
+      let html = `<div class="space-y-3 pt-1">`;
+      rows.forEach(r => {
+        const d = sp[r.key];
+        const n = d.num_scenes;
+        const wPct = (d.strict_wins / n) * 100;
+        const tPct = (d.strict_ties / n) * 100;
+        const lPct = (d.strict_losses / n) * 100;
+        const decPct = (d.decisive_win_rate * 100).toFixed(1);
+        const ordPct = (d.order_averaged_win_rate * 100).toFixed(1);
+        const deltaStr = (d.mean_score_delta >= 0 ? "+" : "") + d.mean_score_delta.toFixed(2);
+        const deltaCls = d.mean_score_delta > 0 ? "text-[var(--success)]" : (d.mean_score_delta < -0.2 ? "text-[var(--error)]" : "text-[var(--foreground)]");
+
+        html += `
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold">${r.label}</span>
+              <span class="font-mono tabular-nums text-[var(--muted-foreground)]">
+                Decisive: <strong class="text-[var(--foreground)]">${decPct}%</strong> &bull;
+                Order-avg: <strong class="text-[var(--foreground)]">${ordPct}%</strong> &bull;
+                &Delta;Score: <strong class="${deltaCls}">${deltaStr}</strong>
+              </span>
+            </div>
+            <div class="w-full h-7 rounded-md overflow-hidden flex border border-[var(--border)] text-xs font-mono tabular-nums">
+              <div style="width:${wPct}%; background: var(--success);" class="flex items-center justify-center text-[var(--primary-foreground)] font-semibold" title="Strict Wins: ${d.strict_wins}/${n}">${wPct >= 10 ? d.strict_wins + "W" : ""}</div>
+              <div style="width:${tPct}%; background: var(--content);" class="flex items-center justify-center text-[var(--muted-foreground)]" title="Position-Split / Ties: ${d.strict_ties}/${n}">${tPct >= 12 ? d.strict_ties + "T" : ""}</div>
+              <div style="width:${lPct}%; background: var(--error);" class="flex items-center justify-center text-[var(--primary-foreground)] font-semibold" title="Strict Losses: ${d.strict_losses}/${n}">${lPct >= 10 ? d.strict_losses + "L" : ""}</div>
+            </div>
+          </div>`;
+      });
+      html += `
+        <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-[var(--muted-foreground)]">
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--success)"></span>Strict Win (both A,B &amp; B,A)</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm border border-[var(--border)]" style="background:var(--content)"></span>Tie / Order-Split</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--error)"></span>Strict Loss</span>
+        </div>
+      </div>`;
+      document.getElementById("chartWinRate").innerHTML = html;
+    }
+
+    let subscoreView = "scores";
+    function renderSubscoresChart() {
+      const el = document.getElementById("chartSubscores");
+      if (subscoreView === "scores") {
+        const sp = DATA.splits[currentSplit];
+        const items = [
+          {title: "DPO vs SFT", d: sp.flow_dpo_vs_flow_sft, aName: "DPO", bName: "SFT"},
+          {title: "DPO vs Base", d: sp.flow_dpo_vs_base, aName: "DPO", bName: "Base"},
+          {title: "SFT vs Base", d: sp.flow_sft_vs_base, aName: "SFT", bName: "Base"}
+        ];
+        let rowsHtml = items.map(it => {
+          const dIf = it.d.mean_a_if - it.d.mean_b_if;
+          const dQa = it.d.mean_a_qa - it.d.mean_b_qa;
+          const dTot = it.d.mean_score_delta;
+          const fmt = v => (v >= 0 ? "+" : "") + v.toFixed(2);
+          return `
+            <tr class="border-t border-[var(--border)]">
+              <td class="py-2 pr-2 font-medium">${it.title}</td>
+              <td class="py-2 px-2 font-mono tabular-nums">${it.d.mean_a_score.toFixed(2)} vs ${it.d.mean_b_score.toFixed(2)} (<span class="${dTot >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${fmt(dTot)}</span>)</td>
+              <td class="py-2 px-2 font-mono tabular-nums">${it.d.mean_a_if.toFixed(2)} vs ${it.d.mean_b_if.toFixed(2)} (<span class="${dIf >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${fmt(dIf)}</span>)</td>
+              <td class="py-2 pl-2 font-mono tabular-nums">${it.d.mean_a_qa.toFixed(2)} vs ${it.d.mean_b_qa.toFixed(2)} (<span class="${dQa >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${fmt(dQa)}</span>)</td>
+            </tr>`;
+        }).join("");
+
+        el.innerHTML = `
+          <div class="space-y-2">
+            <div class="text-xs text-[var(--muted-foreground)]">Showing split: <span class="font-mono text-[var(--foreground)]">${currentSplit}</span> (Overall = IF + QA out of 10.0)</div>
+            <table class="w-full text-left text-xs border-collapse min-w-[420px]">
+              <thead>
+                <tr class="text-[var(--muted-foreground)]">
+                  <th class="pb-1.5 pr-2">Matchup (A vs B)</th>
+                  <th class="pb-1.5 px-2">Total Score (&Delta;)</th>
+                  <th class="pb-1.5 px-2">Instr. Following (&Delta;)</th>
+                  <th class="pb-1.5 pl-2">Visual Quality (&Delta;)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      } else {
+        const rowsHtml = DATA.tasks.map(t => `
+          <tr class="border-t border-[var(--border)]">
+            <td class="py-1.5 pr-2 font-mono">${t.name}</td>
+            <td class="py-1.5 px-2 font-mono tabular-nums">${t.sft_w}W / ${t.sft_l}L</td>
+            <td class="py-1.5 px-2 font-mono tabular-nums">${t.dpo_b_w}W / ${t.dpo_b_l}L</td>
+            <td class="py-1.5 pl-2 font-mono tabular-nums font-semibold ${t.dpo_s_w > t.dpo_s_l ? 'text-[var(--success)]' : (t.dpo_s_w < t.dpo_s_l ? 'text-[var(--error)]' : '')}">${t.dpo_s_w}W / ${t.dpo_s_l}L</td>
+          </tr>`).join("");
+        el.innerHTML = `
+          <table class="w-full text-left text-xs border-collapse min-w-[420px]">
+            <thead>
+              <tr class="text-[var(--muted-foreground)]">
+                <th class="pb-1.5 pr-2">Benchmark / Task Family</th>
+                <th class="pb-1.5 px-2">SFT vs Base</th>
+                <th class="pb-1.5 px-2">DPO vs Base</th>
+                <th class="pb-1.5 pl-2">DPO vs SFT</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>`;
+      }
+    }
+
+    const ROLE_LABELS = {
+      source: "Control Source",
+      base: "Base Qwen-Image-2.1",
+      flow_sft: "Stage-1 Flow-SFT (300 st)",
+      flow_dpo: "Stage-2 Flow-SFT+DPO (150 st)"
+    };
+
+    let activeSceneIdx = 0;
+    function setWipePercent(pct) {
+      const clamped = Math.max(0, Math.min(100, Number(pct)));
+      document.getElementById("wipeRange").value = clamped;
+      document.getElementById("wipePct").textContent = clamped.toFixed(0) + "%";
+      document.getElementById("wipeLeftClip").style.clipPath = `inset(0 ${(100 - clamped).toFixed(1)}% 0 0)`;
+      document.getElementById("wipeDivider").style.left = `${clamped.toFixed(1)}%`;
+    }
+
+    function badgeHtml(label, verdictObj) {
+      const out = verdictObj.outcome.toUpperCase();
+      const delta = (verdictObj.score_delta >= 0 ? "+" : "") + verdictObj.score_delta.toFixed(1);
+      let colorStyle = "border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]";
+      if (out === "WIN") colorStyle = "border-[var(--success)] bg-[var(--content)] text-[var(--success)]";
+      if (out === "LOSS") colorStyle = "border-[var(--error)] bg-[var(--content)] text-[var(--error)]";
+      return `<span class="px-2 py-0.5 rounded border text-xs font-mono tabular-nums ${colorStyle}">${label}: ${out} (${delta})</span>`;
+    }
+
+    function updateWipeComparator() {
+      if (!DATA.scenes.length) return;
+      const sc = DATA.scenes[activeSceneIdx];
+      const [leftRole, rightRole] = document.getElementById("pairSelect").value.split(":");
+      const stage = document.getElementById("wipeStage");
+      const maxBox = 320;
+      const scale = maxBox / Math.max(sc.w, sc.h);
+      stage.style.width = `${Math.round(sc.w * scale)}px`;
+      stage.style.height = `${Math.round(sc.h * scale)}px`;
+
+      document.getElementById("wipeLeftImg").src = sc.images[leftRole];
+      document.getElementById("wipeRightImg").src = sc.images[rightRole];
+      document.getElementById("wipeLeftLabel").textContent = ROLE_LABELS[leftRole];
+      document.getElementById("wipeRightLabel").textContent = ROLE_LABELS[rightRole];
+
+      document.querySelectorAll(".scene-pill").forEach((btn, idx) => {
+        if (idx === activeSceneIdx) {
+          btn.className = "scene-pill px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]";
+        } else {
+          btn.className = "scene-pill px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]";
+        }
+      });
+
+      document.getElementById("activeSceneMeta").innerHTML = `
+        <div class="space-y-2 p-3 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono font-semibold">Scene #${String(sc.idx).padStart(3, "0")}</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-xs">${sc.benchmark}</span>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-xs font-medium">${sc.tag}</span>
+          </div>
+          <div class="text-sm font-medium text-[var(--foreground)]">&ldquo;${sc.prompt}&rdquo;</div>
+          <p class="text-xs text-[var(--muted-foreground)]">${sc.note}</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${badgeHtml("DPO vs SFT", sc.dpo_vs_sft)}
+            ${badgeHtml("DPO vs Base", sc.dpo_vs_base)}
+            ${badgeHtml("SFT vs Base", sc.sft_vs_base)}
+          </div>
+          <div class="text-xs font-mono text-[var(--muted-foreground)] pt-1">
+            DPO vs SFT Subscores: IF ${sc.dpo_vs_sft.a_if.toFixed(1)} vs ${sc.dpo_vs_sft.b_if.toFixed(1)} &bull; QA ${sc.dpo_vs_sft.a_qa.toFixed(1)} vs ${sc.dpo_vs_sft.b_qa.toFixed(1)}
+          </div>
+        </div>`;
+    }
+
+    function renderGallery() {
+      const sel = document.getElementById("sceneSelector");
+      sel.innerHTML = DATA.scenes.map((sc, i) =>
+        `<button data-idx="${i}" class="scene-pill px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">#${String(sc.idx).padStart(3, "0")} &bull; ${sc.tag}</button>`
+      ).join("");
+      sel.querySelectorAll(".scene-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSceneIdx = Number(btn.dataset.idx);
+          updateWipeComparator();
+        });
+      });
+
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = DATA.scenes.map((sc, i) => `
+        <article data-idx="${i}" class="gallery-card rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 sm:p-4 space-y-3 cursor-pointer hover:border-[var(--primary)] transition-colors">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-mono font-semibold">Scene #${String(sc.idx).padStart(3, "0")}</span>
+                <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]">${sc.benchmark}</span>
+                <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] font-medium">${sc.tag}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-medium">&ldquo;${sc.prompt}&rdquo;</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${sc.note}</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${badgeHtml("DPO v SFT", sc.dpo_vs_sft)}
+              ${badgeHtml("DPO v Base", sc.dpo_vs_base)}
+              ${badgeHtml("SFT v Base", sc.sft_vs_base)}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+            ${["source", "base", "flow_sft", "flow_dpo"].map(role => `
+              <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2 space-y-1.5 flex flex-col">
+                <div class="text-xs font-mono text-[var(--muted-foreground)] truncate">${ROLE_LABELS[role]}</div>
+                <div class="flex-1 flex items-center justify-center overflow-hidden rounded bg-[var(--background)]">
+                  <img src="${sc.images[role]}" alt="${ROLE_LABELS[role]}" class="w-full aspect-square object-contain" loading="lazy" />
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".gallery-card").forEach(card => {
+        card.addEventListener("click", () => {
+          activeSceneIdx = Number(card.dataset.idx);
+          updateWipeComparator();
+          document.getElementById("wipeStage").scrollIntoView({behavior: "smooth", block: "center"});
+        });
+      });
+    }
+
+    // Wire events
+    document.querySelectorAll(".split-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentSplit = btn.dataset.split;
+        document.querySelectorAll(".split-btn").forEach(b => {
+          b.className = b === btn
+            ? "split-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "split-btn px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]";
+        });
+        renderWinRateChart();
+        renderSubscoresChart();
+      });
+    });
+
+    document.getElementById("btnViewScores").addEventListener("click", () => {
+      subscoreView = "scores";
+      document.getElementById("btnViewScores").className = "px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]";
+      document.getElementById("btnViewTasks").className = "px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]";
+      renderSubscoresChart();
+    });
+    document.getElementById("btnViewTasks").addEventListener("click", () => {
+      subscoreView = "tasks";
+      document.getElementById("btnViewTasks").className = "px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]";
+      document.getElementById("btnViewScores").className = "px-2.5 py-1 rounded text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]";
+      renderSubscoresChart();
+    });
+
+    document.getElementById("pairSelect").addEventListener("change", updateWipeComparator);
+    document.getElementById("wipeRange").addEventListener("input", e => setWipePercent(e.target.value));
+
+    const stageEl = document.getElementById("wipeStage");
+    let dragging = false;
+    function moveFromPointer(clientX) {
+      const rect = stageEl.getBoundingClientRect();
+      if (!rect.width) return;
+      setWipePercent(((clientX - rect.left) / rect.width) * 100);
+    }
+    stageEl.addEventListener("pointerdown", e => { dragging = true; stageEl.setPointerCapture(e.pointerId); moveFromPointer(e.clientX); });
+    stageEl.addEventListener("pointermove", e => { if (dragging) moveFromPointer(e.clientX); });
+    stageEl.addEventListener("pointerup", () => { dragging = false; });
+
+    renderSftChart();
+    renderDpoChart();
+    renderWinRateChart();
+    renderSubscoresChart();
+    renderGallery();
+    updateWipeComparator();
+  </script>
+</body>
+</html>
