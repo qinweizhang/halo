@@ -18,7 +18,7 @@ set -euo pipefail
 
 RUN_TAG="${QWEN_IMAGE_RUN_TAG:-direct_dpo_v1}"
 ARCHIVE_PATH="/outputs/code/qwen_image_${RUN_TAG}/checkout_tree.tar.gz"
-DATA_ROOT="/outputs/datasets/qwen_image_${RUN_TAG}"
+DATA_ROOT="${QWEN_IMAGE_DATA_ROOT:-/outputs/datasets/qwen_image_${RUN_TAG}}"
 DPO_CONTROLS_DIR="${DATA_ROOT}/direct_controls"
 DPO_CANDIDATES_DIR="${DATA_ROOT}/direct_candidates"
 DPO_RANKED_DIR="${DATA_ROOT}/direct_ranked"
@@ -34,8 +34,13 @@ DPO_ROLLOUT_SCENES="${QWEN_IMAGE_DPO_SCENES:-260}"
 DPO_NUM_CANDIDATES="${QWEN_IMAGE_DPO_CANDIDATES:-4}"
 DPO_MIN_MARGIN="${QWEN_IMAGE_DPO_MIN_MARGIN:-2.0}"
 DPO_STEPS="${QWEN_IMAGE_DPO_STEPS:-120}"
+DPO_EVAL_STEPS="${QWEN_IMAGE_DPO_EVAL_STEPS:-20}"
+DPO_SAVE_STEPS="${QWEN_IMAGE_DPO_SAVE_STEPS:-40}"
 DPO_SFT_WEIGHT="${QWEN_IMAGE_DPO_SFT_WEIGHT:-25.0}"
 DPO_LR="${QWEN_IMAGE_DPO_LR:-2.0e-05}"
+DPO_LORA_R="${QWEN_IMAGE_DPO_LORA_R:-16}"
+DPO_LORA_ALPHA="${QWEN_IMAGE_DPO_LORA_ALPHA:-32}"
+EVAL_MID_STEP="${QWEN_IMAGE_EVAL_MID_STEP:-}"
 
 GEN_STEPS="${QWEN_IMAGE_GEN_STEPS:-20}"
 ID_EVAL_SCENES="${QWEN_IMAGE_ID_EVAL_SCENES:-40}"
@@ -184,8 +189,8 @@ beta: 500.0
 sft_loss_weight: ${DPO_SFT_WEIGHT}
 
 use_peft: true
-lora_r: 16
-lora_alpha: 32
+lora_r: ${DPO_LORA_R}
+lora_alpha: ${DPO_LORA_ALPHA}
 lora_target_modules:
   - to_q
   - to_k
@@ -206,9 +211,9 @@ weight_decay: 0.01
 
 output_dir: ${DPO_CKPT_DIR}
 eval_strategy: steps
-eval_steps: 20
+eval_steps: ${DPO_EVAL_STEPS}
 save_strategy: steps
-save_steps: 40
+save_steps: ${DPO_SAVE_STEPS}
 save_only_model: true
 logging_steps: 5
 logging_first_step: true
@@ -271,33 +276,50 @@ else
   echo "Reusing selected Direct Base->Flow-DPO checkpoint at ${BEST_DIRECT_LORA_DIR}"
 fi
 
-echo "=== [6/6] 100-Scene Blind Bidirectional Benchmark (Direct Flow-DPO vs Base vs Two-Stage Flow-SFT+DPO) ==="
+echo "=== [6/6] 100-Scene Blind Bidirectional Benchmark ==="
 mkdir -p "${EVAL_OUT_DIR}/renders"
-COMPARE_ADAPTER="${TWOSTAGE_COMBINED_DIR}"
-if [ -d "${TWOSTAGE_EVAL_RENDERS}" ] && [ -f "${TWOSTAGE_COMBINED_DIR}/adapter_model.safetensors" ]; then
-  echo "Seeding cached Base and Two-Stage SFT+DPO renders from ${TWOSTAGE_EVAL_RENDERS} for bit-identical 4-way comparison..."
-  for idx in $(seq -f "%03g" 0 99); do
-    if [ -f "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_source.jpg" ] && [ ! -f "${EVAL_OUT_DIR}/renders/scene_${idx}_source.jpg" ]; then
-      cp "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_source.jpg" "${EVAL_OUT_DIR}/renders/scene_${idx}_source.jpg"
-    fi
-    if [ -f "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_base.jpg" ] && [ ! -f "${EVAL_OUT_DIR}/renders/scene_${idx}_base.jpg" ]; then
-      cp "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_base.jpg" "${EVAL_OUT_DIR}/renders/scene_${idx}_base.jpg"
-    fi
-    if [ -f "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_flow_dpo.jpg" ] && [ ! -f "${EVAL_OUT_DIR}/renders/scene_${idx}_flow_sft.jpg" ]; then
-      cp "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_flow_dpo.jpg" "${EVAL_OUT_DIR}/renders/scene_${idx}_flow_sft.jpg"
-    fi
-  done
+if [ -n "${EVAL_MID_STEP}" ] && [ -f "${DPO_CKPT_DIR}/checkpoint-${EVAL_MID_STEP}/adapter_model.safetensors" ]; then
+  COMPARE_ADAPTER="${DPO_CKPT_DIR}/checkpoint-${EVAL_MID_STEP}"
+  MAIN_DPO_ADAPTER="${DPO_CKPT_DIR}/checkpoint-${DPO_STEPS}"
+  echo "Evaluating BOTH checkpoint-${EVAL_MID_STEP} and checkpoint-${DPO_STEPS} directly against Base..."
+  if [ -d "${TWOSTAGE_EVAL_RENDERS}" ]; then
+    for idx in $(seq -f "%03g" 0 99); do
+      if [ -f "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_source.jpg" ] && [ ! -f "${EVAL_OUT_DIR}/renders/scene_${idx}_source.jpg" ]; then
+        cp "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_source.jpg" "${EVAL_OUT_DIR}/renders/scene_${idx}_source.jpg"
+      fi
+      if [ -f "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_base.jpg" ] && [ ! -f "${EVAL_OUT_DIR}/renders/scene_${idx}_base.jpg" ]; then
+        cp "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_base.jpg" "${EVAL_OUT_DIR}/renders/scene_${idx}_base.jpg"
+      fi
+    done
+  fi
 else
-  echo "Warning: Two-stage cache not found; comparing against Stage-1 Flow-SFT or self."
-  if [ ! -f "${COMPARE_ADAPTER}/adapter_model.safetensors" ]; then
-    COMPARE_ADAPTER="${BEST_DIRECT_LORA_DIR}"
+  COMPARE_ADAPTER="${TWOSTAGE_COMBINED_DIR}"
+  MAIN_DPO_ADAPTER="${BEST_DIRECT_LORA_DIR}"
+  if [ -d "${TWOSTAGE_EVAL_RENDERS}" ] && [ -f "${TWOSTAGE_COMBINED_DIR}/adapter_model.safetensors" ]; then
+    echo "Seeding cached Base and Two-Stage SFT+DPO renders from ${TWOSTAGE_EVAL_RENDERS} for bit-identical 4-way comparison..."
+    for idx in $(seq -f "%03g" 0 99); do
+      if [ -f "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_source.jpg" ] && [ ! -f "${EVAL_OUT_DIR}/renders/scene_${idx}_source.jpg" ]; then
+        cp "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_source.jpg" "${EVAL_OUT_DIR}/renders/scene_${idx}_source.jpg"
+      fi
+      if [ -f "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_base.jpg" ] && [ ! -f "${EVAL_OUT_DIR}/renders/scene_${idx}_base.jpg" ]; then
+        cp "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_base.jpg" "${EVAL_OUT_DIR}/renders/scene_${idx}_base.jpg"
+      fi
+      if [ -f "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_flow_dpo.jpg" ] && [ ! -f "${EVAL_OUT_DIR}/renders/scene_${idx}_flow_sft.jpg" ]; then
+        cp "${TWOSTAGE_EVAL_RENDERS}/scene_${idx}_flow_dpo.jpg" "${EVAL_OUT_DIR}/renders/scene_${idx}_flow_sft.jpg"
+      fi
+    done
+  else
+    echo "Warning: Two-stage cache not found; comparing against Stage-1 Flow-SFT or self."
+    if [ ! -f "${COMPARE_ADAPTER}/adapter_model.safetensors" ]; then
+      COMPARE_ADAPTER="${BEST_DIRECT_LORA_DIR}"
+    fi
   fi
 fi
 
 python scripts/image_referee/eval_qwen_image_editing.py \
   --model Qwen/Qwen-Image-2.1 \
   --sft_adapter "${COMPARE_ADAPTER}" \
-  --dpo_adapter "${BEST_DIRECT_LORA_DIR}" \
+  --dpo_adapter "${MAIN_DPO_ADAPTER}" \
   --id_eval_dataset "${SOURCE_ER_DIR}" \
   --id_scenes "${ID_EVAL_SCENES}" \
   --ood_scenes "${OOD_EVAL_SCENES}" \
@@ -310,28 +332,38 @@ python scripts/image_referee/eval_qwen_image_editing.py \
   --max_gallery_scenes 16 \
   --output_dir "${EVAL_OUT_DIR}"
 
-python - "${BEST_DIRECT_LORA_DIR}" "${COMPARE_ADAPTER}" "${DPO_RANKED_DIR}" "${EVAL_OUT_DIR}" <<'PY'
+python - "${BEST_DIRECT_LORA_DIR}" "${COMPARE_ADAPTER}" "${MAIN_DPO_ADAPTER}" "${DPO_RANKED_DIR}" "${EVAL_OUT_DIR}" "${EVAL_MID_STEP}" <<'PY'
 import json
 import sys
 from pathlib import Path
 
-best_dir, comp_dir, ranked_dir, eval_dir = (Path(p) for p in sys.argv[1:5])
+best_dir, comp_dir, main_dir, ranked_dir, eval_dir = (Path(p) for p in sys.argv[1:6])
+mid_step = sys.argv[6]
 dpo_state = json.loads((best_dir / "trainer_state.json").read_text(encoding="utf-8"))
 sel_meta = json.loads((best_dir / "selection_meta.json").read_text(encoding="utf-8"))
 pair_summary = json.loads((ranked_dir / "pair_summary.json").read_text(encoding="utf-8"))
 eval_summary = json.loads((eval_dir / "eval_results.json").read_text(encoding="utf-8"))
 
-# Remap semantic names cleanly: in this run, `flow_dpo` = Direct Base->Flow-DPO and `flow_sft` = Two-Stage Flow-SFT+DPO
+if mid_step:
+    k_main = f"direct_dpo_step{main_dir.name.split('-')[-1]}_vs_base"
+    k_mid = f"direct_dpo_step{mid_step}_vs_base"
+    k_vs = f"direct_dpo_step{main_dir.name.split('-')[-1]}_vs_step{mid_step}"
+else:
+    k_main = "direct_dpo_vs_base"
+    k_mid = "twostage_dpo_vs_base"
+    k_vs = "direct_dpo_vs_twostage_dpo"
+
 def remap(block: dict) -> dict:
     return {
-        "direct_dpo_vs_base": block.get("flow_dpo_vs_base", {}),
-        "direct_dpo_vs_twostage_dpo": block.get("flow_dpo_vs_flow_sft", {}),
-        "twostage_dpo_vs_base": block.get("flow_sft_vs_base", {}),
+        k_main: block.get("flow_dpo_vs_base", {}),
+        k_mid: block.get("flow_sft_vs_base", {}),
+        k_vs: block.get("flow_dpo_vs_flow_sft", {}),
     }
 
 bundle = {
-    "direct_dpo_checkpoint": str(best_dir),
-    "comparison_twostage_checkpoint": str(comp_dir),
+    "direct_dpo_selected_checkpoint": str(best_dir),
+    "evaluated_main_checkpoint": str(main_dir),
+    "evaluated_compare_checkpoint": str(comp_dir),
     "checkpoint_selection": sel_meta,
     "direct_pair_summary": pair_summary,
     "direct_flow_dpo_log_history": dpo_state.get("log_history", []),
