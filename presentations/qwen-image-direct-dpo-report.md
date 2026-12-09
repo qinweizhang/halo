@@ -33,43 +33,40 @@
 
 ---
 
-## 2. Full-Resolution Native `512px` 5-Up Progression Strips (`2644 px` Wide)
+## 2. Full-Resolution Native `512px` 5-Up Progression Gallery (`21` Scenes, `2644 px` Wide)
 
-Each strip shows all 5 stages side-by-side at matched RNG seeds: **`1. Control Source` → `2. Base Qwen-Image-2.1` → `3. Off-Policy Flow-SFT` → `4. Two-Stage SFT+DPO` → `5. Direct On-Policy Flow-DPO v2`**.
+Every strip compares all 5 checkpoints at matched RNG seeds (`42 + scene_idx * 17`):
+**`1. Control Source` → `2. Base Qwen-Image-2.1` → `3. Off-Policy Flow-SFT` → `4. Two-Stage SFT+DPO` → `5. Direct On-Policy Flow-DPO v2`**.
 
-### A. Decisive Direct Flow-DPO v2 Wins Over Base, Off-Policy SFT, and Two-Stage
+### A. UI Layout, Stylized Logos & Typography Precision (Held-Out In-Domain)
 
-**Scene `#031` (ID Held-Out UI Layout & Text) — `"Add a third PDF file named 'Quantum Mechanics.pdf' to the list."`**
-Base floats an oversized white PDF icon out of alignment (`col 2`); Off-Policy SFT and Two-Stage misplace the text into the left navigation pane (`-2.00`); **Direct Flow-DPO v2 (`col 5`)** inserts an aligned third file-explorer row `"Quantum Mechanics.pdf"` matching the native dark-mode UI (`+2.00` @ step 180, `+3.00` @ step 120).
+**Scene `#031` — File Explorer UI Row Insertion (`+2.00` @ step 180, `+3.00` @ step 120):**
+Base (`col 2`) floats an oversized white PDF icon out of alignment; Off-Policy SFT and Two-Stage (`cols 3–4`, `-2.00`) dump the text into the left sidebar; **Direct Flow-DPO v2 (`col 5`)** inserts an aligned third list row `"Quantum Mechanics.pdf"` matching the native dark-mode Explorer table.
 
 ![Scene 031 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_031.jpg)
 
-**Scene `#002` (ID Held-Out Comic Illustration) — `"Replace the boat background with an alien spaceship cockpit, preserving character positions."`**
-Off-Policy SFT and Two-Stage wipe out the `"THE NEXT MORNING..."` banner and tint the entire panel dark blue (`-2.50`); **Direct Flow-DPO v2 (`col 5`)** preserves the vintage comic header, speech bubble, and halftone linework while adding crisp cockpit instrumentation (`+2.50` vs Base, `+5.00` swing over SFT/Two-Stage).
+**Scene `#016` — Stylized Dot-Dash Morse-Code Lettering (`+2.00` @ step 180, `+2.50` @ step 120):**
+Base (`col 2`) misspells `"ARCHER"` as `"AAGIIER"`; Off-Policy SFT (`col 3`) corrupts `"The ARCHER"` into `"Uoe HAGUBR"`; Two-Stage (`col 4`) writes `"HAGIIER"`; **Direct Flow-DPO v2 (`col 5`)** spells `"ARCHER"` cleanly with segmented dot-dash strokes while preserving `"The"` and `"601 MEETING ST"`.
 
-![Scene 002 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_002.jpg)
+![Scene 016 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_016.jpg)
 
-**Scene `#080` (OOD `EditReward-Bench: material_alter`) — `"Craft the outerwear from lambskin leather."`**
-Off-Policy SFT and Two-Stage scored `-1.82` and `-1.52` across OOD `material_alter`; here Base, SFT, and Two-Stage erase the red polo's embroidered chest emblem (`cols 2–4`), whereas **Direct Flow-DPO v2 (`col 5`)** renders natural lambskin leather grain while preserving the inner shirt collar and crest (`+4.50` vs Base).
+**Scene `#004` — Web News Portal Thumbnail Restyling (`+3.50` @ step 180, `+3.50` @ step 120):**
+Off-Policy SFT (`col 3`, `-2.50`) distorts the browser chrome and headlines; Two-Stage (`col 4`, `-2.00`) reverts the news cards back to unedited photos; **Direct Flow-DPO v2 (`col 5`)** restyles the featured banner and news imagery with warm Renaissance painting tones while keeping UI text crisp.
 
-![Scene 080 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_080.jpg)
+![Scene 004 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_004.jpg)
 
-**Scene `#052` (OOD `EditReward-Bench: background_change`) — `"Adjust the background to a glass wall."`**
-Off-Policy SFT blurs the back wall and drops the bedside lamp (`-2.50`); **Direct Flow-DPO v2 (`col 5`)** installs a clean floor-to-ceiling glass partition while preserving the pink lamp shade and foreground desk clutter (`+3.75` @ step 180, `+4.50` @ step 120 vs Base).
+**Scene `#022` — Embedded Mobile Email Serif Typography (`+2.00` @ step 180):**
+**Direct Flow-DPO v2 (`col 5`)** converts the email body inside the phone mockup to a sharper formal serif typeface while keeping surrounding desktop CAD toolbars untouched.
 
-![Scene 052 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_052.jpg)
+![Scene 022 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_022.jpg)
 
-**Scene `#083` (OOD `EditReward-Bench: color_alter`) — `"alter the color of doughnut to silver"`**
-Off-Policy SFT drifts icy-blue and erases the central cookie (`col 3`); **Direct Flow-DPO v2 (`col 5`)** renders neutral metallic silver felt and sharp chocolate-chip cookie texture (`+2.50` @ step 180, `+3.25` @ step 120 vs Base).
+**Scene `#007` — Effervescent Soda-Bubble Logo Material (`+2.00` @ step 120, tie @ step 180):**
+Off-Policy SFT and Two-Stage (`cols 3–4`) turn the letters flat red, whereas **Direct Flow-DPO v2 (`col 5`)** renders translucent cola-colored fizzing bubbles forming `"PEPSI"` while keeping every dispenser nozzle intact.
 
-![Scene 083 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_083.jpg)
+![Scene 007 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_007.jpg)
 
----
-
-### B. Native Typography Cure: Why Skipping Off-Policy SFT Matters
-
-**Scene `#021` (ID Held-Out Poster Typography) — `"MIAMI by Night"` & Scene `#035` (ID Held-Out Micro-Text) — `"@ImaginHub"`**
-Off-Policy SFT (`col 3`) corrupted `"MIAMI"` → `"MIAMH"` and blurred `@ImaginHub` into unreadable strokes; Two-Stage SFT+DPO (`col 4`) could not undo `@ImaginHub` (`"Bollow"`, `-3.00`). Training **Direct Flow-DPO v2 (`col 5`)** purely on `Qwen-Image-2.1`'s own rollouts keeps both `"MIAMI by Night"` and the ~6-pixel `@ImaginHub` pill text razor-sharp.
+**Scene `#021` (`"MIAMI by Night"`) & Scene `#035` (`"@ImaginHub"`) — Curing Off-Policy SFT Typography Drift:**
+Off-Policy SFT (`col 3`) corrupted `"MIAMI"` → `"MIAMH"` and blurred `@ImaginHub` into green gibberish; Two-Stage (`col 4`) still reverted `@ImaginHub` to `"Bollow"` (`-3.00`). **Direct Flow-DPO v2 (`col 5`)** preserves native glyph sharpness on both full-size poster serifs and ~6-pixel UI pill handles.
 
 ![Scene 021 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_021.jpg)
 
@@ -77,9 +74,91 @@ Off-Policy SFT (`col 3`) corrupted `"MIAMI"` → `"MIAMH"` and blurred `@ImaginH
 
 ---
 
-### C. Honest Limitations & Boundary Cases
+### B. Comic Art, Fine-Art Style Matching & Historical Illustration (Held-Out In-Domain)
 
-1. **Fixed-Square `512×512` Aspect-Ratio Edits (`Scene #037`, the sole ID loss out of 40 scenes):** Prompt asks to *"Convert this image into 9:16 aspect ratio for Instagram story."* Because training and benchmark inference run at square `512×512` (`resolution=512`), none of the square outputs can change canvas aspect ratio (`-3.50`).
-2. **VLM Referee Preference on `extract` Tasks:** On garment-cutout prompts (`EditReward-Bench: extract`), Base occasionally washes out the person's face toward white while post-trained checkpoints keep crisp subject fidelity (`QA`); the VLM referee favors sharp visual fidelity over strict alpha/white-background isolation, so `extract` remains a minor (`+0.15` to `+0.35`) rather than primary driver of Direct Flow-DPO v2's `+0.51` / `+0.54` overall gain.
+**Scene `#013` — Jagged Comic Speech Bubbles Without Scrambling Dialogue (`+2.00` @ step 180):**
+Off-Policy SFT and Two-Stage (`cols 3–4`) turn the speech bubbles jagged at the cost of scrambling all dialogue into unreadable alien characters; **Direct Flow-DPO v2 (`col 5`)** reshapes both bubbles into frantic jagged bursts while keeping `"THIS GUN IS JAMMED!..."` and `"KEEP IT LEVEL, TIM!..."` legible.
+
+![Scene 013 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_013.jpg)
+
+**Scene `#002` — Comic Spaceship Cockpit Background Replacement (`+2.50` @ step 180):**
+Off-Policy SFT and Two-Stage (`cols 3–4`, `-2.50`) wipe out the `"THE NEXT MORNING..."` caption bar and flood the panel with dark blue; **Direct Flow-DPO v2 (`col 5`)** preserves the original caption bar, speech bubble, and halftone ink shading while adding detailed cockpit panels (`+5.00` swing over SFT/Two-Stage).
+
+![Scene 002 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_002.jpg)
+
+**Scene `#000` — Impasto Brushstroke Style Matching (`+4.50` @ step 120, `+1.25` @ step 180):**
+Off-Policy SFT and Two-Stage (`cols 3–4`, `-2.00`) paste a flat vector-like blue/white mountain cone that clashes with the painting; **Direct Flow-DPO v2 (`col 5`)** renders layered impasto snow brushstrokes matching the surrounding oil canvas texture.
+
+![Scene 000 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_000.jpg)
+
+**Scene `#039` — Byzantine Mosaic Border Removal & Enlargement (`+2.00` @ step 180):**
+Two-Stage (`col 4`) leaves a dark horizontal border strip across the top edge, whereas **Direct Flow-DPO v2 (`col 5`)** removes the decorative outer border cleanly on all four sides and enlarges the mosaic while retaining individual gold tesserae.
+
+![Scene 039 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_039.jpg)
+
+---
+
+### C. Photorealistic Editing & Precision Keypoint Localization (Held-Out In-Domain)
+
+**Scene `#027` — Driveway Vehicle Replacement (`+2.00` @ step 180, `+2.00` @ step 120):**
+Two-Stage (`col 4`, `-2.00`) crushes the front bumper into an indistinct black blob; **Direct Flow-DPO v2 (`col 5`)** renders crisp LED headlights, glass roof reflections, and clean contact shadows while keeping the house facade identical.
+
+![Scene 027 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_027.jpg)
+
+**Scene `#038` — Fine-Grained Facial Landmark Recoloring (`+2.00` @ step 180, `+2.00` @ step 120):**
+Off-Policy SFT and Two-Stage (`cols 3–4`) leave the upper forehead/hairline dots pale gray, whereas **Direct Flow-DPO v2 (`col 5`)** recolors every landmark dot across the hairline, jawline, eyebrows, eyes, nose, and lips to bright blue without tinting skin tones.
+
+![Scene 038 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_038.jpg)
+
+**Scene `#034` — Sky Removal & Contrast Preservation (`+4.25` @ step 180, `+4.25` @ step 120):**
+Base (`col 2`) adds noisy vertical cloud streaks into the dark upper border; **Direct Flow-DPO v2 (`col 5`)** keeps clean pitch-black sky removal around the eclipse cloud ring (`+4.25`).
+
+![Scene 034 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_034.jpg)
+
+---
+
+### D. External Out-of-Distribution Generalization (`EditScore/EditReward-Bench`)
+
+**Scene `#080` (`material_alter`) — Lambskin Leather Outerwear (`+4.50` @ step 180):**
+Base, Off-Policy SFT, and Two-Stage (`cols 2–4`) erase the red polo shirt's embroidered chest crest; **Direct Flow-DPO v2 (`col 5`)** renders realistic lambskin leather grain and lapel stitching while preserving the underlying collar and crest.
+
+![Scene 080 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_080.jpg)
+
+**Scene `#052` (`background_change`) — Glass-Wall Partition (`+3.75` @ step 180, `+4.50` @ step 120):**
+Off-Policy SFT (`col 3`, `-2.50`) blurs the background and erases the bedside lamp; **Direct Flow-DPO v2 (`col 5`)** installs a sharp floor-to-ceiling glass wall while preserving the pink bedside lamp and foreground desk details.
+
+![Scene 052 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_052.jpg)
+
+**Scene `#083` (`color_alter`) — Metallic Silver Felt Doughnut (`+2.50` @ step 180, `+3.25` @ step 120):**
+Off-Policy SFT (`col 3`) drifts icy-blue and wipes out the central cookie; **Direct Flow-DPO v2 (`col 5`)** produces neutral metallic silver felt and preserves crisp chocolate-chip cookie texture.
+
+![Scene 083 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_083.jpg)
+
+**Scene `#072` (`compose`) — Right-Side Plant Removal + Dark Navy Suit (`+3.00` @ step 180, `+2.50` @ step 120):**
+Off-Policy SFT and Two-Stage (`cols 3–4`, `-2.00`) over-saturate the jacket into bright cobalt and distort the man's eye; **Direct Flow-DPO v2 (`col 5`)** cleanly removes the plant on the right and renders a natural dark navy suit while keeping both faces sharp.
+
+![Scene 072 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_072.jpg)
+
+**Scene `#069` (`motion_change`) — Cat Jumping Action (`+4.50` @ step 180, `+4.50` @ step 120):**
+Off-Policy SFT and Two-Stage (`cols 3–4`, `-2.00` / `-2.50`) soften fur detail and lose wood-grain grounding; **Direct Flow-DPO v2 (`col 5`)** renders a crisp upward leap with sharp whiskers, catchlights, and natural paw elevation (`+4.50`).
+
+![Scene 069 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_069.jpg)
+
+---
+
+### E. Honest Trade-Offs, Ties & Boundary Cases
+
+**Scene `#030` (ID Multi-Constraint Tie vs Two-Stage Stylistic Win):**
+Two-Stage (`col 4`) happened to sample an open-hinged laptop on her forearm (`+2.00`), whereas Base and **Direct Flow-DPO v2 (`col 5`, tie `0.00`)** both keep crisp `"We Can Code It"` lettering, the circuit-board tattoo, and bottom small print (which Off-Policy SFT `col 3` garbled into gibberish).
+
+![Scene 030 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_030.jpg)
+
+**Scene `#049` (`extract` — VLM Referee Visual-Fidelity Bias Nuance):**
+On garment-extraction prompts, Base (`col 2`) washes out the model's face trying to fade the person, whereas post-trained checkpoints (`cols 3–5`, `+4.75`) keep crisp portrait and logo quality rather than cutting out a standalone T-shirt on white — illustrating why VLM referee `QA` prefers sharp subjects over partial fadeouts.
+
+![Scene 049 5-Up Progression Strip](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_049.jpg)
+
+**Scene `#037` (The Sole ID Loss Out of 40 Scenes — `9:16` Aspect-Ratio Request at Fixed `512×512`):**
+Prompt asks to *"Convert this image into 9:16 aspect ratio for Instagram story."* Because training and benchmark inference run at square `512×512` (`resolution=512`), none of the square outputs can change canvas aspect ratio (`-3.50`).
 
 ![Scene 037 5-Up Honest Boundary Case](./qwen-image-direct-dpo/assets/direct_dpo_v2_strip_037.jpg)
