@@ -133,22 +133,18 @@ def _run_batch(pipe: QwenImage21Pipeline, args: argparse.Namespace) -> None:
             fixed_width=cand_w if src_pil is not None else None,
             fixed_height=cand_h if src_pil is not None else None,
         )
-        candidates = []
-        seeds = []
-        for cand_idx in range(args.num_candidates):
-            cand_seed = args.seed + row_idx * 100 + cand_idx
-            edited = pipe(
-                prompt,
-                image=src_pil,
-                width=cand_w,
-                height=cand_h,
-                output_resolution=args.resolution,
-                num_inference_steps=args.steps,
-                seed=cand_seed,
-                conditioning=shared_cond,
-            )[0]
-            candidates.append(_image_to_jpeg_bytes(edited))
-            seeds.append(cand_seed)
+        seeds = [args.seed + row_idx * 100 + cand_idx for cand_idx in range(args.num_candidates)]
+        edited_batch = pipe(
+            prompt,
+            image=src_pil,
+            width=cand_w,
+            height=cand_h,
+            output_resolution=args.resolution,
+            num_inference_steps=args.steps,
+            seeds=seeds,
+            conditioning=shared_cond,
+        )
+        candidates = [_image_to_jpeg_bytes(edited) for edited in edited_batch]
 
         record = {
             "row_index": row_idx,

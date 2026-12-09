@@ -23,6 +23,8 @@ from halo.models.qwen_image.modeling_qwen_image import (
     QwenImage21Transformer2DModel,
 )
 from halo.models.qwen_image.pipeline_qwen_image import (
+    QwenImage21Pipeline,
+    QwenImageConditioning,
     append_target_image_slots,
     compose_peft_lora_adapters,
     merge_lora_into_transformer,
@@ -368,6 +370,49 @@ def test_two_stage_sft_to_dpo_lora_composition_is_exact(tmp_path):
         ).sample
     assert torch.allclose(expected_base, got_base, atol=1e-5, rtol=1e-5)
     assert torch.allclose(ref_out, got_dpo, atol=1e-5, rtol=1e-5)
+
+
+def test_batched_multi_seed_pipeline_matches_single_seed_runs():
+    import numpy as np
+
+    torch.manual_seed(0)
+    dit = QwenImage21Transformer2DModel(_tiny_dit_config()).eval()
+    vae_cfg = QwenImage21VAEConfig(
+        base_dim=16,
+        decoder_base_dim=16,
+        z_dim=16,
+        dim_mult=(1, 1, 1),
+        num_res_blocks=1,
+        temperal_downsample=(False, False),
+        latents_mean=[0.0] * 16,
+        latents_std=[1.0] * 16,
+        scale_factor_spatial=4,
+    )
+    vae = AutoencoderKLQwenImage21(vae_cfg).eval()
+    sched = FlowMatchEulerDiscreteScheduler(FlowMatchSchedulerConfig())
+    pipe = QwenImage21Pipeline(
+        transformer=dit,
+        vae=vae,
+        text_encoder=dit,  # unused when precomputed conditioning is passed
+        processor=None,
+        scheduler=sched,
+        sample_sigmas=[1.0, 0.5],
+    )
+    cond = QwenImageConditioning(
+        prompt_embeds=torch.randn(1, 8, 32),
+        prompt_embeds_mask=None,
+        image_pad_mask=torch.tensor([[False, False, False, False, True, True, True, True]]),
+        condition_latents=torch.randn(1, 16, 16),
+        condition_shapes=[(1, 4, 4)],
+    )
+
+    single_a = pipe("edit", width=64, height=64, seed=11, conditioning=cond)[0]
+    single_b = pipe("edit", width=64, height=64, seed=29, conditioning=cond)[0]
+    batched = pipe("edit", width=64, height=64, seeds=[11, 29], conditioning=cond)
+
+    assert len(batched) == 2
+    assert np.allclose(np.asarray(single_a), np.asarray(batched[0]), atol=1)
+    assert np.allclose(np.asarray(single_b), np.asarray(batched[1]), atol=1)
 
 
 if __name__ == "__main__":

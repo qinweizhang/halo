@@ -170,8 +170,26 @@ def generate_all_edits(
                 fixed_height=cand_h,
             )
 
-            with pipe.transformer.disable_adapter():
-                base_img = pipe(
+            if not r_paths["source"].is_file():
+                src_img.convert("RGB").save(r_paths["source"], format="JPEG", quality=92)
+
+            if not r_paths["base"].is_file():
+                with pipe.transformer.disable_adapter():
+                    gen_base = pipe(
+                        prompt,
+                        image=src_img,
+                        width=cand_w,
+                        height=cand_h,
+                        output_resolution=resolution,
+                        num_inference_steps=steps,
+                        seed=scene_seed,
+                        conditioning=cond,
+                    )[0]
+                gen_base.convert("RGB").save(r_paths["base"], format="JPEG", quality=92)
+
+            if not r_paths["flow_sft"].is_file():
+                pipe.transformer.set_adapter("default")
+                gen_sft = pipe(
                     prompt,
                     image=src_img,
                     width=cand_w,
@@ -181,33 +199,26 @@ def generate_all_edits(
                     seed=scene_seed,
                     conditioning=cond,
                 )[0]
+                gen_sft.convert("RGB").save(r_paths["flow_sft"], format="JPEG", quality=92)
 
-            pipe.transformer.set_adapter("default")
-            sft_img = pipe(
-                prompt,
-                image=src_img,
-                width=cand_w,
-                height=cand_h,
-                output_resolution=resolution,
-                num_inference_steps=steps,
-                seed=scene_seed,
-                conditioning=cond,
-            )[0]
+            if not r_paths["flow_dpo"].is_file():
+                pipe.transformer.set_adapter("dpo")
+                gen_dpo = pipe(
+                    prompt,
+                    image=src_img,
+                    width=cand_w,
+                    height=cand_h,
+                    output_resolution=resolution,
+                    num_inference_steps=steps,
+                    seed=scene_seed,
+                    conditioning=cond,
+                )[0]
+                gen_dpo.convert("RGB").save(r_paths["flow_dpo"], format="JPEG", quality=92)
 
-            pipe.transformer.set_adapter("dpo")
-            dpo_img = pipe(
-                prompt,
-                image=src_img,
-                width=cand_w,
-                height=cand_h,
-                output_resolution=resolution,
-                num_inference_steps=steps,
-                seed=scene_seed,
-                conditioning=cond,
-            )[0]
-
-            for tag, im in (("source", src_img), ("base", base_img), ("flow_sft", sft_img), ("flow_dpo", dpo_img)):
-                im.convert("RGB").save(r_paths[tag], format="JPEG", quality=92)
+            # Re-open from saved JPEG files so cached and newly rendered checkpoints share identical encoding
+            base_img = PILImage.open(r_paths["base"]).convert("RGB")
+            sft_img = PILImage.open(r_paths["flow_sft"]).convert("RGB")
+            dpo_img = PILImage.open(r_paths["flow_dpo"]).convert("RGB")
 
         saved_paths: dict[str, str] = {}
         if idx < max_gallery_scenes or (scene["benchmark"] == "ood_editreward_bench" and idx % 4 == 0):
@@ -360,6 +371,40 @@ def summarize_bidirectional_judgments(ab: PairwiseJudgment, ba: PairwiseJudgment
         "evidence_ab": ab.evidence,
         "evidence_ba": ba.evidence,
     }
+
+
+def _aggregate_grouped_by_prompt(scene_records: list[dict[str, Any]], mkey: str) -> dict[str, Any]:
+    """Average multi-seed rollout metrics per unique `(benchmark, prompt)` scene before aggregating."""
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for rec in scene_records:
+        grouped[(rec["benchmark"], rec["prompt"])].append(rec[mkey])
+    if not grouped:
+        return {}
+    collapsed: list[dict[str, Any]] = []
+    for rows in grouped.values():
+        pts = sum(float(r["order_win_points"]) for r in rows) / len(rows)
+        wins = sum(1 for r in rows if r["outcome"] == "win")
+        losses = sum(1 for r in rows if r["outcome"] == "loss")
+        outcome = "win" if wins > losses else ("loss" if losses > wins else "tie")
+
+        def _avg_field(field_name: str, _rows: list[dict[str, Any]] = rows) -> float | None:
+            vals = [float(r[field_name]) for r in _rows if r.get(field_name) is not None]
+            return sum(vals) / len(vals) if vals else None
+
+        collapsed.append(
+            {
+                "outcome": outcome,
+                "order_win_points": pts,
+                "a_score": _avg_field("a_score"),
+                "b_score": _avg_field("b_score"),
+                "score_delta": _avg_field("score_delta"),
+                "a_if": _avg_field("a_if"),
+                "b_if": _avg_field("b_if"),
+                "a_qa": _avg_field("a_qa"),
+                "b_qa": _avg_field("b_qa"),
+            }
+        )
+    return _aggregate_matchup(collapsed)
 
 
 def _aggregate_matchup(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -535,6 +580,14 @@ def main() -> None:
         "by_benchmark": {
             bname: {mkey: _aggregate_matchup(rows) for mkey, rows in mdict.items()}
             for bname, mdict in by_benchmark.items()
+        },
+        "overall_unique_prompts": {mkey: _aggregate_grouped_by_prompt(scene_records, mkey) for mkey in matchup_rows},
+        "by_benchmark_unique_prompts": {
+            bname: {
+                mkey: _aggregate_grouped_by_prompt([r for r in scene_records if r["benchmark"] == bname], mkey)
+                for mkey in matchup_rows
+            }
+            for bname in by_benchmark
         },
         "scenes": scene_records,
     }

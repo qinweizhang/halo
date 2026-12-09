@@ -492,11 +492,14 @@ class QwenImage21Pipeline:
         num_inference_steps: int = 28,
         sigmas: list[float] | None = None,
         seed: int | None = None,
+        seeds: Sequence[int] | None = None,
         use_kv_cache: bool = True,
         keep_alpha: bool = False,
         conditioning: QwenImageConditioning | None = None,
     ) -> list[PILImage.Image]:
-        """Generate or edit an image for ``prompt`` (and optional reference ``image`` / list of images)."""
+        """Generate or edit image(s) for ``prompt`` (and optional reference ``image`` / batched ``seeds``)."""
+        if seed is not None and seeds is not None:
+            raise ValueError("Pass either seed or seeds to QwenImage21Pipeline.__call__, not both.")
         device = next(self.transformer.parameters()).device
         dtype = next(self.transformer.parameters()).dtype
 
@@ -526,19 +529,43 @@ class QwenImage21Pipeline:
             )
         )
 
-        generator = torch.Generator(device=device).manual_seed(seed) if seed is not None else None
         latent_h = height // VAE_SCALE_FACTOR
         latent_w = width // VAE_SCALE_FACTOR
         in_channels = int(self.transformer.config.in_channels)
-        latents = torch.randn(
-            (1, latent_h * latent_w, in_channels),
-            generator=generator,
-            device=device,
-            dtype=dtype,
-        )
+        if seeds is not None:
+            seed_list = [int(s) for s in seeds]
+            if not seed_list:
+                raise ValueError("seeds must contain at least one integer seed.")
+            latents = torch.cat(
+                [
+                    torch.randn(
+                        (1, latent_h * latent_w, in_channels),
+                        generator=torch.Generator(device=device).manual_seed(s),
+                        device=device,
+                        dtype=dtype,
+                    )
+                    for s in seed_list
+                ],
+                dim=0,
+            )
+            generator = None
+        else:
+            generator = torch.Generator(device=device).manual_seed(seed) if seed is not None else None
+            latents = torch.randn(
+                (1, latent_h * latent_w, in_channels),
+                generator=generator,
+                device=device,
+                dtype=dtype,
+            )
+        batch_size = int(latents.shape[0])
 
-        img_shapes = [[*cond.condition_shapes, (1, latent_h, latent_w)]]
-        full_img_mask = append_target_image_slots(cond.image_pad_mask, latents.shape[1])
+        img_shapes = [[*cond.condition_shapes, (1, latent_h, latent_w)]] * batch_size
+        full_img_mask = append_target_image_slots(cond.image_pad_mask, latents.shape[1]).expand(batch_size, -1)
+        cond_latents = (
+            cond.condition_latents.expand(batch_size, -1, -1) if cond.condition_latents is not None else None
+        )
+        prompt_embeds = cond.prompt_embeds.expand(batch_size, -1, -1)
+        prompt_mask = cond.prompt_embeds_mask.expand(batch_size, -1) if cond.prompt_embeds_mask is not None else None
 
         active_sigmas = sigmas if sigmas is not None else self.sample_sigmas
         if active_sigmas is None:
@@ -564,17 +591,15 @@ class QwenImage21Pipeline:
         self.scheduler.set_begin_index(0)
         for step_idx, t in enumerate(self.scheduler.timesteps):
             kv_mode = "extract" if (cache_enabled and step_idx == 0) else ("cached" if cache_enabled else None)
-            model_input = (
-                torch.cat([cond.condition_latents, latents], dim=1) if cond.condition_latents is not None else latents
-            )
-            t_batch = t.expand(latents.shape[0]).to(dtype)
+            model_input = torch.cat([cond_latents, latents], dim=1) if cond_latents is not None else latents
+            t_batch = t.expand(batch_size).to(dtype)
             pred = self.transformer(
                 hidden_states=model_input,
-                encoder_hidden_states=cond.prompt_embeds,
+                encoder_hidden_states=prompt_embeds,
                 timestep=t_batch / 1000.0,
                 img_shapes=img_shapes,
                 img_mask=full_img_mask,
-                encoder_hidden_states_mask=cond.prompt_embeds_mask,
+                encoder_hidden_states_mask=prompt_mask,
                 kv_cache=kv_cache,
                 kv_cache_mode=kv_mode,
                 return_dict=True,
@@ -584,5 +609,5 @@ class QwenImage21Pipeline:
             latents = self.scheduler.step(velocity, t, latents, generator=generator, return_dict=False)[0]
 
         unpacked = unpack_spatial_latents(latents, height_px=height, width_px=width).to(dtype)
-        decoded = self.vae.decode_normalized(unpacked)
+        decoded = torch.cat([self.vae.decode_normalized(unpacked[i : i + 1]) for i in range(batch_size)], dim=0)
         return postprocess_vae_to_pil(decoded, keep_alpha=keep_alpha)
