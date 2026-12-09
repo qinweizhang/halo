@@ -109,7 +109,7 @@ for idx in range(len(train_split)):
         continue
     margin = abs(float(row["left_score"]) - float(row["right_score"]))
     prev = best_by_key.get(k)
-    if prev is None or margin > prev["margin"]:
+    if prev is None or margin > prev["ref_margin"]:
         best_by_key[k] = {
             "source_key": k,
             "prompt": str(row["instruction"]).strip(),
