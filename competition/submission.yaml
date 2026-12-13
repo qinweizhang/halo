@@ -54,7 +54,7 @@ finetune:
     - "Blender 3D procedural Cycles/EEVEE proportion benchmarks (scripts/image_referee/blender/)"
   eval_command: "python scripts/image_referee/eval_editreward_bench.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --adapter_path jschoormans/ministral3-8b-image-referee-v6-lora --num_scenes 80 --output_json /tmp/eval_erbench_v6.json"
   eval_data: "https://huggingface.co/datasets/EditScore/EditReward-Bench (external OOD) + https://huggingface.co/datasets/qzhang/blender-proportion-benchmark-harder-v1 (zero-shot 3D)"
-  post: ""
+  post: "https://x.com/Jasperschoormns/status/2132246187382354320"
 
 partner:
   used: ""
