@@ -81,7 +81,7 @@ finetune:
     - "HuggingFace: mistralai/Ministral-3-8B-Instruct-2512-BF16 + jschoormans/ministral3-8b-image-referee-v6-lora (bidirectional pair ranking)"
   eval_command: "python scripts/image_referee/eval_qwen_image_editing.py --model Qwen/Qwen-Image-2.1 --dpo_adapter jschoormans/qwen-image-2.1-direct-flow-dpo-lora --id_eval_dataset jschoormans/qwen-image-2.1-eval-id40 --id_scenes 40 --ood_scenes 60 --resolution 512 --steps 20 --seed 42 --referee_model mistralai/Ministral-3-8B-Instruct-2512-BF16 --referee_adapter jschoormans/ministral3-8b-image-referee-v6-lora --output_dir /tmp/eval_qwen_image_direct_dpo_v2"
   eval_data: "https://huggingface.co/datasets/jschoormans/qwen-image-2.1-eval-id40 (40 disjoint ID scenes) + https://huggingface.co/datasets/EditScore/EditReward-Bench (60 external OOD scenes)"
-  post: ""
+  post: "https://x.com/Jasperschoormns/status/2132246187382354320"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
