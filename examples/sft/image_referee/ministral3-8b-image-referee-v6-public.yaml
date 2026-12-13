@@ -1,0 +1,45 @@
+# SFT-VLM v6 — Ministral-3-8B all-linear LoRA (r=32) on public jschoormans/image-referee-v6-train
+#   (4,000 high-margin EditReward-Data + 1,000 controlled MagicBrush-train defect rows).
+# Launch (1x H200):
+#   halo launch sft examples/sft/image_referee/ministral3-8b-image-referee-v6-public.yaml -n 1 --output_dir=/tmp/ministral3-8b-sft-v6 --report_to=none
+
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+
+dataset: jschoormans/image-referee-v6-train
+conversation_field: messages
+images_field: images
+test_size: 0.05
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: all-linear
+
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 4
+max_steps: 590
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 30
+
+max_length: 4096
+packing: false
+
+output_dir: checkpoints/ministral3-8b-image-referee-v6
+eval_strategy: steps
+eval_steps: 150
+save_steps: 590
+save_only_model: true
+
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+
+dataset_num_proc: 1
+remove_unused_columns: false
+assistant_message_template: "[/INST]"
