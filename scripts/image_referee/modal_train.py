@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import modal
@@ -82,7 +82,7 @@ def main(execute: bool = False) -> None:
     if not execute:
         print("Plan only. No remote function has been called. Use --execute after authenticating and checking credits.")
         return
-    run_name = "smoke-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    run_name = "smoke-" + datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
     print("Persistent run:", run_name)
     prepare.remote(run_name)
     print(json.dumps(smoke.remote(run_name), indent=2))

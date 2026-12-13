@@ -31,7 +31,7 @@ def main() -> None:
     if args.output_json.exists():
         parser.error("Use a fresh output JSON path")
 
-    from datasets import load_dataset
+    from datasets import load_dataset  # noqa: PLC0415
 
     dataset = load_dataset(args.dataset, revision=args.dataset_revision, split="test", token=True)
     required = {"scene_id", "instruction", "source_image", "candidate_a", "candidate_b", "correct_candidate"}
@@ -65,7 +65,7 @@ def main() -> None:
         if not args.adapter_path:
             conditions.append({"label": "Base", "adapter_provenance": None, "records": []})
         else:
-            from peft import PeftModel
+            from peft import PeftModel  # noqa: PLC0415
 
             referee.model = PeftModel.from_pretrained(referee.model, str(args.adapter_path), is_trainable=False)
             referee.model.eval()

@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import numpy as np
 import pytest
 import torch
 from peft import LoraConfig, PeftModel, get_peft_model
@@ -373,8 +374,6 @@ def test_two_stage_sft_to_dpo_lora_composition_is_exact(tmp_path):
 
 
 def test_batched_multi_seed_pipeline_matches_single_seed_runs():
-    import numpy as np
-
     torch.manual_seed(0)
     dit = QwenImage21Transformer2DModel(_tiny_dit_config()).eval()
     vae_cfg = QwenImage21VAEConfig(

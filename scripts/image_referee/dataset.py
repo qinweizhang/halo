@@ -9,7 +9,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from datasets import Dataset, DatasetDict, Features, Image as HFImage, Sequence, Value, load_dataset
+from datasets import Dataset, DatasetDict, Features, Sequence, Value, load_dataset
+from datasets import Image as HFImage
 from PIL import Image
 
 from scripts.image_referee.referee import build_pairwise_messages, resize_max_side

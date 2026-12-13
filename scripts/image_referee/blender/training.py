@@ -103,7 +103,6 @@ def main() -> None:
         (root / "manifest.jsonl").write_text(manifest)
 
     harder = importlib.import_module("scripts.image_referee.blender.harder_training")
-    completed = 0
     stop = None if args.render_limit is None else args.render_start + args.render_limit
     for record in records[args.render_start:stop]:
         metadata_path = root / "scenes" / record["scene_id"] / "metadata.json"
@@ -117,7 +116,6 @@ def main() -> None:
         else:
             harder.render_harder_scene(record, root, save_blend=False)
             print(f"Rendered {record['scene_id']} ({record['split']})", flush=True)
-        completed += 1
     completed = sum((root / "scenes" / record["scene_id"] / "metadata.json").is_file() for record in records)
     write_json(
         root / "status.json",

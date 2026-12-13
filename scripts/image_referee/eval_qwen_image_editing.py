@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 import torch
-from datasets import DatasetDict, load_from_disk
+from datasets import DatasetDict, load_dataset, load_from_disk
 from peft import PeftModel
 from PIL import Image as PILImage
 
@@ -53,10 +53,21 @@ def _decode_pil(raw: Any) -> PILImage.Image:
     raise ValueError(f"Unsupported image object of type {type(raw).__name__}")
 
 
-def load_id_eval_scenes(dataset_path: Path, max_scenes: int, forbidden_keys: set[str] | None = None) -> list[dict]:
-    """Load unique held-out scenes from an EditReward `eval` split and assert zero overlap with training keys."""
-    loaded = load_from_disk(str(dataset_path))
-    eval_ds = loaded["eval"] if isinstance(loaded, DatasetDict) and "eval" in loaded else loaded
+def load_id_eval_scenes(
+    dataset_ref: str | Path, max_scenes: int, forbidden_keys: set[str] | None = None
+) -> list[dict]:
+    """Load unique held-out scenes from a local EditReward split or public Hub repo and assert zero train overlap."""
+    local_path = Path(dataset_ref)
+    loaded = load_from_disk(str(local_path)) if local_path.exists() else load_dataset(str(dataset_ref))
+    if isinstance(loaded, DatasetDict):
+        for split_name in ("eval", "test", "train"):
+            if split_name in loaded:
+                eval_ds = loaded[split_name]
+                break
+        else:
+            eval_ds = next(iter(loaded.values()))
+    else:
+        eval_ds = loaded
     scenes: list[dict] = []
     seen: set[str] = set()
     for idx in range(len(eval_ds)):
@@ -106,7 +117,7 @@ def generate_all_edits(
     scenes: list[dict],
     *,
     model_name_or_path: str,
-    sft_adapter_path: str,
+    sft_adapter_path: str | None,
     dpo_adapter_path: str,
     resolution: int,
     steps: int,
@@ -115,28 +126,27 @@ def generate_all_edits(
     gallery_dir: Path,
     max_gallery_scenes: int,
 ) -> list[dict]:
-    """Generate Base, Flow-SFT, and Flow-DPO edits for every scene using shared conditioning and matched seeds."""
+    """Generate Base, optional Flow-SFT, and Flow-DPO edits for every scene using shared conditioning and seeds."""
     renders_dir.mkdir(parents=True, exist_ok=True)
     gallery_dir.mkdir(parents=True, exist_ok=True)
+    has_sft = bool(sft_adapter_path)
+    tags = ("source", "base", "flow_sft", "flow_dpo") if has_sft else ("source", "base", "flow_dpo")
 
-    # Fast path if all 100 scenes were already rendered on a prior attempt
+    # Fast path if all scenes were already rendered on a prior attempt
     all_cached = all(
-        all(
-            (renders_dir / f"scene_{idx:03d}_{tag}.jpg").is_file()
-            for tag in ("source", "base", "flow_sft", "flow_dpo")
-        )
-        for idx in range(len(scenes))
+        all((renders_dir / f"scene_{idx:03d}_{tag}.jpg").is_file() for tag in tags) for idx in range(len(scenes))
     )
     pipe: QwenImage21Pipeline | None = None
     if not all_cached:
         pipe = QwenImage21Pipeline.from_pretrained(
             model_name_or_path,
-            adapter_path=sft_adapter_path,
+            adapter_path=sft_adapter_path if has_sft else dpo_adapter_path,
             dtype=torch.bfloat16,
             device="cuda" if torch.cuda.is_available() else "cpu",
         )
         assert isinstance(pipe.transformer, PeftModel)
-        pipe.transformer.load_adapter(str(dpo_adapter_path), adapter_name="dpo", is_trainable=False)
+        if has_sft:
+            pipe.transformer.load_adapter(str(dpo_adapter_path), adapter_name="dpo", is_trainable=False)
         pipe.transformer.to(next(pipe.vae.parameters()).device, dtype=torch.bfloat16)
         pipe.transformer.eval()
 
@@ -147,13 +157,11 @@ def generate_all_edits(
         src_img: PILImage.Image = scene["source_image"]
         prompt: str = scene["prompt"]
         scene_seed = seed + idx * 17
-        r_paths = {
-            tag: renders_dir / f"scene_{idx:03d}_{tag}.jpg" for tag in ("source", "base", "flow_sft", "flow_dpo")
-        }
+        r_paths = {tag: renders_dir / f"scene_{idx:03d}_{tag}.jpg" for tag in tags}
 
         if all(p.is_file() for p in r_paths.values()):
             base_img = PILImage.open(r_paths["base"]).convert("RGB")
-            sft_img = PILImage.open(r_paths["flow_sft"]).convert("RGB")
+            sft_img = PILImage.open(r_paths["flow_sft"]).convert("RGB") if has_sft else None
             dpo_img = PILImage.open(r_paths["flow_dpo"]).convert("RGB")
         else:
             assert pipe is not None
@@ -187,7 +195,7 @@ def generate_all_edits(
                     )[0]
                 gen_base.convert("RGB").save(r_paths["base"], format="JPEG", quality=92)
 
-            if not r_paths["flow_sft"].is_file():
+            if has_sft and not r_paths["flow_sft"].is_file():
                 pipe.transformer.set_adapter("default")
                 gen_sft = pipe(
                     prompt,
@@ -202,7 +210,7 @@ def generate_all_edits(
                 gen_sft.convert("RGB").save(r_paths["flow_sft"], format="JPEG", quality=92)
 
             if not r_paths["flow_dpo"].is_file():
-                pipe.transformer.set_adapter("dpo")
+                pipe.transformer.set_adapter("dpo" if has_sft else "default")
                 gen_dpo = pipe(
                     prompt,
                     image=src_img,
@@ -217,13 +225,16 @@ def generate_all_edits(
 
             # Re-open from saved JPEG files so cached and newly rendered checkpoints share identical encoding
             base_img = PILImage.open(r_paths["base"]).convert("RGB")
-            sft_img = PILImage.open(r_paths["flow_sft"]).convert("RGB")
+            sft_img = PILImage.open(r_paths["flow_sft"]).convert("RGB") if has_sft else None
             dpo_img = PILImage.open(r_paths["flow_dpo"]).convert("RGB")
 
         saved_paths: dict[str, str] = {}
         if idx < max_gallery_scenes or (scene["benchmark"] == "ood_editreward_bench" and idx % 4 == 0):
             prefix = f"scene_{idx:03d}_{scene['benchmark']}"
-            for tag, im in (("source", src_img), ("base", base_img), ("flow_sft", sft_img), ("flow_dpo", dpo_img)):
+            gallery_items = [("source", src_img), ("base", base_img), ("flow_dpo", dpo_img)]
+            if sft_img is not None:
+                gallery_items.insert(2, ("flow_sft", sft_img))
+            for tag, im in gallery_items:
                 out_p = gallery_dir / f"{prefix}_{tag}.jpg"
                 if not out_p.is_file():
                     im.convert("RGB").save(out_p, format="JPEG", quality=92)
@@ -444,15 +455,19 @@ def _aggregate_matchup(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="Qwen/Qwen-Image-2.1", help="Base Qwen-Image-2.1 repo or local path.")
-    parser.add_argument("--sft_adapter", required=True, help="Stage-1 Flow-SFT PEFT LoRA checkpoint directory.")
     parser.add_argument(
-        "--dpo_adapter", required=True, help="Stage-2 composed (SFT+DPO) PEFT LoRA checkpoint directory."
+        "--sft_adapter",
+        default=None,
+        help="Optional comparison PEFT LoRA checkpoint directory or Hub ID; omit for 2-way Flow-DPO vs Base eval.",
+    )
+    parser.add_argument(
+        "--dpo_adapter", required=True, help="Trained Flow-DPO PEFT LoRA checkpoint directory or Hub ID."
     )
     parser.add_argument(
         "--id_eval_dataset",
-        type=Path,
+        type=str,
         default=None,
-        help="Optional EditReward DatasetDict path holding an 'eval' split.",
+        help="Optional local EditReward save_to_disk path or public HuggingFace Hub dataset ID holding an eval split.",
     )
     parser.add_argument("--id_scenes", type=int, default=40, help="Number of in-domain held-out scenes.")
     parser.add_argument(
@@ -483,7 +498,7 @@ def main() -> None:
         forbidden = set(json.loads(args.train_keys_json.read_text(encoding="utf-8")))
 
     scenes: list[dict] = []
-    if args.id_eval_dataset and args.id_eval_dataset.exists() and args.id_scenes > 0:
+    if args.id_eval_dataset and args.id_scenes > 0:
         id_list = load_id_eval_scenes(args.id_eval_dataset, max_scenes=args.id_scenes, forbidden_keys=forbidden)
         print(f"Loaded {len(id_list)} disjoint in-domain eval scenes from {args.id_eval_dataset}")
         scenes.extend(id_list)
@@ -494,6 +509,7 @@ def main() -> None:
     if not scenes:
         raise RuntimeError("No evaluation scenes loaded; provide --id_eval_dataset and/or --ood_scenes > 0.")
 
+    has_sft = bool(args.sft_adapter)
     rendered = generate_all_edits(
         scenes,
         model_name_or_path=args.model,
@@ -512,60 +528,64 @@ def main() -> None:
         adapter_path=args.referee_adapter,
     )
 
-    matchup_rows: dict[str, list[dict[str, Any]]] = {
-        "flow_sft_vs_base": [],
-        "flow_dpo_vs_base": [],
-        "flow_dpo_vs_flow_sft": [],
-    }
-    by_benchmark: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(
-        lambda: {"flow_sft_vs_base": [], "flow_dpo_vs_base": [], "flow_dpo_vs_flow_sft": []}
+    active_keys = (
+        ("flow_sft_vs_base", "flow_dpo_vs_base", "flow_dpo_vs_flow_sft") if has_sft else ("flow_dpo_vs_base",)
     )
+    matchup_rows: dict[str, list[dict[str, Any]]] = {k: [] for k in active_keys}
+    by_benchmark: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: {k: [] for k in active_keys})
     scene_records: list[dict[str, Any]] = []
 
     for item in rendered:
         idx = item["scene_idx"]
         prompt = item["prompt"]
         src_img = item["source_image"]
-        six_pairs = [
-            (item["sft_image"], item["base_image"]),
-            (item["base_image"], item["sft_image"]),
-            (item["dpo_image"], item["base_image"]),
-            (item["base_image"], item["dpo_image"]),
-            (item["dpo_image"], item["sft_image"]),
-            (item["sft_image"], item["dpo_image"]),
-        ]
-        j0, j1, j2, j3, j4, j5 = _judge_scene_six_way(referee, prompt, src_img, six_pairs)
-        sft_vs_base = summarize_bidirectional_judgments(j0, j1)
-        dpo_vs_base = summarize_bidirectional_judgments(j2, j3)
-        dpo_vs_sft = summarize_bidirectional_judgments(j4, j5)
-
         bname = item["benchmark"]
-        for mkey, res in (
-            ("flow_sft_vs_base", sft_vs_base),
-            ("flow_dpo_vs_base", dpo_vs_base),
-            ("flow_dpo_vs_flow_sft", dpo_vs_sft),
-        ):
-            matchup_rows[mkey].append(res)
-            by_benchmark[bname][mkey].append(res)
-
-        scene_records.append(
-            {
-                "scene_idx": idx,
-                "benchmark": bname,
-                "key": item["key"],
-                "task_type": item["task_type"],
-                "prompt": prompt,
-                "seed": item["seed"],
-                "saved_paths": item["saved_paths"],
-                "flow_sft_vs_base": sft_vs_base,
-                "flow_dpo_vs_base": dpo_vs_base,
-                "flow_dpo_vs_flow_sft": dpo_vs_sft,
-            }
-        )
-        print(
-            f"[eval {idx + 1}/{len(rendered)}] SFTvBase={sft_vs_base['outcome']} "
-            f"| DPOvBase={dpo_vs_base['outcome']} | DPOvSFT={dpo_vs_sft['outcome']}"
-        )
+        rec: dict[str, Any] = {
+            "scene_idx": idx,
+            "benchmark": bname,
+            "key": item["key"],
+            "task_type": item["task_type"],
+            "prompt": prompt,
+            "seed": item["seed"],
+            "saved_paths": item["saved_paths"],
+        }
+        if has_sft:
+            six_pairs = [
+                (item["sft_image"], item["base_image"]),
+                (item["base_image"], item["sft_image"]),
+                (item["dpo_image"], item["base_image"]),
+                (item["base_image"], item["dpo_image"]),
+                (item["dpo_image"], item["sft_image"]),
+                (item["sft_image"], item["dpo_image"]),
+            ]
+            j0, j1, j2, j3, j4, j5 = _judge_scene_six_way(referee, prompt, src_img, six_pairs)
+            sft_vs_base = summarize_bidirectional_judgments(j0, j1)
+            dpo_vs_base = summarize_bidirectional_judgments(j2, j3)
+            dpo_vs_sft = summarize_bidirectional_judgments(j4, j5)
+            for mkey, res in (
+                ("flow_sft_vs_base", sft_vs_base),
+                ("flow_dpo_vs_base", dpo_vs_base),
+                ("flow_dpo_vs_flow_sft", dpo_vs_sft),
+            ):
+                matchup_rows[mkey].append(res)
+                by_benchmark[bname][mkey].append(res)
+                rec[mkey] = res
+            print(
+                f"[eval {idx + 1}/{len(rendered)}] SFTvBase={sft_vs_base['outcome']} "
+                f"| DPOvBase={dpo_vs_base['outcome']} | DPOvSFT={dpo_vs_sft['outcome']}"
+            )
+        else:
+            two_pairs = [
+                (item["dpo_image"], item["base_image"]),
+                (item["base_image"], item["dpo_image"]),
+            ]
+            j0, j1 = _judge_scene_six_way(referee, prompt, src_img, two_pairs)
+            dpo_vs_base = summarize_bidirectional_judgments(j0, j1)
+            matchup_rows["flow_dpo_vs_base"].append(dpo_vs_base)
+            by_benchmark[bname]["flow_dpo_vs_base"].append(dpo_vs_base)
+            rec["flow_dpo_vs_base"] = dpo_vs_base
+            print(f"[eval {idx + 1}/{len(rendered)}] DPOvBase={dpo_vs_base['outcome']}")
+        scene_records.append(rec)
 
     summary = {
         "model": args.model,

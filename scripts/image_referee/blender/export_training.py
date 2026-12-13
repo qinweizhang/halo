@@ -8,7 +8,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from datasets import Dataset, DatasetDict, Features, Image as HFImage, Sequence, Value
+from datasets import Dataset, DatasetDict, Features, Sequence, Value
+from datasets import Image as HFImage
 from PIL import Image
 
 from scripts.image_referee.blender.training import validate_training_set

@@ -6,7 +6,8 @@ import argparse
 import json
 from pathlib import Path
 
-from datasets import Dataset, Features, Image as HFImage, Sequence, Value, load_from_disk
+from datasets import Dataset, Features, Sequence, Value, load_from_disk
+from datasets import Image as HFImage
 
 
 def invert_verdict_json(assistant_text: str) -> str:

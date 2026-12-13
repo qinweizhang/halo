@@ -11,7 +11,8 @@ import json
 import random
 from pathlib import Path
 
-from datasets import Dataset, Features, Image as HFImage, Sequence, Value, concatenate_datasets, load_dataset, load_from_disk
+from datasets import Dataset, Features, Sequence, Value, concatenate_datasets, load_dataset, load_from_disk
+from datasets import Image as HFImage
 from PIL import Image, ImageEnhance, ImageFilter
 
 from scripts.image_referee.dataset import to_jpeg_struct

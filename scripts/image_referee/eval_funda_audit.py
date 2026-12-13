@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 import torch
+from peft import PeftModel
 from PIL import Image
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
@@ -86,8 +87,6 @@ def main() -> None:
 
     model = AutoModelForImageTextToText.from_pretrained(args.model, dtype=torch.bfloat16, device_map="auto")
     if args.adapter_path:
-        from peft import PeftModel
-
         model = PeftModel.from_pretrained(model, args.adapter_path)
     model.eval()
 

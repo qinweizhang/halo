@@ -118,8 +118,8 @@ class LocalVLMReferee:
         max_new_tokens: int = 160,
         max_image_side: int = 512,
     ) -> None:
-        import torch
-        from transformers import AutoModelForImageTextToText, AutoProcessor
+        import torch  # noqa: PLC0415
+        from transformers import AutoModelForImageTextToText, AutoProcessor  # noqa: PLC0415
 
         self.max_new_tokens = max_new_tokens
         self.max_image_side = max_image_side
@@ -133,7 +133,7 @@ class LocalVLMReferee:
             device_map="auto",
         )
         if adapter_path:
-            from peft import PeftModel
+            from peft import PeftModel  # noqa: PLC0415
 
             self.model = PeftModel.from_pretrained(self.model, adapter_path)
         self.model.eval()
@@ -145,7 +145,7 @@ class LocalVLMReferee:
         left_img: Image.Image,
         right_img: Image.Image,
     ) -> PairwiseJudgment:
-        import torch
+        import torch  # noqa: PLC0415
 
         imgs = [
             resize_max_side(source_img, self.max_image_side),

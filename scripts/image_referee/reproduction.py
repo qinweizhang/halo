@@ -55,7 +55,7 @@ def prepare_run(run_dir: Path, recipe: Path, reference: Path, seconds: int, data
     }
     (run_dir / "metadata.json").write_text(json.dumps(metadata, indent=2))
     if dataset_from is not None:
-        from datasets import load_from_disk
+        from datasets import load_from_disk  # noqa: PLC0415
 
         provenance = json.loads((dataset_from / "source_metadata.json").read_text())
         for field in ("dataset", "dataset_revision", "seed", "train_rows", "eval_rows"):

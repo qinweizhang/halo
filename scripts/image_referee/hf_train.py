@@ -8,7 +8,7 @@ import json
 import shutil
 import tempfile
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from huggingface_hub import HfApi, Volume, get_token
@@ -102,7 +102,7 @@ def main() -> None:
     api.create_bucket(BUCKET, private=True, exist_ok=True)
     if not api.bucket_info(BUCKET).private:
         raise RuntimeError("Output bucket must be private")
-    run_name = "smoke-" + datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    run_name = "smoke-" + datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
     with tempfile.TemporaryDirectory(prefix="referee-upload-") as temp_dir:
         staged = Path(temp_dir)
         (staged / "referee").mkdir()
